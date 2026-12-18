@@ -31,6 +31,18 @@ export const metadata: Metadata = {
   },
   description: brand.description,
   applicationName: brand.name,
+  openGraph: {
+    title: `${brand.name} — Account for every payment`,
+    description: brand.description,
+    siteName: brand.name,
+    type: "website",
+    locale: "en",
+  },
+  twitter: {
+    card: "summary",
+    title: `${brand.name} — Account for every payment`,
+    description: brand.description,
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

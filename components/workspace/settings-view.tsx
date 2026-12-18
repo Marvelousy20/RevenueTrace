@@ -111,7 +111,7 @@ export function SettingsView() {
       <section className="mt-6 max-w-3xl rounded-[14px] border border-line p-4">
         <h2 className="text-base font-semibold">Reset session data</h2>
         <p className="mt-2 text-sm leading-6 text-secondary">
-          This removes the profile, records, allocations, classifications, drafts and file list from session storage on this device.
+          This removes the profile, records, allocations, classifications, drafts and file list from this browser.
         </p>
         <button type="button" className="mt-3 min-h-11 rounded-xl border border-[#E7B8B4] bg-danger-soft px-4 text-sm font-semibold text-danger" onClick={() => setConfirming(true)}>
           Reset workspace data

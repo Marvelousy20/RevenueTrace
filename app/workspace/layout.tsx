@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "Workspace",
     template: `%s — ${brand.name}`,
   },
-  description: "Local reconciliation workspace. Records stay in this browser session.",
+  description: "RevenueTrace workspace for matching payments, reviewing discrepancies and drafting recovery for verified balances.",
   robots: { index: false, follow: false },
 };
 

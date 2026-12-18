@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GapCalculator } from "@/components/marketing/gap-calculator";
 import { WorkflowExplorer } from "@/components/marketing/workflow-explorer";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function HowItWorksPage() {
             From scattered records to a verified balance
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            Select a stage. The panel describes the work and the boundary of this frontend. Connected refresh, extraction and sending are described as the product design, not as services running here.
+            Select a stage to see the work. Records come in, matches are tested, differences are named, and only a verified balance moves toward recovery.
           </p>
         </div>
       </header>
@@ -28,13 +29,39 @@ export default function HowItWorksPage() {
           Reconciliation stages
         </h2>
         <WorkflowExplorer />
-        <p className="mt-8 max-w-3xl text-sm leading-6 text-secondary">
-          Recovery drafts can be edited and copied in the workspace. They are not emailed, and the workspace does not create a payment link.{" "}
-          <Link href="/workspace" className="font-semibold text-primary">
-            Open the workspace
-          </Link>
-          .
-        </p>
+      </section>
+
+      <section className="border-t border-line bg-surface py-12 md:py-16" aria-labelledby="movement-heading">
+        <div className={container}>
+          <div className="mb-6 grid gap-4 lg:grid-cols-2">
+            <div>
+              <h2 id="movement-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+                Applying old cash is not collecting new cash
+              </h2>
+              <p className="mt-3 text-base leading-7 text-secondary">
+                Recognised collections rise when a receipt is allocated. Verified new recovery rises only when that receipt was entered as money collected after the balance was confirmed.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-[14px] border border-line bg-canvas p-4">
+                <p className="text-sm font-semibold">Prior receipt</p>
+                <p className="mt-2 text-sm leading-6 text-secondary">Already received. Allocating it explains cash you hold. It does not create a recovery result.</p>
+              </div>
+              <div className="rounded-[14px] border border-teal/30 bg-teal-soft p-4">
+                <p className="text-sm font-semibold text-teal">New cash</p>
+                <p className="mt-2 text-sm leading-6 text-ink">Collected against a confirmed balance. Collections and verified new recovery both increase.</p>
+              </div>
+            </div>
+          </div>
+          <GapCalculator />
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-secondary">
+            Recovery drafts can be edited and copied in the workspace. They are not emailed, and the workspace does not create a payment link.{" "}
+            <Link href="/workspace" className="font-semibold text-primary">
+              Open the workspace
+            </Link>
+            .
+          </p>
+        </div>
       </section>
     </>
   );

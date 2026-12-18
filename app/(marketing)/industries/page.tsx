@@ -4,7 +4,7 @@ import { industries } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Reconciliation workflows for wholesale, retail, e-commerce, logistics, education and property management. No claimed integrations or client list.",
+    "Reconciliation workflows for wholesale, retail, e-commerce, logistics, education and property management across locations and currencies.",
 };
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
             Built for volume, branches and awkward references
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            These are operating patterns the product is designed to handle. They are not a client list, and no bank, gateway or school system is connected in this build.
+            These are operating patterns RevenueTrace is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
           </p>
         </div>
       </header>

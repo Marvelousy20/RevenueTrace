@@ -16,7 +16,7 @@ const LONG_DIGIT_RUN = /(?:\d[ -]?){13,19}/;
 
 export function sensitiveEnquiryText(value: string): string | null {
   if (SENSITIVE_PATTERN.test(value)) {
-    return "Remove credentials, account numbers and card details before copying.";
+    return "Remove credentials, account numbers and card details before submitting.";
   }
   if (LONG_DIGIT_RUN.test(value)) {
     return "Remove long number sequences that could be an account or card number.";

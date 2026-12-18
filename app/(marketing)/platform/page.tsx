@@ -9,6 +9,14 @@ export const metadata: Metadata = {
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
+const relationships = [
+  ["One payment, one invoice", "Amount, reference and payer", "Full match or a stated remainder"],
+  ["One payment, several invoices", "A combined transfer against open items", "Split allocation"],
+  ["Several payments, one invoice", "Instalments against the balance", "A running remainder"],
+  ["Name or reference differs", "Payer name against the customer record", "Held for a person to review"],
+  ["Same reference twice", "Identifier, amount and source", "Duplicate blocked"],
+] as const;
+
 export default function PlatformPage() {
   return (
     <>
@@ -19,7 +27,7 @@ export default function PlatformPage() {
             Reconciliation that knows what the gap means
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            RevenueTrace is the operations layer between recorded sales and money received. It allocates payments, explains differences and prepares recovery only for a balance someone has confirmed.
+            RevenueTrace sits between recorded sales and money received. It allocates payments, explains differences and prepares recovery only for a balance someone has confirmed.
           </p>
         </div>
       </header>
@@ -33,7 +41,7 @@ export default function PlatformPage() {
             {[
               ["Partial payments", "Apply part of a receipt and leave a visible remainder on the invoice."],
               ["One transfer, several invoices", "Split a combined payment across the open items it covers, in one currency."],
-              ["Name and reference variations", "A different payer name or a delivery reference can be reviewed. It is not auto-approved."],
+              ["Name and reference variations", "A different payer name or a delivery reference can be reviewed. It is not approved automatically."],
               ["Duplicate prevention", "The same invoice and payment pair cannot be allocated twice, and a repeated identifier is rejected."],
               ["Missing settlements", "An expected payout that is not in the records is noted as unresolved cash, not as confirmed debt."],
               ["Approved discounts", "A documented adjustment reduces what can be collected and keeps its reason with the record."],
@@ -48,55 +56,98 @@ export default function PlatformPage() {
       </section>
 
       <section className="border-t border-line bg-surface">
-        <div className={`${container} grid gap-8 py-12 md:grid-cols-3 md:py-16`}>
-          <article>
-            <p className="font-mono text-sm text-primary">01</p>
-            <h2 className="mt-2 text-xl font-semibold">AI proposes</h2>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              A later model can suggest that inconsistent references belong together and show the reason. This website does not call a model, score a match, or invent a suggestion.
+        <div className={`${container} grid items-start gap-8 py-12 md:grid-cols-12 md:py-16`}>
+          <div className="md:col-span-4">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Matching is a relationship</h2>
+            <p className="mt-3 text-base leading-7 text-secondary">
+              The same cash can clear one invoice, several invoices, or part of an instalment plan. Each pattern keeps a remainder instead of forcing a full match.
             </p>
-          </article>
-          <article>
-            <p className="font-mono text-sm text-secondary">02</p>
-            <h2 className="mt-2 text-xl font-semibold">Validation decides the bounds</h2>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              Amounts use integer minor units. An allocation cannot exceed either remainder, cross a currency, or reuse a pair. Those checks do not depend on a model.
-            </p>
-          </article>
-          <article>
-            <p className="font-mono text-sm text-teal">03</p>
-            <h2 className="mt-2 text-xl font-semibold">A person approves the action</h2>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              Classifying a balance as confirmed outstanding, recording an adjustment, or preparing a reminder is a manual decision. Disputed and unexplained amounts stay out of recovery.
-            </p>
-          </article>
+          </div>
+          <div className="md:col-span-8">
+            <ul className="divide-y divide-line border-y border-line md:hidden">
+              {relationships.map((row) => (
+                <li key={row[0]} className="py-3">
+                  <p className="text-sm font-semibold">{row[0]}</p>
+                  <p className="mt-1 text-sm leading-6 text-secondary">{row[1]}</p>
+                  <p className="mt-1 text-sm leading-6">{row[2]}</p>
+                </li>
+              ))}
+            </ul>
+            <table className="hidden w-full border-collapse text-sm md:table">
+              <caption className="sr-only">How common payment relationships are treated</caption>
+              <thead>
+                <tr className="border-b border-line text-left">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Relationship</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">What is compared</th>
+                  <th scope="col" className="py-2 font-semibold">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {relationships.map((row) => (
+                  <tr key={row[0]} className="border-b border-line">
+                    {row.map((cell) => (
+                      <td key={cell} className="py-3 pr-3 align-top leading-6">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section className={`${container} py-12 md:py-16`}>
-        <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Evidence stays attached</h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-secondary">
-          Every allocation stores the invoice, the payment, the amount, the currency and the time of the manual decision. An exception keeps its source, reason, amount and the next action. Removing an allocation restores both remainders because balances are calculated from the records, not overwritten.
-        </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-[14px] border border-line p-4">
-            <h3 className="font-semibold">Inside the boundary</h3>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              Invoice and statement reconciliation, exception review, and drafts for balances your team has confirmed. Read-only connections to banks, gateways and accounting tools are a later, authorised step.
-            </p>
+      <section className={`${container} grid gap-8 py-12 md:grid-cols-3 md:py-16`}>
+        <article>
+          <p className="font-mono text-sm text-primary">01</p>
+          <h2 className="mt-2 text-xl font-semibold">AI proposes</h2>
+          <p className="mt-2 text-sm leading-6 text-secondary">
+            RevenueTrace is designed so a suggested match can show why inconsistent references may belong together. In the workspace, your team still confirms every allocation.
+          </p>
+        </article>
+        <article>
+          <p className="font-mono text-sm text-secondary">02</p>
+          <h2 className="mt-2 text-xl font-semibold">Checks set the bounds</h2>
+          <p className="mt-2 text-sm leading-6 text-secondary">
+            An allocation cannot exceed either remainder, cross a currency, or reuse a pair. Those checks apply whether or not a suggestion was made.
+          </p>
+        </article>
+        <article>
+          <p className="font-mono text-sm text-teal">03</p>
+          <h2 className="mt-2 text-xl font-semibold">A person approves the action</h2>
+          <p className="mt-2 text-sm leading-6 text-secondary">
+            Classifying a balance as confirmed outstanding, recording an adjustment, or preparing a reminder is a decision your team makes. Disputed and unexplained amounts stay out of recovery.
+          </p>
+        </article>
+      </section>
+
+      <section className="border-t border-line bg-surface">
+        <div className={`${container} py-12 md:py-16`}>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Evidence stays attached</h2>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-secondary">
+            Every allocation keeps the invoice, the payment, the amount, the currency and the time of the decision. An exception keeps its source, reason, amount and the next action. Removing an allocation restores both remainders because balances are calculated from the records.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-[14px] border border-line bg-canvas p-4">
+              <h3 className="font-semibold">What the platform does</h3>
+              <p className="mt-2 text-sm leading-6 text-secondary">
+                Invoice and statement reconciliation, exception review, and drafts for balances your team has confirmed. Connections to banks, gateways and accounting tools are agreed with you before they are used.
+              </p>
+            </div>
+            <div className="rounded-[14px] border border-line bg-canvas p-4">
+              <h3 className="font-semibold">What it does not do</h3>
+              <p className="mt-2 text-sm leading-6 text-secondary">
+                RevenueTrace is not a general ledger, a bank, a payment processor, a debt collection agency or a financial chatbot. It does not hold customer funds or move them.
+              </p>
+            </div>
           </div>
-          <div className="rounded-[14px] border border-line p-4">
-            <h3 className="font-semibold">Outside the boundary</h3>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              RevenueTrace is not a general ledger, a bank, a payment processor, a debt purchaser or a financial chatbot. It does not need to hold customer funds, and this frontend does not move them.
-            </p>
-          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/how-it-works" className="font-semibold text-primary">
+              See how a reconciliation moves through the workspace
+            </Link>
+          </p>
         </div>
-        <p className="mt-6 text-sm">
-          <Link href="/how-it-works" className="font-semibold text-primary">
-            See the five-stage workflow
-          </Link>
-        </p>
       </section>
     </>
   );

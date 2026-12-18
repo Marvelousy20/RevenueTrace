@@ -1,81 +1,150 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { legalConfig } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How this RevenueTrace frontend handles form text, workspace records and file metadata.",
+  title: "Privacy Policy",
+  description: "How RevenueTrace handles contact enquiries, workspace records, browser storage and privacy requests.",
 };
+
+const privacyContact = legalConfig.privacyEmail || legalConfig.contactEmail;
 
 export default function PrivacyPage() {
   return (
     <article className="mx-auto w-full max-w-[42rem] px-5 py-10 md:px-8 md:py-14">
       <p className="text-sm font-semibold text-primary">Privacy</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">Privacy notice</h1>
+      <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">Privacy Policy</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
-        17 December 2026. This notice describes the website as it is built. It has not been certified, and it does not name a legal operator because that operator is not yet established. A production release needs a reviewed notice and a verified contact channel.
+        18 December 2026. This policy describes how RevenueTrace handles information on this website. It applies wherever you use the site. It is not limited to one country.
       </p>
-      <nav aria-label="On this page" className="mt-6 text-sm leading-7">
-        <a className="mr-4 text-primary" href="#scope">Scope</a>
-        <a className="mr-4 text-primary" href="#forms">Forms</a>
-        <a className="mr-4 text-primary" href="#workspace">Workspace</a>
-        <a className="mr-4 text-primary" href="#files">Files</a>
-        <a className="mr-4 text-primary" href="#storage">Storage</a>
-        <a className="mr-4 text-primary" href="#services">Services</a>
-        <a className="text-primary" href="#enquiries">Enquiries</a>
+      <p className="mt-3 text-base leading-7 text-secondary">
+        {legalConfig.operatorName
+          ? `The website is operated by ${legalConfig.operatorName}.`
+          : "The legal operator of this website has not been published on this page. That name will be added before a hosted service stores records on our behalf."}
+      </p>
+      <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm leading-7">
+        <a className="text-primary" href="#collected">Information collected</a>
+        <a className="text-primary" href="#records">Business records</a>
+        <a className="text-primary" href="#use">How information is used</a>
+        <a className="text-primary" href="#storage">Browser storage</a>
+        <a className="text-primary" href="#cookies">Cookies</a>
+        <a className="text-primary" href="#providers">Hosting and providers</a>
+        <a className="text-primary" href="#sharing">Sharing</a>
+        <a className="text-primary" href="#international">International processing</a>
+        <a className="text-primary" href="#retention">Retention and deletion</a>
+        <a className="text-primary" href="#rights">Your rights</a>
+        <a className="text-primary" href="#security">Security</a>
+        <a className="text-primary" href="#enquiries">Privacy enquiries</a>
+        <a className="text-primary" href="#changes">Changes</a>
       </nav>
 
-      <Section id="scope" title="Scope">
+      <Section id="collected" title="Information collected">
         <p>
-          This is a frontend for payment reconciliation and revenue recovery. Pages are rendered by the application. There is no account, no sign-in, and no transmission of workspace records to a reconciliation service.
+          The contact form asks for your full name, business email, company name, enquiry category, subject and message. Those details stay in the page while you complete the form.
+        </p>
+        <p>
+          The workspace asks for a business name, country or territory, reporting currency, optional branch names, and the invoice, payment, adjustment and evidence rows you choose to add. You may also select statement files. The site keeps the file name, size, type and last-modified time. It does not read the contents of those files.
+        </p>
+        <p>We do not ask you to create an account, and we do not ask for bank passwords or card numbers.</p>
+      </Section>
+
+      <Section id="records" title="Business and financial records">
+        <p>
+          Workspace records can include customer or payer names, invoice and payment references, amounts, currencies, dates, branches, classifications, notes and recovery drafts. Enter only records you are authorised to use. Do not enter records you consider confidential on a shared computer.
         </p>
       </Section>
-      <Section id="forms" title="Data entered into forms">
+
+      <Section id="use" title="How information is used">
         <p>
-          The contact form asks for name, business email, company, subject and message. Those values stay in the page until you leave it. Choosing Copy enquiry writes the composed text to the clipboard on your device. The form does not send the message and does not store it in session storage.
+          Contact details are used to respond to the enquiry you send. Workspace records are used to calculate the reconciliation position, allocations, exceptions and drafts you request in that browser.
         </p>
         <p>
-          The workspace asks for a business name, country or territory, reporting currency, optional branch names, and the invoice, payment, adjustment and evidence rows you choose to add. Those workspace values are described below.
-        </p>
-      </Section>
-      <Section id="workspace" title="Workspace records">
-        <p>
-          Records you add are kept for the current browser session so a refresh does not clear an in-progress reconciliation. The stored item is named <span className="font-mono text-[13px]">revenuetrace.workspace.v1</span> in session storage. It can include the profile, invoices, payments, allocations, adjustments, classifications, delivery notes, recovery drafts, missing-settlement notes and file metadata.
-        </p>
-        <p>
-          The workspace is not authenticated. Anyone with access to the browser profile can open the session storage for this site. Do not use a shared computer for records you consider confidential.
+          We do not use this website to sell personal information, and we do not send workspace records to an advertising network or a reconciliation model.
         </p>
       </Section>
-      <Section id="files" title="Local file selection">
+
+      <Section id="storage" title="Browser-based data storage">
         <p>
-          The records page accepts CSV, PDF and XLSX files so you can list what you intend to reconcile. The browser exposes the file name, size, type and last-modified time. This build does not read the file contents, does not parse them, and does not upload them. Closing the tab drops the session, including that metadata.
+          Records you add in the workspace are kept in this browser for the current tab, so a refresh does not clear work in progress. They are not uploaded to a RevenueTrace server from this website. Closing the tab, or choosing Reset workspace data in Settings, removes them.
+        </p>
+        <p>
+          The contact form does not keep a copy of your enquiry in that browser store. If a delivery address or form service is configured, the enquiry is sent to that channel when you submit it. If no channel is configured, the form tells you the enquiry was not sent.
         </p>
       </Section>
-      <Section id="storage" title="What is stored, and how to clear it">
+
+      <Section id="cookies" title="Cookies and similar technologies">
         <p>
-          This application writes workspace data to session storage only. It does not use local storage, IndexedDB, or an application cookie for those records. Reset workspace data, in Settings, removes the session item. You can also close the tab or clear site data in the browser.
-        </p>
-        <p>
-          No retention period is stated because the application does not keep a server copy. No deletion workflow beyond the reset control and your browser controls is provided.
+          This website does not set its own cookies, and it does not use local storage or a browser database for workspace records. A hosting provider may use technical cookies or logs to deliver the site. Those practices depend on the host and are not described here because a production host has not been confirmed for this notice.
         </p>
       </Section>
-      <Section id="services" title="Hosting, fonts and other services">
+
+      <Section id="providers" title="Hosting and third-party service providers">
         <p>
-          No analytics script, advertising tag or payment script is included. The contact form and the workspace do not call an application server, a model, a bank or a payment provider.
+          Pages are served by the website application. Typefaces are included with the site, so viewing a page does not request those fonts from a separate font service. No analytics script, advertising tag or payment script is included.
         </p>
         <p>
-          Plus Jakarta Sans, Inter and IBM Plex Mono are self-hosted with the site by the Next.js font loader. Viewing a page does not request those fonts from a third-party font site.
-        </p>
-        <p>
-          Hosting logs, if a host is later used, are not described here because no host and no log practice have been verified. Encryption, data residency and compliance certifications are not claimed.
-        </p>
-        <p>
-          If a later release processes records on a server, connects an account, or calls a model, this notice has to be replaced first and the business has to authorise that processing.
+          If a form service is later configured to receive enquiries, that provider processes the contact details you submit. Workspace records are not sent to a bank, payment gateway, accounting platform or email service from this website.
         </p>
       </Section>
+
+      <Section id="sharing" title="Data sharing">
+        <p>
+          We do not sell workspace records. Contact details are shared only with the channel used to receive the enquiry, and only when that channel is configured and you submit the form. We may disclose information if the law requires it, once an operator is named and that obligation applies.
+        </p>
+      </Section>
+
+      <Section id="international" title="International data processing">
+        <p>
+          RevenueTrace is intended for businesses in more than one country. While records stay in your browser, they remain on the device you are using. If a future service processes enquiries or records in another country, this policy will be updated before that processing begins.
+        </p>
+      </Section>
+
+      <Section id="retention" title="Data retention and deletion">
+        <p>
+          Workspace records last until you close the tab, reset the workspace, or clear site data in the browser. There is no server copy of those records from this website, so there is no separate retention period for them.
+        </p>
+        <p>
+          How long a delivered enquiry is kept depends on the contact channel, once that channel is published. You can ask for a delivered enquiry to be deleted using the privacy path below.
+        </p>
+      </Section>
+
+      <Section id="rights" title="Your privacy rights">
+        <p>
+          Depending on where you live, you may have rights to access, correct, delete or restrict personal information, or to object to certain uses. Because workspace records stay in your browser, you can remove them yourself with the reset control or by closing the tab.
+        </p>
+        <p>
+          For a contact enquiry that has been delivered, send a request through the privacy path below. We will respond using the contact details you provide, once a verified privacy contact is in place.
+        </p>
+      </Section>
+
+      <Section id="security" title="Data security">
+        <p>
+          Workspace records are available to anyone who can use the same browser profile on that device. This notice does not claim a security certification, an encryption standard, or a compliance attestation. Those claims will be made only if they are verified.
+        </p>
+      </Section>
+
       <Section id="enquiries" title="Privacy enquiries">
         <p>
-          A verified privacy contact is not configured. You can prepare a message on the <Link href="/contact?topic=privacy" className="font-semibold text-primary">contact page</Link> with the subject Privacy. Copy enquiry does not deliver it. Until a channel is published, that is the only privacy path this site provides.
+          Use the <Link href="/contact?topic=privacy" className="font-semibold text-primary">contact page</Link> and choose Privacy.
+          {privacyContact ? (
+            <>
+              {" "}
+              You can also write to{" "}
+              <a className="font-semibold text-primary" href={`mailto:${privacyContact}`}>
+                {privacyContact}
+              </a>
+              .
+            </>
+          ) : (
+            " A verified privacy email has not been published yet. The contact form will say so if a message cannot be delivered."
+          )}
+        </p>
+      </Section>
+
+      <Section id="changes" title="Changes to this policy">
+        <p>
+          This policy will be updated if the website starts storing records on a server, connecting an account, or using a new provider. The date at the top of the page shows when it last changed.
         </p>
       </Section>
     </article>

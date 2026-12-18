@@ -183,10 +183,10 @@ function Onboarding({ onContinue }: { onContinue: (profile: BusinessProfile) => 
         <Mark className="h-8 w-8" />
         <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.02em]">Open a local workspace</h1>
         <p className="mt-4 text-base leading-7 text-secondary">
-          Name the business, where it operates, and the currency you want new rows to use. Branches are optional. This creates a session on this device. It does not create an account.
+          Name the business, where it operates, and the currency you want new rows to use. Branches are optional. This opens a workspace in this browser. It does not create an account.
         </p>
         <p className="mt-3 text-sm leading-6 text-secondary">
-          Records stay in session storage until you reset them or close the tab. Nothing is sent to a server.
+          Records stay in this browser until you reset them or close the tab. They are not uploaded.
         </p>
       </div>
       <form onSubmit={submit} noValidate className="rounded-[14px] border border-line bg-surface p-5 lg:col-span-7">

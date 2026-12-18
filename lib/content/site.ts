@@ -1,9 +1,9 @@
 export const enquiryTopics = [
-  { id: "product", label: "Product enquiries" },
-  { id: "historical", label: "Historical reconciliation" },
+  { id: "general", label: "General enquiries" },
+  { id: "sales", label: "Sales" },
   { id: "enterprise", label: "Enterprise integrations" },
+  { id: "support", label: "Technical support" },
   { id: "privacy", label: "Privacy" },
-  { id: "support", label: "Support" },
 ] as const;
 
 export type EnquiryTopicId = (typeof enquiryTopics)[number]["id"];
@@ -14,8 +14,8 @@ export const workflowStages = [
     index: "01",
     title: "Bring records together",
     summary: "Business profile, channels, invoices and statements enter one working set.",
-    body: "Start with the business profile, the accounts and channels you are authorised to review, and the invoice and statement files you choose locally. A later release can extract those files into standardised records. This build keeps the file metadata and the rows you enter yourself.",
-    points: ["Business, country and reporting currency", "Invoice, sales and payment rows", "Statement files inspected locally, not uploaded"],
+    body: "Start with the business, the country or territory, and the reporting currency. Add the invoices, sales records and payments your team is authorised to review. Statement files can be listed beside those rows so the source stays visible.",
+    points: ["Business, country and reporting currency", "Invoices, sales and payments", "Statement files kept with their details"],
   },
   {
     id: "match",
@@ -38,7 +38,7 @@ export const workflowStages = [
     index: "04",
     title: "Recover revenue",
     summary: "Only a verified balance can move into a follow-up draft.",
-    body: "Recovery starts from a balance a person has confirmed. The draft can become a statement, a reminder, a request for a remittance advice, or a note of a payment commitment. Disputes and unclassified amounts stay out of that queue. Payment links and sending sit with the business and its payment provider, outside this frontend.",
+    body: "Recovery starts from a balance a person has confirmed. The draft can become a statement, a reminder, a request for remittance advice, or a note of a payment commitment. Disputed and unclassified amounts stay out of that queue. Sending the statement, and any payment link, stays with your team and your payment provider.",
     points: ["Confirmed balances only", "Editable statement draft", "Disputes held for review"],
   },
   {
@@ -46,8 +46,8 @@ export const workflowStages = [
     index: "05",
     title: "Monitor continuously",
     summary: "History, alerts and branch performance follow once data can refresh.",
-    body: "A connected release can refresh the position as authorised data arrives, keep the reconciliation history, and compare branches and channels. This workspace records the decisions made in the current browser session and the time of the latest local change.",
-    points: ["Reconciliation history", "Branch and channel view", "No live feed in this build"],
+    body: "Keep the reconciliation history, compare branches and channels, and return to the same position as new records arrive. The workspace shows the decisions your team has made and the time of the latest change.",
+    points: ["Reconciliation history", "Branch and channel view", "A position your team can return to"],
   },
 ] as const;
 
@@ -137,76 +137,41 @@ export const faqs = [
     id: "authority",
     question: "Who can approve a balance or a collection step?",
     answer:
-      "A person who is authorised to use the underlying records. The product model is that software may propose a relationship, deterministic checks test the amount, currency and duplicates, and a person approves what can be adjusted or collected. This frontend has no accounts, roles or connected approval service. Every classification and allocation is a manual decision in the browser session.",
+      "Someone authorised to use the underlying records. RevenueTrace can propose a relationship. Checks then test the amount, the currency and whether the pair was already used. A person approves an allocation, an adjustment or a recovery step. A proposal does not become a confirmed balance on its own.",
   },
   {
     id: "currencies",
     question: "How are currencies treated?",
     answer:
-      "Each record keeps its ISO currency code. Amounts are validated in minor units, so a dollar-and-cent currency cannot be over-allocated by a rounding error. Different currencies are never added together, and this build does not convert them. Choose a reporting currency for the workspace; it sets the default for new rows and the order of the overview.",
+      "Each record keeps its own currency. Different currencies are shown separately and are not added together or converted. The reporting currency sets the default for new rows and the order of the overview.",
   },
   {
     id: "data",
     question: "What happens to data entered on this site?",
     answer:
-      "Workspace records stay in session storage in this browser tab. Closing the tab or resetting the workspace clears them. File contents are not read or stored. The contact form copies an enquiry to the clipboard and does not send it. No reconciliation model, bank or payment service is contacted.",
-  },
-] as const;
-
-export const pricingPlans = [
-  {
-    id: "essentials",
-    name: "Essentials",
-    basis: "Transaction-volume subscription",
-    summary: "One reporting entity reconciling invoices, sales records and incoming payments.",
-    covers: [
-      "A single-entity reconciliation workflow",
-      "Partial payments, combined transfers and instalments",
-      "Exception review with the source record attached",
-      "Recovery drafts limited to confirmed balances",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    basis: "Transaction-volume subscription with multi-branch monitoring",
-    summary: "Several branches or locations, with the same controls over matching and recovery.",
-    covers: [
-      "Branch-level records inside one workspace",
-      "Bank, gateway and local deposit channels kept distinct",
-      "A position that can be filtered by branch and period",
-      "The same rule that unverified gaps are not collected",
-    ],
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    basis: "Scoped integrations and an agreed operating model",
-    summary: "Organisations that need authorised read-only connections and a defined operating scope.",
-    covers: [
-      "Read-only connections agreed per system, when that release exists",
-      "Entities, channels and historical periods defined before work starts",
-      "Permissions for the people allowed to approve a balance",
-      "Commercial terms agreed before any paid use",
-    ],
+      "Records you add in the workspace stay in this browser until you close the tab or reset the workspace. File contents are not read. A contact enquiry is sent only when a delivery address has been configured. The privacy notice describes the handling in full.",
   },
 ] as const;
 
 export const principles = [
   {
-    title: "Trace the payment",
-    body: "Every applied amount keeps the invoice, the payment, the currency and the time of the manual decision.",
+    title: "Every payment should be traceable",
+    body: "An applied amount keeps the invoice, the payment, the currency and the moment the decision was made.",
   },
   {
-    title: "Explain the difference",
-    body: "A discrepancy stays open until it is matched, adjusted with a reason, disputed, or left unresolved on purpose.",
+    title: "Every discrepancy should have an explanation",
+    body: "A difference stays open until it is matched, adjusted with a reason, disputed, or left unresolved on purpose.",
   },
   {
-    title: "Recover a verified balance",
-    body: "A reminder is available only after a person classifies the remaining amount as confirmed outstanding.",
+    title: "Every recovery should begin with a verified balance",
+    body: "A statement or reminder is prepared only after a person confirms that the remaining amount is still owed.",
   },
   {
-    title: "Keep authority with the business",
-    body: "The platform does not take custody of funds, replace the ledger, or send a demand on its own.",
+    title: "Businesses retain control",
+    body: "Your team approves what can be allocated, adjusted or followed up. RevenueTrace does not take custody of funds.",
+  },
+  {
+    title: "AI supports accountability",
+    body: "A suggested match is there to be checked. It does not replace the person who confirms the balance.",
   },
 ] as const;

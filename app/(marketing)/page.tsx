@@ -3,10 +3,10 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { EvidenceStrip } from "@/components/marketing/evidence-strip";
 import { FaqList } from "@/components/marketing/faq-list";
-import { GapCalculator } from "@/components/marketing/gap-calculator";
 import { ReconciliationFlow } from "@/components/marketing/reconciliation-flow";
-import { WorkflowExplorer } from "@/components/marketing/workflow-explorer";
-import { industries, pricingPlans } from "@/lib/content/site";
+import { industries } from "@/lib/content/site";
+import { formatMoney } from "@/lib/domain/money";
+import { pricingCurrency, pricingPlans } from "@/lib/content/pricing";
 
 export const metadata: Metadata = {
   title: "Account for every payment",
@@ -15,12 +15,43 @@ export const metadata: Metadata = {
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
-const relationships = [
-  ["One payment, one invoice", "Amount, reference and payer", "Full match or a stated remainder"],
-  ["One payment, several invoices", "A combined transfer against open items", "Split allocation"],
-  ["Several payments, one invoice", "Instalments against the balance", "A running remainder"],
-  ["Name or reference differs", "Payer name against the customer record", "Held for a person to review"],
-  ["Same reference twice", "Identifier, amount and source", "Duplicate blocked"],
+const capabilities = [
+  {
+    title: "Intelligent payment reconciliation",
+    body: "Bring invoices, bank transactions and payment records into one working position, including partial payments and combined transfers.",
+    tone: "bg-indigo-soft text-primary",
+    icon: "match",
+  },
+  {
+    title: "Revenue discrepancy detection",
+    body: "See where recorded sales and recognised collections differ, and keep each difference open until it has an explanation.",
+    tone: "bg-warning-soft text-warning",
+    icon: "gap",
+  },
+  {
+    title: "Outstanding invoice management",
+    body: "Follow unpaid invoices with their remaining balance, currency and the evidence attached to each one.",
+    tone: "bg-teal-soft text-teal",
+    icon: "invoice",
+  },
+  {
+    title: "Evidence-backed decisions",
+    body: "A suggested match is checked against amount, currency and remaining balance. A person confirms what can be allocated or collected.",
+    tone: "bg-[#e8efff] text-[#1d4ed8]",
+    icon: "evidence",
+  },
+  {
+    title: "Revenue recovery workflows",
+    body: "Prepare a statement or reminder only after a balance has been verified as still owed. Disputed amounts stay out of that queue.",
+    tone: "bg-indigo-soft text-primary",
+    icon: "recover",
+  },
+  {
+    title: "Multi-location and multi-currency",
+    body: "Work across branches and keep each currency separate. Amounts are never added across currencies or converted in silence.",
+    tone: "bg-teal-soft text-teal",
+    icon: "globe",
+  },
 ] as const;
 
 export default function HomePage() {
@@ -42,9 +73,6 @@ export default function HomePage() {
                 {brand.secondaryCta}
               </Link>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-6 text-secondary">
-              The workspace keeps what you enter in this browser. It does not create an account or submit records.
-            </p>
           </div>
           <div className="lg:col-span-7">
             <ReconciliationFlow />
@@ -54,141 +82,41 @@ export default function HomePage() {
 
       <EvidenceStrip />
 
-      <section className="py-12 md:py-16" aria-labelledby="workflow-heading">
+      <section className="py-12 md:py-14" aria-labelledby="capabilities-heading">
         <div className={container}>
-          <div className="mb-6 max-w-2xl">
-            <h2 id="workflow-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-              Five stages, one position
-            </h2>
-            <p className="mt-3 text-base leading-7 text-secondary md:text-lg">
-              Records come in, matches are tested, differences are named, and only a verified balance moves toward recovery.
-            </p>
-          </div>
-          <WorkflowExplorer />
-        </div>
-      </section>
-
-      <section className="border-t border-line py-12 md:py-16" aria-labelledby="matrix-heading">
-        <div className={`${container} grid items-start gap-8 lg:grid-cols-12`}>
-          <div className="lg:col-span-4">
-            <h2 id="matrix-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-              Matching is a relationship, not a guess
+          <div className="max-w-2xl">
+            <h2 id="capabilities-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+              From payment records to a position you can act on
             </h2>
             <p className="mt-3 text-base leading-7 text-secondary">
-              The same cash can clear one invoice, several invoices, or part of an instalment plan. Each pattern keeps a remainder instead of forcing a full match.
+              RevenueTrace is for finance teams that need to know what was earned, what arrived, and what is genuinely still owed.
             </p>
           </div>
-          <div className="lg:col-span-8">
-            <ul className="divide-y divide-line border-y border-line md:hidden">
-              {relationships.map((row) => (
-                <li key={row[0]} className="py-3">
-                  <p className="text-sm font-semibold">{row[0]}</p>
-                  <p className="mt-1 text-sm leading-6 text-secondary">{row[1]}</p>
-                  <p className="mt-1 text-sm leading-6">{row[2]}</p>
-                </li>
-              ))}
-            </ul>
-            <table className="hidden w-full border-collapse text-sm md:table">
-              <caption className="sr-only">How common payment relationships are treated</caption>
-              <thead>
-                <tr className="border-b border-line text-left">
-                  <th scope="col" className="py-2 pr-3 font-semibold">Relationship</th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">What is compared</th>
-                  <th scope="col" className="py-2 font-semibold">Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                {relationships.map((row) => (
-                  <tr key={row[0]} className="border-b border-line">
-                    {row.map((cell) => (
-                      <td key={cell} className="py-3 pr-3 align-top leading-6">
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {capabilities.map((item) => (
+              <article key={item.title} className="rounded-[14px] border border-line bg-surface p-5">
+                <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${item.tone}`} aria-hidden="true">
+                  <CapabilityMark name={item.icon} />
+                </span>
+                <h3 className="mt-3 text-base font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface py-12 md:py-16" aria-labelledby="evidence-review-heading">
-        <div className={`${container} grid items-start gap-8 lg:grid-cols-12`}>
-          <div className="order-2 lg:order-1 lg:col-span-6">
-            <div className="rounded-[14px] border border-line bg-canvas p-4 md:p-5">
-              <p className="text-sm font-semibold">Evidence</p>
-              <dl className="mt-3 divide-y divide-line text-sm">
-                <Row term="Source" value="Bank transaction, kept beside the invoice it may settle" />
-                <Row term="Compared with" value="Invoice reference, amount, currency and date" />
-                <Row term="Validation" value="Currency matches. Amount is within both remainders. Pair is not already allocated." />
-                <Row term="Decision" value="Awaiting a person. Nothing in this panel is approved." />
-                <Row term="Model proposal" value="Empty. No reconciliation model is connected in this build." />
-              </dl>
-            </div>
-          </div>
-          <div className="order-1 lg:order-2 lg:col-span-6">
-            <h2 id="evidence-review-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-              A proposal is not an approval
-            </h2>
-            <p className="mt-3 text-base leading-7 text-secondary">
-              A model may later suggest that two records belong together. Validation checks the amount, the currency and whether the pair was already used. A person decides what can be allocated, adjusted or collected.
-            </p>
-            <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-              <li className="rounded-xl border border-line bg-indigo-soft p-3">
-                <p className="text-sm font-semibold text-primary">Propose</p>
-                <p className="mt-1 text-sm leading-6 text-ink">A possible link between records, with the reason visible.</p>
-              </li>
-              <li className="rounded-xl border border-line bg-canvas p-3">
-                <p className="text-sm font-semibold">Validate</p>
-                <p className="mt-1 text-sm leading-6 text-ink">Deterministic checks on amount, currency and duplicates.</p>
-              </li>
-              <li className="rounded-xl border border-teal/30 bg-teal-soft p-3">
-                <p className="text-sm font-semibold text-teal">Approve</p>
-                <p className="mt-1 text-sm leading-6 text-ink">An authorised person accepts the allocation or the balance.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 md:py-16" aria-labelledby="movement-heading">
-        <div className={container}>
-          <div className="mb-6 grid gap-4 lg:grid-cols-2">
-            <div>
-              <h2 id="movement-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-                Applying old cash is not collecting new cash
-              </h2>
-              <p className="mt-3 text-base leading-7 text-secondary">
-                Recognised collections rise when a receipt is allocated. Verified new recovery rises only when that receipt was entered as money collected after the balance was confirmed.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-[14px] border border-line p-4">
-                <p className="text-sm font-semibold">Prior receipt</p>
-                <p className="mt-2 text-sm leading-6 text-secondary">Already received. Allocating it explains cash you hold. It does not create a recovery result.</p>
-              </div>
-              <div className="rounded-[14px] border border-teal/30 bg-teal-soft p-4">
-                <p className="text-sm font-semibold text-teal">New cash</p>
-                <p className="mt-2 text-sm leading-6 text-ink">Collected against a confirmed balance. Collections and verified new recovery both increase.</p>
-              </div>
-            </div>
-          </div>
-          <GapCalculator />
-        </div>
-      </section>
-
-      <section className="border-t border-line py-12 md:py-16" aria-labelledby="industries-heading">
+      <section className="border-t border-line bg-surface py-12 md:py-14" aria-labelledby="industries-heading">
         <div className={container}>
           <div className="mb-2 flex items-end justify-between gap-4">
             <h2 id="industries-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-              Where the records get messy
+              Built for businesses that collect in more than one way
             </h2>
             <Link href="/industries" className="hidden text-sm font-semibold text-primary sm:inline">
-              All industry workflows
+              Industry workflows
             </Link>
           </div>
-          <div className="divide-y divide-line border-y border-line">
+          <div className="mt-4 divide-y divide-line border-y border-line">
             {industries.map((industry) => (
               <article key={industry.id} className="grid gap-2 py-4 md:grid-cols-[240px_1fr] md:gap-8">
                 <h3 className="text-base font-semibold">{industry.title}</h3>
@@ -197,35 +125,45 @@ export default function HomePage() {
             ))}
           </div>
           <Link href="/industries" className="mt-4 inline-flex text-sm font-semibold text-primary sm:hidden">
-            All industry workflows
+            Industry workflows
           </Link>
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface py-12 md:py-16" aria-labelledby="model-heading">
+      <section className="py-12 md:py-14" aria-labelledby="pricing-heading">
         <div className={container}>
-          <h2 id="model-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-            Priced on volume, scoped before work
-          </h2>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-secondary">
-            The commercial model is a transaction-volume subscription, with historical reconciliation scoped separately and multi-branch monitoring available on a wider plan. A future performance fee, where agreed, applies to verified new cash only.
-          </p>
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="pricing-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+                Plans that follow transaction volume
+              </h2>
+              <p className="mt-3 text-base leading-7 text-secondary">
+                Essentials and Growth are proposed monthly plans. Enterprise is scoped with you. Checkout is not available on this website. Request early access to talk through the plan that fits.
+              </p>
+            </div>
+            <Link href="/pricing" className="text-sm font-semibold text-primary">
+              Compare plans
+            </Link>
+          </div>
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {pricingPlans.map((plan) => (
-              <article key={plan.id} className="rounded-[14px] border border-line bg-canvas p-4">
+              <article key={plan.id} className={`rounded-[14px] border bg-surface p-5 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
                 <h3 className="text-lg font-semibold">{plan.name}</h3>
-                <p className="mt-1 font-mono text-xs leading-5 text-primary">{plan.basis}</p>
+                <p className="mt-2 font-mono text-2xl tracking-[-0.03em]">
+                  {plan.monthlyCents === null ? "Custom" : formatMoney(plan.monthlyCents, pricingCurrency, "en")}
+                </p>
+                <p className="mt-1 text-sm text-secondary">{plan.monthlyCents === null ? "Agreed scope" : "per month"}</p>
                 <p className="mt-3 text-sm leading-6 text-secondary">{plan.summary}</p>
               </article>
             ))}
           </div>
-          <p className="mt-4 text-sm leading-6 text-secondary">
-            Rates are not published here. <Link href="/pricing" className="font-semibold text-primary">Read the pricing model</Link>.
-          </p>
+          <Link href="/contact?topic=sales" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+            Request early access
+          </Link>
         </div>
       </section>
 
-      <section className="py-12 md:py-16" aria-labelledby="faq-heading">
+      <section className="border-t border-line py-12 md:py-14" aria-labelledby="faq-heading">
         <div className={container}>
           <h2 id="faq-heading" className="mb-4 font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
             Questions finance teams ask first
@@ -237,9 +175,9 @@ export default function HomePage() {
       <section className="bg-ink-deep text-white">
         <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-end md:justify-between md:py-12`}>
           <div className="max-w-xl">
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Bring your own records into the workspace.</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">See the position from your own records.</h2>
             <p className="mt-3 text-base leading-7 text-white/80">
-              Add invoices and payments locally. The position stays unknown until you enter it, and no balance is confirmed for you.
+              Open the workspace, add the invoices and payments you are authorised to review, and confirm each balance yourself.
             </p>
           </div>
           <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
@@ -251,11 +189,49 @@ export default function HomePage() {
   );
 }
 
-function Row({ term, value }: { term: string; value: string }) {
+function CapabilityMark({ name }: { name: (typeof capabilities)[number]["icon"] }) {
+  const common = { viewBox: "0 0 16 16", className: "h-4 w-4", fill: "none", stroke: "currentColor", strokeWidth: 1.6 };
+  if (name === "gap") {
+    return (
+      <svg {...common}>
+        <path d="M3 12V7M8 12V4M13 12V9" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "invoice") {
+    return (
+      <svg {...common}>
+        <path d="M4 2.5h6l2.5 2.5V13.5H4z" />
+        <path d="M10 2.5V5h2.5M6 8h4M6 10.5h3" />
+      </svg>
+    );
+  }
+  if (name === "evidence") {
+    return (
+      <svg {...common}>
+        <circle cx="7" cy="7" r="3.2" />
+        <path d="M9.4 9.4 13 13" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "recover") {
+    return (
+      <svg {...common}>
+        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (name === "globe") {
+    return (
+      <svg {...common}>
+        <circle cx="8" cy="8" r="5.2" />
+        <path d="M3 8h10M8 2.8c1.6 1.8 2.4 3.5 2.4 5.2S9.6 11.4 8 13.2C6.4 11.4 5.6 9.7 5.6 8S6.4 4.6 8 2.8z" />
+      </svg>
+    );
+  }
   return (
-    <div className="grid gap-1 py-2.5 sm:grid-cols-[140px_1fr]">
-      <dt className="font-medium text-ink">{term}</dt>
-      <dd className="text-secondary">{value}</dd>
-    </div>
+    <svg {...common}>
+      <path d="M3 5.5h6M3 10.5h6M11 4v8" strokeLinecap="round" />
+    </svg>
   );
 }

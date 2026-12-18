@@ -4,49 +4,96 @@ import { principles } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "RevenueTrace helps finance teams tell recorded sales from actual collections, with recovery limited to a verified balance.",
+  description:
+    "RevenueTrace helps finance teams see the revenue they earn, explain payment discrepancies and recover genuinely outstanding balances.",
 };
 
-const container = "mx-auto w-full max-w-[42rem] px-5 py-10 md:px-8 md:py-14";
+const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
 export default function AboutPage() {
   return (
-    <article className={container}>
-      <p className="text-sm font-semibold text-primary">About</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">Why this exists</h1>
-      <p className="mt-6 text-lg leading-8 text-ink">
-        RevenueTrace is designed to help finance teams understand the difference between recorded sales and actual collections. We believe that every payment should be traceable, every discrepancy should have an explanation, and recovery should begin with a verified balance. Our approach brings reconciliation and collections into one workflow while allowing businesses to retain their existing accounting systems.
-      </p>
+    <>
+      <header className="border-b border-line">
+        <div className={`${container} grid gap-8 py-10 md:grid-cols-12 md:py-14`}>
+          <div className="md:col-span-7">
+            <p className="text-sm font-semibold text-primary">About</p>
+            <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">
+              Complete visibility into the revenue a business earns
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
+              RevenueTrace is designed to help finance teams eliminate uncertainty around payments, understand financial discrepancies and recover genuinely outstanding revenue.
+            </p>
+          </div>
+          <aside className="rounded-[16px] bg-gradient-to-br from-[#4338CA] via-[#3b4fd8] to-[#2563EB] p-px md:col-span-5">
+            <div className="h-full rounded-[15px] bg-surface p-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">Our mission</p>
+              <p className="mt-3 text-base leading-7 text-ink">
+                We believe businesses should have complete visibility into the revenue they earn.
+              </p>
+              <p className="mt-3 text-sm leading-6 text-secondary">
+                The work starts with the records a business already holds: invoices, bank transactions and payment evidence.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </header>
 
-      <h2 className="mt-10 font-display text-2xl font-semibold">Mission</h2>
-      <p className="mt-3 text-base leading-7 text-secondary">
-        Give a finance team one working position: what was earned, what was received, what was applied, what was adjusted, and what is still unexplained. Recovery follows that position. It does not replace it.
-      </p>
+      <section className={`${container} grid gap-8 py-12 md:grid-cols-12 md:py-16`}>
+        <div className="md:col-span-4">
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Why RevenueTrace exists</h2>
+        </div>
+        <div className="space-y-4 text-base leading-7 text-secondary md:col-span-8">
+          <p>
+            Businesses receive payments across multiple bank accounts, payment gateways, branches and sales channels. Matching those payments against invoices can be time-consuming, particularly when references are inconsistent, payments are split or multiple invoices are settled together.
+          </p>
+          <p>
+            RevenueTrace brings reconciliation, discrepancy investigation and revenue recovery into one intelligent workflow.
+          </p>
+        </div>
+      </section>
 
-      <h2 className="mt-10 font-display text-2xl font-semibold">Who it is for</h2>
-      <p className="mt-3 text-base leading-7 text-secondary">
-        International wholesale distributors, retailers, e-commerce companies, logistics firms, private schools, property managers and other businesses that collect through more than one channel or location. The product starts with invoices and statements the business is authorised to use. It is not limited to one country or one currency.
-      </p>
+      <section className="border-y border-line bg-surface">
+        <div className={`${container} py-12 md:py-16`}>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Our vision</h2>
+          <p className="mt-4 max-w-3xl text-xl leading-8 text-ink">
+            To make accurate, transparent and intelligent revenue operations accessible to businesses worldwide.
+          </p>
+        </div>
+      </section>
 
-      <h2 className="mt-10 font-display text-2xl font-semibold">Models and checks</h2>
-      <p className="mt-3 text-base leading-7 text-secondary">
-        Inconsistent references are a normal part of collections. A reconciliation model can propose that a transfer, a short reference and an invoice belong together. Deterministic validation then tests the amount, the currency, the remaining balances and whether the pair was already used. An authorised person approves an allocation, an adjustment or a collection step. A proposal never becomes a ledger entry on its own.
-      </p>
+      <section className={`${container} py-12 md:py-16`} aria-labelledby="principles-heading">
+        <h2 id="principles-heading" className="font-display text-3xl font-semibold tracking-[-0.02em]">
+          Our principles
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {principles.map((principle, index) => (
+            <article key={principle.title} className={`rounded-[14px] border border-line p-5 ${index === principles.length - 1 ? "md:col-span-2" : ""}`}>
+              <p className="font-mono text-xs text-primary">0{index + 1}</p>
+              <h3 className="mt-2 text-lg font-semibold">{principle.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-secondary">{principle.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      <h2 className="mt-10 font-display text-2xl font-semibold">Principles</h2>
-      <div className="mt-4 divide-y divide-line border-y border-line">
-        {principles.map((principle) => (
-          <section key={principle.title} className="py-4">
-            <h3 className="font-semibold">{principle.title}</h3>
-            <p className="mt-1 text-sm leading-6 text-secondary">{principle.body}</p>
-          </section>
-        ))}
-      </div>
-
-      <h2 className="mt-10 font-display text-2xl font-semibold">What this site is</h2>
-      <p className="mt-3 text-base leading-7 text-secondary">
-        A complete frontend for that product. The name RevenueTrace is provisional. No legal entity, office or contact address is published because those details are not yet established. The <Link href="/workspace" className="font-semibold text-primary">workspace</Link> runs in the browser. Read the <Link href="/privacy" className="font-semibold text-primary">privacy notice</Link> for the exact handling of what you type.
-      </p>
-    </article>
+      <section className="bg-ink-deep text-white">
+        <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-end md:justify-between md:py-12`}>
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Start with the records you already have.</h2>
+            <p className="mt-3 text-base leading-7 text-white/80">
+              Open the workspace, or tell us how your team currently matches payments to invoices.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+              Explore the workspace
+            </Link>
+            <Link href="/contact?topic=general" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white">
+              Contact us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

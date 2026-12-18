@@ -1,15 +1,31 @@
 export const brand = {
   name: "RevenueTrace",
-  nameStatus:
-    "RevenueTrace is a provisional product name. It is not presented here as a registered trademark or a legal entity.",
   headline: "Account for every payment. Recover what you're owed.",
   supporting:
-    "Bring invoices, sales records and payment data together. Identify what has been paid, what remains outstanding and what needs investigation with AI-powered revenue reconciliation.",
+    "Bring your invoices, bank transactions and payment records together. Identify discrepancies, understand outstanding balances and streamline revenue recovery with AI-powered reconciliation.",
+  footer:
+    "RevenueTrace is an AI-powered revenue reconciliation and recovery platform designed to help businesses understand their payments, resolve discrepancies and manage outstanding revenue.",
   primaryCta: "Explore the workspace",
   secondaryCta: "See how it works",
   description:
-    "RevenueTrace helps finance teams reconcile payments, investigate discrepancies and recover verified outstanding revenue.",
+    "RevenueTrace helps businesses reconcile payments, investigate discrepancies and recover verified outstanding revenue.",
   storageKey: "revenuetrace.workspace.v1",
+} as const;
+
+/**
+ * Public contact and legal details. Leave blank until the operator supplies them.
+ * NEXT_PUBLIC_CONTACT_EMAIL — mailbox that should receive enquiries.
+ * NEXT_PUBLIC_CONTACT_ENDPOINT — optional HTTPS form endpoint. A message is marked sent only after a successful response.
+ * NEXT_PUBLIC_LEGAL_OPERATOR — legal name of the operating organisation.
+ * NEXT_PUBLIC_GOVERNING_LAW — governing law, once chosen.
+ * NEXT_PUBLIC_PRIVACY_EMAIL — privacy contact, if different from the main mailbox.
+ */
+export const legalConfig = {
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() ?? "",
+  operatorName: process.env.NEXT_PUBLIC_LEGAL_OPERATOR?.trim() ?? "",
+  governingLaw: process.env.NEXT_PUBLIC_GOVERNING_LAW?.trim() ?? "",
+  privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() ?? "",
 } as const;
 
 export const marketingNav = [
@@ -20,19 +36,30 @@ export const marketingNav = [
   { href: "/about", label: "About" },
 ] as const;
 
-export const legalNav = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-] as const;
+export const footerNav = {
+  product: [
+    { href: "/platform", label: "Platform" },
+    { href: "/how-it-works", label: "How it works" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/workspace", label: "Workspace" },
+  ],
+  solutions: [{ href: "/industries", label: "Industries" }],
+  company: [
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ],
+  legal: [
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+  ],
+} as const;
 
 export const workspaceNav = [
-  { href: "/workspace", label: "Overview", description: "Position for this session" },
+  { href: "/workspace", label: "Overview", description: "Revenue position" },
   { href: "/workspace/records", label: "Records", description: "Invoices, payments and files" },
-  { href: "/workspace/matching", label: "Matching", description: "Manual allocations" },
+  { href: "/workspace/matching", label: "Matching", description: "Apply payments" },
   { href: "/workspace/exceptions", label: "Exceptions", description: "Classify differences" },
-  { href: "/workspace/recovery", label: "Recovery", description: "Drafts for confirmed balances" },
-  { href: "/workspace/reports", label: "Reports", description: "Summary and CSV export" },
-  { href: "/workspace/settings", label: "Settings", description: "Profile, locale and reset" },
+  { href: "/workspace/recovery", label: "Recovery", description: "Verified balances" },
+  { href: "/workspace/reports", label: "Reports", description: "Summary and export" },
+  { href: "/workspace/settings", label: "Settings", description: "Profile and reset" },
 ] as const;

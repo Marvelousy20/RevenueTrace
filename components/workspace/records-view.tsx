@@ -188,7 +188,7 @@ export function RecordsView() {
   return (
     <div>
       <PageHeader title="Records" lede="Enter the rows you want to reconcile. Files stay on this device: only the name, size and type are kept for the session." />
-      <Notice>Session-only handling. Nothing on this page is uploaded, parsed or sent to a model.</Notice>
+      <Notice>Files stay on this device. Only the name, size and type are kept, and the contents are not read.</Notice>
 
       <section className="mt-4 rounded-[14px] border border-line bg-surface p-4">
         <h2 className="text-sm font-semibold">Statement files</h2>

@@ -1,30 +1,40 @@
 # RevenueTrace
 
-Frontend for a payment reconciliation and revenue recovery workspace. Finance teams bring invoices, sales records and payments together, match them manually, classify what a gap means, and draft recovery only for balances a person has confirmed.
+RevenueTrace is an AI-powered revenue reconciliation and recovery platform. Finance teams bring invoices, bank transactions and payment records together, investigate discrepancies, and prepare recovery only for balances a person has confirmed.
 
-RevenueTrace is a provisional product name. This repository does not establish a legal entity, a trademark, or a public contact channel.
-
-This build is the website and the local workspace. It does not connect to banks, payment gateways, accounting systems, email, or a reconciliation model.
+This repository is the website and the browser workspace. It does not connect to banks, payment gateways, accounting systems, or a live reconciliation model. Paid checkout is not offered.
 
 ## What is implemented
 
-- Marketing pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, and a not-found page.
-- A local workspace: overview, records, matching, exceptions, recovery, reports, and settings.
-- Session storage under `revenuetrace.workspace.v1`. Closing the tab or resetting in Settings clears it. The app does not use `localStorage`, IndexedDB, or its own cookies for records.
+- Public pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, and a not-found page.
+- Proposed plans in `lib/content/pricing.ts`: Essentials at USD 49 per month, Growth at USD 149 per month, Enterprise on request, and a 20% annual discount. Calls to action open an enquiry. They do not start a subscription.
+- A browser workspace: overview, records, matching, exceptions, recovery, reports, and settings.
+- Workspace records stay in the current browser tab. Closing the tab or resetting in Settings clears them. The app does not use `localStorage`, IndexedDB, or its own cookies for those records.
 - Manual records for invoices, sales, bank transactions, gateway settlements, receipts, and delivery evidence. File selection keeps name, size, type, and last modified time. File contents are not read.
 - Manual allocations in integer minor units: one-to-one, one-to-many, and many-to-one. Over-allocation, duplicate pairs, cross-currency pairs, and a many-to-many split in one step are rejected. Undo restores both remainders.
 - Exception classification that keeps confirmed outstanding, unallocated cash, approved adjustments, unresolved differences, disputes, and review separate.
 - Recovery drafts only for confirmed outstanding balances with a remaining amount. Copy stays on the device.
 - A CSV export of the current session. Cells are quoted, and spreadsheet formula prefixes are escaped.
-- A blank calculator on the homepage. Blank means unknown. Amounts stay in one selected currency.
+- A blank calculator on How it works. Blank means unknown. Amounts stay in one selected currency.
 
-## What this build does not do
+## Contact and legal configuration
+
+Copy `.env.example` and supply the operator’s real details. Do not invent an address.
+
+- `NEXT_PUBLIC_CONTACT_EMAIL` — mailbox that should receive enquiries. If this is set and no form endpoint is set, submit opens the visitor’s email app. The site does not claim the message was sent.
+- `NEXT_PUBLIC_CONTACT_ENDPOINT` — optional HTTPS form endpoint. A message is marked sent only after a successful response.
+- `NEXT_PUBLIC_LEGAL_OPERATOR` — legal name of the operating organisation.
+- `NEXT_PUBLIC_GOVERNING_LAW` — governing law, once chosen.
+- `NEXT_PUBLIC_PRIVACY_EMAIL` — privacy contact, if different from the main mailbox.
+
+If neither a contact email nor an endpoint is set, the contact form still validates and then states that the enquiry was not sent.
+
+## What this website does not do
 
 - No accounts, authentication, or server-side persistence.
 - No bank, gateway, or accounting connection, and no payment collection.
-- No email delivery. Contact and recovery copy text locally and say so when the clipboard is blocked.
-- No AI matching. The suggestion contract in `lib/contracts/reconciliation-api.ts` returns nothing and is not called from the interface.
-- No published prices, performance fees, or checkout.
+- No subscription checkout, usage metering, or refund workflow.
+- No live AI matching. Allocations in the workspace are confirmed by the person using it.
 - No claim that recovery is guaranteed, or that every gap is money still owed.
 
 ## How the figures work
@@ -43,23 +53,11 @@ npm test
 npm run build
 ```
 
-## Checks
+## Before paid or hosted use
 
-Run on 17 December 2026 after the workspace, calculator, contact, and allocation flows were exercised in the browser:
+These still need a decision from the operator:
 
-- `npm run typecheck` passed.
-- `npm run lint` passed with zero warnings.
-- `npm test` passed: 9 tests in `tests/money.test.ts` and `tests/reconciliation.test.ts`, covering money parsing, the reconciliation identity, allocation rejection, undo, and CSV escaping.
-- `npm run build` passed and prerendered the marketing pages, the workspace routes, and the icon.
-
-Browser checks covered the homepage workflow and calculator, contact validation (including a blocked card number), workspace onboarding, records, matching with an over-allocation rejection and undo, exception classification, a recovery draft that is not sent, and CSV export. Page width was checked at 360, 768, and 1440 pixels without horizontal page overflow. Workspace tables scroll inside their own region.
-
-## Before a public release
-
-These are not done in this repository:
-
-- A verified operator and legal entity.
-- A contact address that can actually receive the enquiry. The form copies text and does not send it.
+- A verified legal operator and a published contact channel.
 - A privacy notice reviewed against the deployed host, logs, and any future processors.
-- Governing law, paid terms, and any performance-fee agreement, settled before anyone is charged.
-- Backend, authentication, authorised integrations, and a reconciliation model. Connecting those requires a new privacy notice and explicit authorisation. The product must not request bank credentials in the enquiry form.
+- Governing law, cancellation, refunds, and paid terms, settled before anyone is charged.
+- Backend, authentication, authorised integrations, and a reconciliation model. Connecting those requires an updated privacy notice and explicit authorisation. The product must not request bank credentials in the enquiry form.
