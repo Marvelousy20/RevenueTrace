@@ -1,0 +1,51 @@
+import Link from "next/link";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+const variants = {
+  primary: "bg-primary text-white hover:bg-primary-hover",
+  secondary: "border border-line bg-surface text-ink hover:bg-muted",
+  ghost: "text-ink hover:bg-muted",
+  danger: "border border-[#E7B8B4] bg-danger-soft text-danger hover:bg-[#fbe4e1]",
+};
+
+const sizes = {
+  md: "min-h-11 px-4 text-[15px]",
+  sm: "min-h-11 px-3 text-sm",
+};
+
+type Variant = keyof typeof variants;
+type Size = keyof typeof sizes;
+
+type Common = {
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+  children: ReactNode;
+};
+
+type ButtonProps = Common & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+type LinkProps = Common & { href: string; target?: string; rel?: string };
+
+export function Button({ variant = "primary", size = "md", className, children, ...props }: ButtonProps | LinkProps) {
+  const classes = cn(
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+    variants[variant],
+    sizes[size],
+    className,
+  );
+
+  if ("href" in props && props.href) {
+    return (
+      <Link href={props.href} className={classes} target={props.target} rel={props.rel}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={classes} {...props}>
+      {children}
+    </button>
+  );
+}
