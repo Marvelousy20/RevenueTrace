@@ -6,7 +6,7 @@ import { legalConfig } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how RevenueTrace collects, uses and protects your information.",
+    "Learn how Reconvvia collects, uses and protects your information.",
 };
 
 const privacyContact = legalConfig.privacyEmail || legalConfig.contactEmail;
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       </h1>
 
       <p className="mt-4 text-base leading-7 text-secondary">
-        RevenueTrace respects your privacy and is committed to responsible
+        Reconvvia respects your privacy and is committed to responsible
         handling of your personal and business information. This Privacy Policy
         explains how we collect, use and handle information when you interact
         with our website and platform.
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <Section title="1. Information We Collect">
         <p>
-          We may collect information you provide when using RevenueTrace,
+          We may collect information you provide when using Reconvvia,
           including your name, email address, company details, business records,
           invoice information, payment references and other information relevant
           to your use of the platform.
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           be disclosed where required by applicable law.
         </p>
         <p>
-          RevenueTrace does not share your workspace financial records with
+          Reconvvia does not share your workspace financial records with
           advertising networks.
         </p>
       </Section>

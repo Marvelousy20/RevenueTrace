@@ -4,7 +4,7 @@ import { ContactForm, ContactFormFromSearch } from "@/components/marketing/conta
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Send a general, sales, enterprise, support or privacy enquiry to RevenueTrace.",
+  description: "Send a general, sales, enterprise, support or privacy enquiry to Reconvvia.",
 };
 
 export default function ContactPage() {

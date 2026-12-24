@@ -17,7 +17,7 @@ import { initialState } from "@/lib/workspace/state";
 export function loadState(): WorkspaceState {
   if (typeof sessionStorage === "undefined") return initialState;
   try {
-    const raw = sessionStorage.getItem(brand.storageKey);
+    const raw = sessionStorage.getItem(brand.storageKey) ?? sessionStorage.getItem(brand.legacyStorageKey);
     if (!raw) return initialState;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return initialState;

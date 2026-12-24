@@ -31,7 +31,7 @@ export function MatchingView() {
   return (
     <div>
       <PageHeader title="Matching" lede="Choose records that share a currency, enter the amount to apply, and save a manual allocation. Undo restores both remainders." />
-      <Notice>You choose the records and the amount. RevenueTrace checks that the allocation fits the remaining balance and the currency, and it does not apply a match without your confirmation.</Notice>
+      <Notice>You choose the records and the amount. Reconvvia checks that the allocation fits the remaining balance and the currency, and it does not apply a match without your confirmation.</Notice>
       {currencies.length === 0 ? (
         <div className="mt-4">
           <EmptyState

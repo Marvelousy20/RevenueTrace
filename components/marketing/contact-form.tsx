@@ -80,7 +80,7 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
     <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-10 md:px-8 md:py-14 lg:grid-cols-12 lg:px-12">
       <div className="lg:col-span-5">
         <p className="text-sm font-semibold text-primary">Contact</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">Talk with RevenueTrace</h1>
+        <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">Talk with Reconvvia</h1>
         <p className="mt-4 text-lg leading-8 text-secondary">
           Ask about the product, a plan, an enterprise integration, technical support or privacy. We use the details only to respond to the enquiry.
         </p>
@@ -150,7 +150,7 @@ function topicHint(id: EnquiryTopicId) {
   if (id === "enterprise") return "Several entities, custom allowances and agreed integrations.";
   if (id === "support") return "Help using the workspace or a page on this site.";
   if (id === "privacy") return "Questions about how information is handled.";
-  return "Anything else about RevenueTrace.";
+  return "Anything else about Reconvvia.";
 }
 
 function validate(name: string, email: string, company: string, topic: string, subject: string, message: string) {

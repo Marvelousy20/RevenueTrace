@@ -24,6 +24,7 @@ export function dispatchWorkspace(action: WorkspaceAction): void {
   state = workspaceReducer(state, action);
   if (typeof window !== "undefined") {
     sessionStorage.setItem(brand.storageKey, JSON.stringify({ version: 1, state }));
+    sessionStorage.removeItem(brand.legacyStorageKey);
   }
   for (const listener of listeners) listener();
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Platform",
   description:
-    "How RevenueTrace matches partial and combined payments, separates adjustments from debt, and keeps recovery behind a human decision.",
+    "How Reconvvia matches partial and combined payments, separates adjustments from debt, and keeps recovery behind a human decision.",
 };
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
@@ -27,7 +27,7 @@ export default function PlatformPage() {
             Reconciliation that knows what the gap means
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            RevenueTrace sits between recorded sales and money received. It allocates payments, explains differences and prepares recovery only for a balance someone has confirmed.
+            Reconvvia sits between recorded sales and money received. It allocates payments, explains differences and prepares recovery only for a balance someone has confirmed.
           </p>
         </div>
       </header>
@@ -103,7 +103,7 @@ export default function PlatformPage() {
           <p className="font-mono text-sm text-primary">01</p>
           <h2 className="mt-2 text-xl font-semibold">AI proposes</h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            RevenueTrace is designed so a suggested match can show why inconsistent references may belong together. In the workspace, your team still confirms every allocation.
+            Reconvvia is designed so a suggested match can show why inconsistent references may belong together. In the workspace, your team still confirms every allocation.
           </p>
         </article>
         <article>
@@ -138,7 +138,7 @@ export default function PlatformPage() {
             <div className="rounded-[14px] border border-line bg-canvas p-4">
               <h3 className="font-semibold">What it does not do</h3>
               <p className="mt-2 text-sm leading-6 text-secondary">
-                RevenueTrace is not a general ledger, a bank, a payment processor, a debt collection agency or a financial chatbot. It does not hold customer funds or move them.
+                Reconvvia is not a general ledger, a bank, a payment processor, a debt collection agency or a financial chatbot. It does not hold customer funds or move them.
               </p>
             </div>
           </div>

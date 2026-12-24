@@ -25,6 +25,7 @@ const plex = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(brand.url),
   title: {
     default: `${brand.name} — Account for every payment`,
     template: `%s — ${brand.name}`,
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     title: `${brand.name} — Account for every payment`,
     description: brand.description,
     siteName: brand.name,
+    url: brand.url,
     type: "website",
     locale: "en",
   },

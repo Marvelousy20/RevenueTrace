@@ -5,7 +5,7 @@ import { legalConfig } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms for using RevenueTrace as a revenue reconciliation and recovery assistance platform.",
+  description: "Terms for using Reconvvia as a revenue reconciliation and recovery assistance platform.",
 };
 
 const contact = legalConfig.contactEmail;
@@ -16,25 +16,25 @@ export default function TermsPage() {
       <p className="text-sm font-semibold text-primary">Terms</p>
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">Terms of Service</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
-        18 December 2026. These terms describe use of the RevenueTrace website and workspace. Paid subscriptions are not offered on this website yet.
+        18 December 2026. These terms describe use of the Reconvvia website and workspace. Paid subscriptions are not offered on this website yet.
       </p>
       <p className="mt-3 text-base leading-7 text-secondary">
         {legalConfig.operatorName
           ? `These terms are issued by ${legalConfig.operatorName}.`
-          : "The legal operator of RevenueTrace has not been published. A registered company name will be added before paid subscriptions are offered."}
+          : "The legal operator of Reconvvia has not been published. A registered company name will be added before paid subscriptions are offered."}
       </p>
 
       <Section title="Eligibility and authorised business use">
         <p>
-          You may use RevenueTrace if you are acting for a business, or are otherwise authorised to handle the records you enter. You must have the right to use those records. You may not use the site for personal consumer banking.
+          You may use Reconvvia if you are acting for a business, or are otherwise authorised to handle the records you enter. You must have the right to use those records. You may not use the site for personal consumer banking.
         </p>
       </Section>
       <Section title="Scope of the platform">
         <p>
-          RevenueTrace is a revenue reconciliation and recovery assistance platform. It helps a business bring invoices, bank transactions and payment records together, investigate discrepancies and prepare follow-up for a verified balance.
+          Reconvvia is a revenue reconciliation and recovery assistance platform. It helps a business bring invoices, bank transactions and payment records together, investigate discrepancies and prepare follow-up for a verified balance.
         </p>
         <p>
-          RevenueTrace is not a bank, a payment processor, a general accounting system or a debt collection agency. It does not hold customer funds, post a general ledger, or collect a debt on your behalf.
+          Reconvvia is not a bank, a payment processor, a general accounting system or a debt collection agency. It does not hold customer funds, post a general ledger, or collect a debt on your behalf.
         </p>
       </Section>
       <Section title="User responsibilities">
@@ -69,7 +69,7 @@ export default function TermsPage() {
       </Section>
       <Section title="Intellectual property">
         <p>
-          The RevenueTrace name, site design and software belong to the operator of the service, once that operator is named. You keep the rights in the business records you enter. You may export a summary of the current workspace for your own use.
+          The Reconvvia name, site design and software belong to the operator of the service, once that operator is named. You keep the rights in the business records you enter. You may export a summary of the current workspace for your own use.
         </p>
       </Section>
       <Section title="Third-party integrations">
@@ -84,7 +84,7 @@ export default function TermsPage() {
       </Section>
       <Section title="Limitations of liability">
         <p>
-          RevenueTrace does not guarantee that a balance will be recovered, that every discrepancy will be explained, or that a suggested match is correct. To the extent the law allows, the operator is not responsible for a collection decision, a customer dispute, or a loss that follows from relying on an unverified balance. A fuller liability clause will be published with the operator’s legal terms before paid use.
+          Reconvvia does not guarantee that a balance will be recovered, that every discrepancy will be explained, or that a suggested match is correct. To the extent the law allows, the operator is not responsible for a collection decision, a customer dispute, or a loss that follows from relying on an unverified balance. A fuller liability clause will be published with the operator’s legal terms before paid use.
         </p>
       </Section>
       <Section title="Account termination">
@@ -106,18 +106,18 @@ export default function TermsPage() {
       </Section>
       <Section title="Contact">
         <p>
-          Questions about these terms can be sent from the <Link href="/contact?topic=general" className="font-semibold text-primary">contact page</Link>.
+          Questions about these terms can be sent from the <Link href="/contact?topic=general" className="font-semibold text-primary">contact page</Link>
           {contact ? (
             <>
               {" "}
-              You can also write to{" "}
+              or by email to{" "}
               <a className="font-semibold text-primary" href={`mailto:${contact}`}>
                 {contact}
               </a>
               .
             </>
           ) : (
-            " A public contact address has not been published yet."
+            "."
           )}
         </p>
       </Section>

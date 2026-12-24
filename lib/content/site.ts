@@ -125,7 +125,7 @@ export const faqs = [
     id: "accounting",
     question: "Does this replace our accounting system?",
     answer:
-      "No. RevenueTrace is a reconciliation and recovery layer. It is not a general ledger, a bank, a payment processor or a debt purchaser. Invoices and journals can stay in the accounting system you already use. The workspace explains which cash has been applied, which balance is still outstanding, and which difference is still open.",
+      "No. Reconvvia is a reconciliation and recovery layer. It is not a general ledger, a bank, a payment processor or a debt purchaser. Invoices and journals can stay in the accounting system you already use. The workspace explains which cash has been applied, which balance is still outstanding, and which difference is still open.",
   },
   {
     id: "unallocated",
@@ -137,7 +137,7 @@ export const faqs = [
     id: "authority",
     question: "Who can approve a balance or a collection step?",
     answer:
-      "Someone authorised to use the underlying records. RevenueTrace can propose a relationship. Checks then test the amount, the currency and whether the pair was already used. A person approves an allocation, an adjustment or a recovery step. A proposal does not become a confirmed balance on its own.",
+      "Someone authorised to use the underlying records. Reconvvia can propose a relationship. Checks then test the amount, the currency and whether the pair was already used. A person approves an allocation, an adjustment or a recovery step. A proposal does not become a confirmed balance on its own.",
   },
   {
     id: "currencies",
@@ -149,7 +149,7 @@ export const faqs = [
     id: "data",
     question: "What happens to data entered on this site?",
     answer:
-      "Records you add in the workspace stay in this browser until you close the tab or reset the workspace. File contents are not read. A contact enquiry is sent only when a delivery address has been configured. The privacy notice describes the handling in full.",
+      "Records you add in the workspace stay in this browser until you close the tab or reset the workspace. File contents are not read. Contact enquiries go to the published email address. The privacy notice describes the handling in full.",
   },
 ] as const;
 
@@ -168,7 +168,7 @@ export const principles = [
   },
   {
     title: "Businesses retain control",
-    body: "Your team approves what can be allocated, adjusted or followed up. RevenueTrace does not take custody of funds.",
+    body: "Your team approves what can be allocated, adjusted or followed up. Reconvvia does not take custody of funds.",
   },
   {
     title: "AI supports accountability",

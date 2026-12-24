@@ -19,7 +19,7 @@ export default function IndustriesPage() {
             Built for volume, branches and awkward references
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            These are operating patterns RevenueTrace is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
+            These are operating patterns Reconvvia is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
           </p>
         </div>
       </header>

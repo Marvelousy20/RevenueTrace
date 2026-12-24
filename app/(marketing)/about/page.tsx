@@ -5,7 +5,7 @@ import { principles } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "RevenueTrace helps finance teams see the revenue they earn, explain payment discrepancies and recover genuinely outstanding balances.",
+    "Reconvvia helps finance teams see the revenue they earn, explain payment discrepancies and recover genuinely outstanding balances.",
 };
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
@@ -21,7 +21,7 @@ export default function AboutPage() {
               Complete visibility into the revenue a business earns
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-              RevenueTrace is designed to help finance teams eliminate uncertainty around payments, understand financial discrepancies and recover genuinely outstanding revenue.
+              Reconvvia is designed to help finance teams eliminate uncertainty around payments, understand financial discrepancies and recover genuinely outstanding revenue.
             </p>
           </div>
           <aside className="rounded-[16px] bg-gradient-to-br from-[#4338CA] via-[#3b4fd8] to-[#2563EB] p-px md:col-span-5">
@@ -40,14 +40,14 @@ export default function AboutPage() {
 
       <section className={`${container} grid gap-8 py-12 md:grid-cols-12 md:py-16`}>
         <div className="md:col-span-4">
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Why RevenueTrace exists</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Why Reconvvia exists</h2>
         </div>
         <div className="space-y-4 text-base leading-7 text-secondary md:col-span-8">
           <p>
             Businesses receive payments across multiple bank accounts, payment gateways, branches and sales channels. Matching those payments against invoices can be time-consuming, particularly when references are inconsistent, payments are split or multiple invoices are settled together.
           </p>
           <p>
-            RevenueTrace brings reconciliation, discrepancy investigation and revenue recovery into one intelligent workflow.
+            Reconvvia brings reconciliation, discrepancy investigation and revenue recovery into one intelligent workflow.
           </p>
         </div>
       </section>

@@ -1,6 +1,6 @@
-# RevenueTrace
+# Reconvvia
 
-RevenueTrace is an AI-powered revenue reconciliation and recovery platform. Finance teams bring invoices, bank transactions and payment records together, investigate discrepancies, and prepare recovery only for balances a person has confirmed.
+Reconvvia is an AI-powered revenue reconciliation and recovery platform. Finance teams bring invoices, bank transactions and payment records together, investigate discrepancies, and prepare recovery only for balances a person has confirmed.
 
 This repository is the website and the browser workspace. It does not connect to banks, payment gateways, accounting systems, or a live reconciliation model. Paid checkout is not offered.
 
@@ -19,15 +19,13 @@ This repository is the website and the browser workspace. It does not connect to
 
 ## Contact and legal configuration
 
-Copy `.env.example` and supply the operator’s real details. Do not invent an address.
+The public site is hosted at `https://www.reconvvia.com`. The published contact address is `sayhello@reconvvia.com`.
 
-- `NEXT_PUBLIC_CONTACT_EMAIL` — mailbox that should receive enquiries. If this is set and no form endpoint is set, submit opens the visitor’s email app. The site does not claim the message was sent.
+- `NEXT_PUBLIC_CONTACT_EMAIL` — mailbox that should receive enquiries. Defaults to `sayhello@reconvvia.com`. If no form endpoint is set, submit opens the visitor’s email app. The site does not claim the message was sent.
 - `NEXT_PUBLIC_CONTACT_ENDPOINT` — optional HTTPS form endpoint. A message is marked sent only after a successful response.
 - `NEXT_PUBLIC_LEGAL_OPERATOR` — legal name of the operating organisation.
 - `NEXT_PUBLIC_GOVERNING_LAW` — governing law, once chosen.
-- `NEXT_PUBLIC_PRIVACY_EMAIL` — privacy contact, if different from the main mailbox.
-
-If neither a contact email nor an endpoint is set, the contact form still validates and then states that the enquiry was not sent.
+- `NEXT_PUBLIC_PRIVACY_EMAIL` — privacy contact. Defaults to `sayhello@reconvvia.com`.
 
 ## What this website does not do
 
@@ -57,7 +55,7 @@ npm run build
 
 These still need a decision from the operator:
 
-- A verified legal operator and a published contact channel.
+- A verified legal operator.
 - A privacy notice reviewed against the deployed host, logs, and any future processors.
 - Governing law, cancellation, refunds, and paid terms, settled before anyone is charged.
 - Backend, authentication, authorised integrations, and a reconciliation model. Connecting those requires an updated privacy notice and explicit authorisation. The product must not request bank credentials in the enquiry form.

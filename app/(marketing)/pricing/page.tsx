@@ -4,7 +4,7 @@ import { PricingBoard } from "@/components/marketing/pricing-board";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Proposed RevenueTrace plans for Essentials, Growth and Enterprise, with monthly and annual billing, transaction allowances and a feature comparison.",
+    "Proposed Reconvvia plans for Essentials, Growth and Enterprise, with monthly and annual billing, transaction allowances and a feature comparison.",
 };
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";

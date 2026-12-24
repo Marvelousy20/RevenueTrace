@@ -1,31 +1,33 @@
 export const brand = {
-  name: "RevenueTrace",
+  name: "Reconvvia",
+  url: "https://www.reconvvia.com",
   headline: "Account for every payment. Recover what you're owed.",
   supporting:
     "Bring your invoices, bank transactions and payment records together. Identify discrepancies, understand outstanding balances and streamline revenue recovery with AI-powered reconciliation.",
   footer:
-    "RevenueTrace is an AI-powered revenue reconciliation and recovery platform designed to help businesses understand their payments, resolve discrepancies and manage outstanding revenue.",
+    "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses understand their payments, resolve discrepancies and manage outstanding revenue.",
   primaryCta: "Explore the workspace",
   secondaryCta: "See how it works",
   description:
-    "RevenueTrace helps businesses reconcile payments, investigate discrepancies and recover verified outstanding revenue.",
-  storageKey: "revenuetrace.workspace.v1",
+    "Reconvvia helps businesses reconcile payments, investigate discrepancies and recover verified outstanding revenue.",
+  storageKey: "reconvvia.workspace.v1",
+  legacyStorageKey: "revenuetrace.workspace.v1",
 } as const;
 
 /**
- * Public contact and legal details. Leave blank until the operator supplies them.
- * NEXT_PUBLIC_CONTACT_EMAIL — mailbox that should receive enquiries.
+ * Public contact and legal details.
+ * NEXT_PUBLIC_CONTACT_EMAIL — mailbox that should receive enquiries. Defaults to the published address.
  * NEXT_PUBLIC_CONTACT_ENDPOINT — optional HTTPS form endpoint. A message is marked sent only after a successful response.
  * NEXT_PUBLIC_LEGAL_OPERATOR — legal name of the operating organisation.
  * NEXT_PUBLIC_GOVERNING_LAW — governing law, once chosen.
  * NEXT_PUBLIC_PRIVACY_EMAIL — privacy contact, if different from the main mailbox.
  */
 export const legalConfig = {
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "sayhello@reconvvia.com",
   contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() ?? "",
   operatorName: process.env.NEXT_PUBLIC_LEGAL_OPERATOR?.trim() ?? "",
   governingLaw: process.env.NEXT_PUBLIC_GOVERNING_LAW?.trim() ?? "",
-  privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() ?? "",
+  privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || "sayhello@reconvvia.com",
 } as const;
 
 export const marketingNav = [

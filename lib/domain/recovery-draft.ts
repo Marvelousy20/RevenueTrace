@@ -22,6 +22,6 @@ export function defaultRecoveryDraft(
     "",
     "Please review this balance against your own records. Reply with the payment reference you want applied, or tell us if any part of the balance is disputed or already covered by an approved adjustment.",
     "",
-    "This draft has not been sent. RevenueTrace does not collect payment, generate a payment link, or contact the customer from this workspace.",
+    "This draft has not been sent. Reconvvia does not collect payment, generate a payment link, or contact the customer from this workspace.",
   ].join("\n");
 }

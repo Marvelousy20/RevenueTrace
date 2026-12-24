@@ -110,7 +110,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col">
       <Link href="/" className="flex items-center gap-2 px-4 py-4" onClick={onNavigate}>
         <Mark className="h-7 w-7" />
-        <span className="font-display text-sm font-semibold">RevenueTrace</span>
+        <span className="font-display text-sm font-semibold">Reconvvia</span>
       </Link>
       <nav aria-label="Workspace" className="flex flex-col px-2">
         {workspaceNav.map((item) => {

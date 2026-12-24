@@ -61,7 +61,7 @@ export function RecoveryView() {
   return (
     <div>
       <PageHeader title="Recovery" lede="Draft a statement only for a balance you have classified as confirmed outstanding. Disputed, unresolved and unclassified amounts stay off this list." />
-      <Notice>Copy keeps the text on this device. RevenueTrace does not email the customer, create a payment link, or escalate a balance.</Notice>
+      <Notice>Copy keeps the text on this device. Reconvvia does not email the customer, create a payment link, or escalate a balance.</Notice>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <Aside label="Disputed" value={String(excluded.disputed)} />
         <Aside label="Unresolved" value={String(excluded.unresolved)} />

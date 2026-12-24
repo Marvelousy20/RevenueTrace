@@ -89,7 +89,7 @@ export const pricingFaqs = [
     id: "early",
     question: "Can I subscribe from this page?",
     answer:
-      "Not yet. The prices describe the proposed plans. Early access opens the reconciliation workspace. Subscription checkout, usage metering and connected data sources are not available here. Use Request early access and we will follow up once a contact address is in place.",
+      "Not yet. The prices describe the proposed plans. Early access opens the reconciliation workspace. Subscription checkout, usage metering and connected data sources are not available here. Use Request early access to send an enquiry.",
   },
 ] as const;
 

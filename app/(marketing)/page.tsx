@@ -89,7 +89,7 @@ export default function HomePage() {
               From payment records to a position you can act on
             </h2>
             <p className="mt-3 text-base leading-7 text-secondary">
-              RevenueTrace is for finance teams that need to know what was earned, what arrived, and what is genuinely still owed.
+              Reconvvia is for finance teams that need to know what was earned, what arrived, and what is genuinely still owed.
             </p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
