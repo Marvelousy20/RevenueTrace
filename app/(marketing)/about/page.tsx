@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { principles } from "@/lib/content/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Reconvvia helps finance teams see the revenue they earn, explain payment discrepancies and recover genuinely outstanding balances.",
-};
+export const metadata = pageMetadata(
+  "About",
+  "Reconvvia is an AI-powered financial technology platform helping businesses worldwide reconcile payments, analyse revenue and recover outstanding balances.",
+  "/about",
+);
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
@@ -16,22 +16,19 @@ export default function AboutPage() {
       <header className="border-b border-line">
         <div className={`${container} grid gap-8 py-10 md:grid-cols-12 md:py-14`}>
           <div className="md:col-span-7">
-            <p className="text-sm font-semibold text-primary">About</p>
+            <p className="text-sm font-semibold text-primary">About Reconvvia</p>
             <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">
-              Complete visibility into the revenue a business earns
+              AI-powered revenue operations for businesses worldwide
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-              Reconvvia is designed to help finance teams eliminate uncertainty around payments, understand financial discrepancies and recover genuinely outstanding revenue.
+              Reconvvia is an AI-powered financial technology platform. It helps companies understand fragmented payment records, identify discrepancies and recover genuinely outstanding revenue.
             </p>
           </div>
           <aside className="rounded-[16px] bg-gradient-to-br from-[#4338CA] via-[#3b4fd8] to-[#2563EB] p-px md:col-span-5">
             <div className="h-full rounded-[15px] bg-surface p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">Our mission</p>
               <p className="mt-3 text-base leading-7 text-ink">
-                We believe businesses should have complete visibility into the revenue they earn.
-              </p>
-              <p className="mt-3 text-sm leading-6 text-secondary">
-                The work starts with the records a business already holds: invoices, bank transactions and payment evidence.
+                To help businesses gain complete visibility into their revenue through intelligent payment reconciliation, financial analysis and revenue recovery.
               </p>
             </div>
           </aside>
@@ -44,10 +41,10 @@ export default function AboutPage() {
         </div>
         <div className="space-y-4 text-base leading-7 text-secondary md:col-span-8">
           <p>
-            Businesses receive payments across multiple bank accounts, payment gateways, branches and sales channels. Matching those payments against invoices can be time-consuming, particularly when references are inconsistent, payments are split or multiple invoices are settled together.
+            Businesses receive payments across bank accounts, payment gateways, branches and sales channels. Records become fragmented, references are inconsistent, transactions go unidentified and revenue leakage is easy to miss.
           </p>
           <p>
-            Reconvvia brings reconciliation, discrepancy investigation and revenue recovery into one intelligent workflow.
+            Reconvvia’s AI-powered approach is designed to simplify those challenges. AI helps examine payment relationships, surface discrepancies and support recovery decisions, while finance teams retain approval over every confirmed balance.
           </p>
         </div>
       </section>
@@ -56,7 +53,7 @@ export default function AboutPage() {
         <div className={`${container} py-12 md:py-16`}>
           <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Our vision</h2>
           <p className="mt-4 max-w-3xl text-xl leading-8 text-ink">
-            To make accurate, transparent and intelligent revenue operations accessible to businesses worldwide.
+            To make accurate, transparent and AI-powered revenue operations accessible to businesses worldwide.
           </p>
         </div>
       </section>
@@ -86,7 +83,7 @@ export default function AboutPage() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
-              Explore the workspace
+              Get started
             </Link>
             <Link href="/contact?topic=general" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white">
               Contact us

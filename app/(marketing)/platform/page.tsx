@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+import { platformCapabilities } from "@/lib/content/site";
 
-export const metadata: Metadata = {
-  title: "Platform",
-  description:
-    "How Reconvvia matches partial and combined payments, separates adjustments from debt, and keeps recovery behind a human decision.",
-};
+export const metadata = pageMetadata(
+  "Platform",
+  "Explore Reconvvia’s AI-powered payment reconciliation, leakage detection, outstanding revenue management and recovery workflows.",
+  "/platform",
+);
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
@@ -22,36 +23,28 @@ export default function PlatformPage() {
     <>
       <header className="border-b border-line">
         <div className={`${container} py-10 md:py-14`}>
-          <p className="text-sm font-semibold text-primary">Platform</p>
+          <p className="text-sm font-semibold text-primary">AI-powered platform</p>
           <h1 className="mt-2 max-w-3xl font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">
-            Reconciliation that knows what the gap means
+            Revenue intelligence for what was earned, received and owed
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            Reconvvia sits between recorded sales and money received. It allocates payments, explains differences and prepares recovery only for a balance someone has confirmed.
+            Reconvvia is an AI-powered revenue reconciliation and recovery platform. It helps businesses understand payment relationships, uncover discrepancies and manage outstanding revenue with less manual work.
           </p>
         </div>
       </header>
 
-      <section className={`${container} grid gap-8 py-12 md:grid-cols-12 md:py-16`}>
-        <div className="md:col-span-4">
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">What gets matched</h2>
-        </div>
-        <div className="md:col-span-8">
-          <ul className="divide-y divide-line border-y border-line">
-            {[
-              ["Partial payments", "Apply part of a receipt and leave a visible remainder on the invoice."],
-              ["One transfer, several invoices", "Split a combined payment across the open items it covers, in one currency."],
-              ["Name and reference variations", "A different payer name or a delivery reference can be reviewed. It is not approved automatically."],
-              ["Duplicate prevention", "The same invoice and payment pair cannot be allocated twice, and a repeated identifier is rejected."],
-              ["Missing settlements", "An expected payout that is not in the records is noted as unresolved cash, not as confirmed debt."],
-              ["Approved discounts", "A documented adjustment reduces what can be collected and keeps its reason with the record."],
-            ].map(([title, body]) => (
-              <li key={title} className="grid gap-1 py-4 md:grid-cols-[220px_1fr] md:gap-6">
-                <h3 className="font-semibold">{title}</h3>
-                <p className="text-sm leading-6 text-secondary">{body}</p>
-              </li>
-            ))}
-          </ul>
+      <section className={`${container} py-12 md:py-16`} aria-labelledby="features-heading">
+        <h2 id="features-heading" className="font-display text-3xl font-semibold tracking-[-0.02em]">
+          Six capabilities for revenue operations
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {platformCapabilities.map((item, index) => (
+            <article key={item.title} className="rounded-[14px] border border-line bg-surface p-5">
+              <p className="font-mono text-xs text-primary">0{index + 1}</p>
+              <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -101,38 +94,38 @@ export default function PlatformPage() {
       <section className={`${container} grid gap-8 py-12 md:grid-cols-3 md:py-16`}>
         <article>
           <p className="font-mono text-sm text-primary">01</p>
-          <h2 className="mt-2 text-xl font-semibold">AI proposes</h2>
+          <h2 className="mt-2 text-xl font-semibold">AI recommends</h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            Reconvvia is designed so a suggested match can show why inconsistent references may belong together. In the workspace, your team still confirms every allocation.
+            AI is designed to examine references, amounts, dates and customer relationships, then recommend matches, discrepancies and recovery priorities.
           </p>
         </article>
         <article>
           <p className="font-mono text-sm text-secondary">02</p>
-          <h2 className="mt-2 text-xl font-semibold">Checks set the bounds</h2>
+          <h2 className="mt-2 text-xl font-semibold">Checks protect the figures</h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            An allocation cannot exceed either remainder, cross a currency, or reuse a pair. Those checks apply whether or not a suggestion was made.
+            An allocation cannot exceed either remainder, cross a currency, or reuse a pair. Unallocated receipts, adjustments, disputes and unresolved differences stay out of recoverable debt.
           </p>
         </article>
         <article>
           <p className="font-mono text-sm text-teal">03</p>
           <h2 className="mt-2 text-xl font-semibold">A person approves the action</h2>
           <p className="mt-2 text-sm leading-6 text-secondary">
-            Classifying a balance as confirmed outstanding, recording an adjustment, or preparing a reminder is a decision your team makes. Disputed and unexplained amounts stay out of recovery.
+            Classifying a balance as confirmed outstanding, recording an adjustment, or preparing a reminder is a decision your team makes. AI recommendations remain subject to verification.
           </p>
         </article>
       </section>
 
       <section className="border-t border-line bg-surface">
         <div className={`${container} py-12 md:py-16`}>
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Evidence stays attached</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Built for cash-flow visibility</h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-secondary">
-            Every allocation keeps the invoice, the payment, the amount, the currency and the time of the decision. An exception keeps its source, reason, amount and the next action. Removing an allocation restores both remainders because balances are calculated from the records.
+            The business value is a lighter administrative load, clearer cash-flow visibility, more accurate financial records and better control of outstanding revenue.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="rounded-[14px] border border-line bg-canvas p-4">
               <h3 className="font-semibold">What the platform does</h3>
               <p className="mt-2 text-sm leading-6 text-secondary">
-                Invoice and statement reconciliation, exception review, and drafts for balances your team has confirmed. Connections to banks, gateways and accounting tools are agreed with you before they are used.
+                AI-powered reconciliation, discrepancy detection, outstanding revenue management, recovery recommendations and financial reporting. Bank, gateway and accounting connections are agreed with you before they are used.
               </p>
             </div>
             <div className="rounded-[14px] border border-line bg-canvas p-4">
@@ -144,7 +137,7 @@ export default function PlatformPage() {
           </div>
           <p className="mt-6 text-sm">
             <Link href="/how-it-works" className="font-semibold text-primary">
-              See how a reconciliation moves through the workspace
+              See how Reconvvia works
             </Link>
           </p>
         </div>

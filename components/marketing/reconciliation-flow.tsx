@@ -17,7 +17,7 @@ export function ReconciliationFlow() {
         <div className="ledger-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative p-4 sm:p-5">
           <figcaption id="flow-caption" className="mb-4 flex items-center justify-between gap-3">
-            <span className="text-sm font-semibold text-ink">From scattered records to a revenue position</span>
+            <span className="text-sm font-semibold text-ink">AI-assisted view of earned, received and owed</span>
             <span className="hidden font-mono text-[11px] text-secondary sm:inline">One currency at a time</span>
           </figcaption>
           <div className="hidden md:grid md:grid-cols-[1fr_64px_160px_64px_1fr] md:items-center md:gap-x-2">
@@ -30,7 +30,7 @@ export function ReconciliationFlow() {
             </ul>
             <FlowLinks direction="in" />
             <div className="rounded-2xl border border-primary bg-indigo-soft px-3 py-4 text-center shadow-[0_10px_30px_rgba(67,56,202,0.08)]">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">Position</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">AI analysis</p>
               <p className="mt-1 text-sm font-semibold text-ink">Reconcile</p>
               <p className="mt-1 text-xs leading-5 text-secondary">Amount, date, reference and payer</p>
             </div>

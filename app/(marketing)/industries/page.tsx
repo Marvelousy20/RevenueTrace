@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { industries } from "@/lib/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
-  description:
-    "Reconciliation workflows for wholesale, retail, e-commerce, logistics, education and property management across locations and currencies.",
-};
+export const metadata = pageMetadata(
+  "Industries",
+  "AI-powered reconciliation workflows for wholesale, retail, e-commerce, logistics, education and property management across locations and currencies.",
+  "/industries",
+);
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
             Built for volume, branches and awkward references
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-            These are operating patterns Reconvvia is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
+            These are operating patterns Reconvvia’s AI-powered platform is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
           </p>
         </div>
       </header>

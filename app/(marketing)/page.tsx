@@ -1,56 +1,33 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
+import { pageMetadata } from "@/lib/seo";
 import { EvidenceStrip } from "@/components/marketing/evidence-strip";
 import { FaqList } from "@/components/marketing/faq-list";
 import { ReconciliationFlow } from "@/components/marketing/reconciliation-flow";
-import { industries } from "@/lib/content/site";
+import { industries, platformCapabilities } from "@/lib/content/site";
 import { formatMoney } from "@/lib/domain/money";
 import { pricingCurrency, pricingPlans } from "@/lib/content/pricing";
 
-export const metadata: Metadata = {
-  title: "Account for every payment",
-  description: brand.supporting,
-};
+export const metadata = pageMetadata(brand.title, brand.description, "/");
 
 const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
-const capabilities = [
+const aiRoles = [
   {
-    title: "Intelligent payment reconciliation",
-    body: "Bring invoices, bank transactions and payment records into one working position, including partial payments and combined transfers.",
-    tone: "bg-indigo-soft text-primary",
-    icon: "match",
+    title: "Reduce manual reconciliation",
+    body: "AI is designed to compare invoices, bank transactions and payment records so finance teams spend less time assembling the same picture by hand.",
   },
   {
-    title: "Revenue discrepancy detection",
-    body: "See where recorded sales and recognised collections differ, and keep each difference open until it has an explanation.",
-    tone: "bg-warning-soft text-warning",
-    icon: "gap",
+    title: "Identify complex payment relationships",
+    body: "Partial payments, combined transfers, instalments and inconsistent references are examined as relationships, not isolated lines.",
   },
   {
-    title: "Outstanding invoice management",
-    body: "Follow unpaid invoices with their remaining balance, currency and the evidence attached to each one.",
-    tone: "bg-teal-soft text-teal",
-    icon: "invoice",
+    title: "Uncover revenue discrepancies",
+    body: "Unallocated payments, missing collections, outstanding invoices and leakage signals are surfaced for review before they are treated as debt.",
   },
   {
-    title: "Evidence-backed decisions",
-    body: "A suggested match is checked against amount, currency and remaining balance. A person confirms what can be allocated or collected.",
-    tone: "bg-[#e8efff] text-[#1d4ed8]",
-    icon: "evidence",
-  },
-  {
-    title: "Revenue recovery workflows",
-    body: "Prepare a statement or reminder only after a balance has been verified as still owed. Disputed amounts stay out of that queue.",
-    tone: "bg-indigo-soft text-primary",
-    icon: "recover",
-  },
-  {
-    title: "Multi-location and multi-currency",
-    body: "Work across branches and keep each currency separate. Amounts are never added across currencies or converted in silence.",
-    tone: "bg-teal-soft text-teal",
-    icon: "globe",
+    title: "Support informed financial decisions",
+    body: "Reporting and recovery recommendations stay subject to financial verification and human approval.",
   },
 ] as const;
 
@@ -60,7 +37,7 @@ export default function HomePage() {
       <section className="pt-8 pb-8 md:pt-12 md:pb-10">
         <div className={`${container} grid items-center gap-8 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold text-primary">Revenue reconciliation and recovery</p>
+            <p className="text-sm font-semibold text-primary">{brand.eyebrow}</p>
             <h1 className="mt-3 font-display text-[2.125rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.25rem]">
               {brand.headline}
             </h1>
@@ -82,21 +59,43 @@ export default function HomePage() {
 
       <EvidenceStrip />
 
-      <section className="py-12 md:py-14" aria-labelledby="capabilities-heading">
+      <section className="py-12 md:py-14" aria-labelledby="ai-heading">
+        <div className={container}>
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-primary">AI-powered revenue operations</p>
+            <h2 id="ai-heading" className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+              Smarter revenue operations, powered by AI.
+            </h2>
+            <p className="mt-3 text-base leading-7 text-secondary">
+              Businesses provide their financial records. Reconvvia’s AI-powered approach is designed to help them understand what they have earned, what they have received and what they are genuinely owed.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {aiRoles.map((item) => (
+              <article key={item.title} className="rounded-[14px] border border-line bg-surface p-5">
+                <h3 className="text-base font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-surface py-12 md:py-14" aria-labelledby="capabilities-heading">
         <div className={container}>
           <div className="max-w-2xl">
             <h2 id="capabilities-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
               From payment records to a position you can act on
             </h2>
             <p className="mt-3 text-base leading-7 text-secondary">
-              Reconvvia is for finance teams that need to know what was earned, what arrived, and what is genuinely still owed.
+              Reconvvia is an AI-powered platform for finance teams that need to know what was earned, what arrived, and what is genuinely still owed.
             </p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((item) => (
-              <article key={item.title} className="rounded-[14px] border border-line bg-surface p-5">
-                <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${item.tone}`} aria-hidden="true">
-                  <CapabilityMark name={item.icon} />
+            {platformCapabilities.map((item, index) => (
+              <article key={item.title} className="rounded-[14px] border border-line bg-canvas p-5">
+                <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${capabilityTone(index)}`} aria-hidden="true">
+                  <CapabilityMark index={index} />
                 </span>
                 <h3 className="mt-3 text-base font-semibold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
@@ -106,7 +105,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-surface py-12 md:py-14" aria-labelledby="industries-heading">
+      <section className="py-12 md:py-14" aria-labelledby="industries-heading">
         <div className={container}>
           <div className="mb-2 flex items-end justify-between gap-4">
             <h2 id="industries-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
@@ -130,7 +129,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-14" aria-labelledby="pricing-heading">
+      <section className="border-t border-line bg-surface py-12 md:py-14" aria-labelledby="pricing-heading">
         <div className={container}>
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -138,7 +137,7 @@ export default function HomePage() {
                 Plans that follow transaction volume
               </h2>
               <p className="mt-3 text-base leading-7 text-secondary">
-                Essentials and Growth are proposed monthly plans. Enterprise is scoped with you. Checkout is not available on this website. Request early access to talk through the plan that fits.
+                Essentials is $49 per month, Growth is $149 per month, and Enterprise is custom priced. Annual billing saves 20%. Start with an onboarding enquiry for the plan that fits.
               </p>
             </div>
             <Link href="/pricing" className="text-sm font-semibold text-primary">
@@ -147,23 +146,23 @@ export default function HomePage() {
           </div>
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {pricingPlans.map((plan) => (
-              <article key={plan.id} className={`rounded-[14px] border bg-surface p-5 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
+              <article key={plan.id} className={`rounded-[14px] border bg-canvas p-5 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
                 <h3 className="text-lg font-semibold">{plan.name}</h3>
                 <p className="mt-2 font-mono text-2xl tracking-[-0.03em]">
                   {plan.monthlyCents === null ? "Custom" : formatMoney(plan.monthlyCents, pricingCurrency, "en")}
                 </p>
-                <p className="mt-1 text-sm text-secondary">{plan.monthlyCents === null ? "Agreed scope" : "per month"}</p>
+                <p className="mt-1 text-sm text-secondary">{plan.monthlyCents === null ? "Custom pricing" : "per month"}</p>
                 <p className="mt-3 text-sm leading-6 text-secondary">{plan.summary}</p>
               </article>
             ))}
           </div>
           <Link href="/contact?topic=sales" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
-            Request early access
+            Request onboarding
           </Link>
         </div>
       </section>
 
-      <section className="border-t border-line py-12 md:py-14" aria-labelledby="faq-heading">
+      <section className="py-12 md:py-14" aria-labelledby="faq-heading">
         <div className={container}>
           <h2 id="faq-heading" className="mb-4 font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
             Questions finance teams ask first
@@ -177,7 +176,7 @@ export default function HomePage() {
           <div className="max-w-xl">
             <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">See the position from your own records.</h2>
             <p className="mt-3 text-base leading-7 text-white/80">
-              Open the workspace, add the invoices and payments you are authorised to review, and confirm each balance yourself.
+              Start with the invoices and payments you are authorised to review. AI helps surface the relationships and discrepancies. Your team confirms each balance.
             </p>
           </div>
           <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
@@ -189,16 +188,35 @@ export default function HomePage() {
   );
 }
 
-function CapabilityMark({ name }: { name: (typeof capabilities)[number]["icon"] }) {
+function capabilityTone(index: number) {
+  const tones = [
+    "bg-indigo-soft text-primary",
+    "bg-[#e8efff] text-[#1d4ed8]",
+    "bg-warning-soft text-warning",
+    "bg-teal-soft text-teal",
+    "bg-indigo-soft text-primary",
+    "bg-teal-soft text-teal",
+  ];
+  return tones[index] ?? tones[0];
+}
+
+function CapabilityMark({ index }: { index: number }) {
   const common = { viewBox: "0 0 16 16", className: "h-4 w-4", fill: "none", stroke: "currentColor", strokeWidth: 1.6 };
-  if (name === "gap") {
+  if (index === 1) {
+    return (
+      <svg {...common}>
+        <path d="M3 5.5h6M3 10.5h6M11 4v8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (index === 2) {
     return (
       <svg {...common}>
         <path d="M3 12V7M8 12V4M13 12V9" strokeLinecap="round" />
       </svg>
     );
   }
-  if (name === "invoice") {
+  if (index === 3) {
     return (
       <svg {...common}>
         <path d="M4 2.5h6l2.5 2.5V13.5H4z" />
@@ -206,32 +224,24 @@ function CapabilityMark({ name }: { name: (typeof capabilities)[number]["icon"] 
       </svg>
     );
   }
-  if (name === "evidence") {
-    return (
-      <svg {...common}>
-        <circle cx="7" cy="7" r="3.2" />
-        <path d="M9.4 9.4 13 13" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (name === "recover") {
+  if (index === 4) {
     return (
       <svg {...common}>
         <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
-  if (name === "globe") {
+  if (index === 5) {
     return (
       <svg {...common}>
-        <circle cx="8" cy="8" r="5.2" />
-        <path d="M3 8h10M8 2.8c1.6 1.8 2.4 3.5 2.4 5.2S9.6 11.4 8 13.2C6.4 11.4 5.6 9.7 5.6 8S6.4 4.6 8 2.8z" />
+        <path d="M3 12V8M6.5 12V5M10 12V7M13.5 12V4" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg {...common}>
-      <path d="M3 5.5h6M3 10.5h6M11 4v8" strokeLinecap="round" />
+      <circle cx="7" cy="7" r="3.2" />
+      <path d="M9.4 9.4 13 13" strokeLinecap="round" />
     </svg>
   );
 }

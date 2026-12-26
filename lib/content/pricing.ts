@@ -6,12 +6,12 @@ export const pricingPlans = [
     id: "essentials",
     name: "Essentials",
     monthlyCents: 4900,
-    summary: "For a single business reconciling invoices against incoming payments.",
+    summary: "For a single business using AI-powered reconciliation to match invoices against incoming payments.",
     points: [
       "2,000 transactions per month",
       "One business entity",
       "Three team members",
-      "AI-assisted transaction matching",
+      "AI-powered transaction matching",
       "Discrepancy investigation",
       "Outstanding invoice management",
       "Revenue recovery workflows",
@@ -22,7 +22,7 @@ export const pricingPlans = [
     id: "growth",
     name: "Growth",
     monthlyCents: 14900,
-    summary: "For businesses that reconcile several locations from one operating view.",
+    summary: "For businesses that reconcile several locations from one AI-powered operating view.",
     points: [
       "15,000 transactions per month",
       "Up to five business locations",
@@ -54,7 +54,7 @@ export const comparisonRows = [
   { feature: "Business entities", essentials: "1", growth: "1", enterprise: "Multiple" },
   { feature: "Locations", essentials: "1", growth: "Up to 5", enterprise: "Custom" },
   { feature: "Team members", essentials: "3", growth: "10", enterprise: "Custom" },
-  { feature: "AI-assisted matching", essentials: "Included", growth: "Included", enterprise: "Included" },
+  { feature: "AI-powered matching", essentials: "Included", growth: "Included", enterprise: "Included" },
   { feature: "Discrepancy investigation", essentials: "Included", growth: "Included", enterprise: "Included" },
   { feature: "Outstanding invoices", essentials: "Included", growth: "Included", enterprise: "Included" },
   { feature: "Revenue recovery workflows", essentials: "Included", growth: "Advanced", enterprise: "Advanced" },
@@ -77,7 +77,7 @@ export const pricingFaqs = [
     id: "annual",
     question: "How does annual billing work?",
     answer:
-      "Annual billing is calculated at 20% below twelve monthly payments. The price shown on the annual view is the monthly equivalent. The amount billed once a year is twelve times that equivalent. Billing is not available on this website yet.",
+      "Annual billing is calculated at 20% below twelve monthly payments. The price shown on the annual view is the monthly equivalent. The amount billed once a year is twelve times that equivalent.",
   },
   {
     id: "historical",
@@ -86,10 +86,10 @@ export const pricingFaqs = [
       "No. A look-back across older invoices and statements is scoped on its own: the period, the sources and the volume are agreed before that work starts. Ask about it from the contact page.",
   },
   {
-    id: "early",
-    question: "Can I subscribe from this page?",
+    id: "subscribe",
+    question: "How do I start a plan?",
     answer:
-      "Not yet. The prices describe the proposed plans. Early access opens the reconciliation workspace. Subscription checkout, usage metering and connected data sources are not available here. Use Request early access to send an enquiry.",
+      "Choose Essentials, Growth or Enterprise and send an onboarding enquiry. The team will confirm the plan, billing period and commercial terms with you. This website does not take card payments.",
   },
 ] as const;
 

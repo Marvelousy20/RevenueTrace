@@ -66,7 +66,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/workspace" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover">
-            Workspace
+            {brand.primaryCta}
           </Link>
           <button
             ref={buttonRef}

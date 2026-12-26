@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/brand/mark";
-import { brand, footerNav } from "@/lib/brand";
+import { brand, footerNav, legalConfig } from "@/lib/brand";
 
 const groups = [
   ["Product", footerNav.product],
@@ -19,6 +19,11 @@ export function SiteFooter() {
             <p className="font-display text-[15px] font-semibold">{brand.name}</p>
           </div>
           <p className="mt-3 max-w-sm text-sm leading-6 text-secondary">{brand.footer}</p>
+          <p className="mt-3 text-sm">
+            <a className="font-semibold text-primary" href={`mailto:${legalConfig.contactEmail}`}>
+              {legalConfig.contactEmail}
+            </a>
+          </p>
         </div>
         {groups.map(([label, items]) => (
           <nav key={label} aria-label={label}>

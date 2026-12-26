@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { annualChargeCents, annualMonthlyEquivalentCents, pricingPlans } from "@/lib/content/pricing";
 
 describe("pricing configuration", () => {
-  it("applies the proposed 20% annual discount in integer cents", () => {
+  it("applies the 20% annual discount in integer cents", () => {
     const essentials = pricingPlans.find((plan) => plan.id === "essentials");
     const growth = pricingPlans.find((plan) => plan.id === "growth");
     expect(essentials?.monthlyCents).toBe(4900);

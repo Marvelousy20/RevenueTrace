@@ -54,7 +54,7 @@ export function PricingBoard() {
               ? `${formatMoney(annualChargeCents(plan.monthlyCents), pricingCurrency, "en")} billed once a year`
               : null;
           const href = plan.id === "enterprise" ? "/contact?topic=enterprise" : "/contact?topic=sales";
-          const cta = plan.id === "enterprise" ? "Talk to us" : "Request early access";
+          const cta = plan.id === "enterprise" ? "Talk to us" : plan.id === "growth" ? "Request Growth" : "Request Essentials";
           return (
             <article key={plan.id} className={`flex flex-col rounded-[14px] border bg-surface p-5 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
               <h2 className="font-display text-2xl font-semibold">{plan.name}</h2>

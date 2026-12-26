@@ -27,13 +27,13 @@ const plex = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   title: {
-    default: `${brand.name} — Account for every payment`,
+    default: brand.title,
     template: `%s — ${brand.name}`,
   },
   description: brand.description,
   applicationName: brand.name,
   openGraph: {
-    title: `${brand.name} — Account for every payment`,
+    title: brand.title,
     description: brand.description,
     siteName: brand.name,
     url: brand.url,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: `${brand.name} — Account for every payment`,
+    title: brand.title,
     description: brand.description,
   },
 };

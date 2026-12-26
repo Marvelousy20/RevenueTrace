@@ -1,23 +1,28 @@
 export const brand = {
   name: "Reconvvia",
   url: "https://www.reconvvia.com",
+  eyebrow: "AI-Powered Revenue Intelligence",
   headline: "Account for every payment. Recover what you're owed.",
   supporting:
-    "Bring your invoices, bank transactions and payment records together. Identify discrepancies, understand outstanding balances and streamline revenue recovery with AI-powered reconciliation.",
+    "Bring your invoices, bank transactions and payment records together. Identify revenue discrepancies, reconcile payments and uncover outstanding revenue with AI.",
   footer:
-    "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses understand their payments, resolve discrepancies and manage outstanding revenue.",
-  primaryCta: "Explore the workspace",
+    "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses match payments, identify discrepancies, uncover revenue leakage and manage outstanding revenue.",
+  primaryCta: "Get started",
   secondaryCta: "See how it works",
+  title: "Reconvvia — AI-Powered Revenue Reconciliation & Recovery",
   description:
-    "Reconvvia helps businesses reconcile payments, investigate discrepancies and recover verified outstanding revenue.",
+    "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses match payments, identify discrepancies, uncover revenue leakage and manage outstanding revenue.",
   storageKey: "reconvvia.workspace.v1",
   legacyStorageKey: "revenuetrace.workspace.v1",
 } as const;
 
 /**
  * Public contact and legal details.
- * NEXT_PUBLIC_CONTACT_EMAIL — mailbox that should receive enquiries. Defaults to the published address.
+ * NEXT_PUBLIC_CONTACT_EMAIL — mailbox that receives enquiries. Defaults to the published address.
  * NEXT_PUBLIC_CONTACT_ENDPOINT — optional HTTPS form endpoint. A message is marked sent only after a successful response.
+ * RESEND_API_KEY — server-side email delivery key used by /api/contact.
+ * CONTACT_FROM_EMAIL — verified sender used by the delivery service.
+ * CONTACT_TO_EMAIL — destination mailbox. Defaults to the published contact address.
  * NEXT_PUBLIC_LEGAL_OPERATOR — legal name of the operating organisation.
  * NEXT_PUBLIC_GOVERNING_LAW — governing law, once chosen.
  * NEXT_PUBLIC_PRIVACY_EMAIL — privacy contact, if different from the main mailbox.
