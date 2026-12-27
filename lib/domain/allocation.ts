@@ -41,7 +41,7 @@ export function validateAllocations(
   const invoices = invoiceIds.map((id) => state.invoices.find((invoice) => invoice.id === id));
   const payments = paymentIds.map((id) => state.payments.find((payment) => payment.id === id));
   if (invoices.some((invoice) => !invoice) || payments.some((payment) => !payment)) {
-    errors.push("Select records that are still in this session.");
+    errors.push("Select records that are still in this workspace.");
   }
 
   const presentInvoices = invoices.filter((invoice): invoice is NonNullable<typeof invoice> => Boolean(invoice));

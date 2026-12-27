@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { industries } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,6 +22,9 @@ export default function IndustriesPage() {
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
             These are operating patterns Reconvvia’s AI-powered platform is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
           </p>
+          <Link href="/demo" className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+            Try live demo
+          </Link>
         </div>
       </header>
       <div className={container}>

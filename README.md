@@ -6,11 +6,12 @@ This repository is the website and the browser workspace. The public site is hos
 
 ## What is implemented
 
-- Public pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, and a not-found page.
+- Public pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, a public `/demo`, and a not-found page.
 - Plans in `lib/content/pricing.ts`: Essentials at USD 49 per month, Growth at USD 149 per month, Enterprise on request, and a 20% annual discount. Calls to action open an onboarding enquiry.
 - A browser workspace: overview, records, matching, exceptions, recovery, reports, and settings.
-- Workspace records stay in the current browser tab. Closing the tab or resetting in Settings clears them. The app does not use `localStorage`, IndexedDB, or its own cookies for those records.
-- Manual records for invoices, sales, bank transactions, gateway settlements, receipts, and delivery evidence. File selection keeps name, size, type, and last modified time. File contents are not read.
+- Workspace records stay in this browser in `localStorage` until Settings is reset or the browser data is cleared. The public demo uses a separate session store and labelled sample records.
+- Manual records for invoices, sales, bank transactions, gateway settlements, receipts, and delivery evidence. CSV files are imported on this device. PDF and XLSX files keep name, size, type, and last modified time.
+- A reconciliation engine suggests exact, amount, partial, combined and name matches, detects duplicate receipts, and explains each suggestion. Allocations still require human approval.
 - Manual allocations in integer minor units: one-to-one, one-to-many, and many-to-one. Over-allocation, duplicate pairs, cross-currency pairs, and a many-to-many split in one step are rejected. Undo restores both remainders.
 - Exception classification that keeps confirmed outstanding, unallocated cash, approved adjustments, unresolved differences, disputes, and review separate.
 - Recovery drafts only for confirmed outstanding balances with a remaining amount. Copy stays on the device.
@@ -28,13 +29,16 @@ The published contact address is `sayhello@reconvvia.com`.
 - `NEXT_PUBLIC_LEGAL_OPERATOR` — legal name of the operating organisation.
 - `NEXT_PUBLIC_GOVERNING_LAW` — governing law, once chosen.
 - `NEXT_PUBLIC_PRIVACY_EMAIL` — privacy contact. Defaults to `sayhello@reconvvia.com`.
+- `AI_API_KEY` or `OPENAI_API_KEY` — optional server-side key for live analysis.
+- `AI_API_URL` — optional model endpoint. Defaults to the OpenAI chat completions URL.
+- `AI_MODEL` — optional model name. Defaults to `gpt-4o-mini`.
 
 ## What this website does not do
 
 - No accounts, authentication, or server-side persistence of workspace records.
 - No bank, gateway, or accounting connection, and no payment collection.
 - No subscription checkout on the website.
-- Workspace allocations are confirmed by the person using it. The site does not invent AI match results.
+- Workspace allocations are confirmed by the person using it. Live AI analysis runs only when server-side AI credentials are configured; otherwise a labelled rule-based fallback is used.
 - No claim that recovery is guaranteed, or that every gap is money still owed.
 
 ## How the figures work

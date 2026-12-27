@@ -10,8 +10,8 @@ export default function NotFound() {
         <Link href="/" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">
           Go to the homepage
         </Link>
-        <Link href="/workspace" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">
-          Open the workspace
+        <Link href="/demo" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">
+          Try live demo
         </Link>
       </div>
     </main>

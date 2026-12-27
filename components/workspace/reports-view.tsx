@@ -39,7 +39,7 @@ export function ReportsView() {
     <div>
       <PageHeader
         title="Reports"
-        lede="A summary of records in this session. The CSV contains the rows, allocations and decisions you entered."
+        lede="A summary of records in this workspace. The CSV contains the rows, allocations and decisions you entered."
         action={
           <div className="flex gap-2">
             <button type="button" className="min-h-11 rounded-xl border border-line bg-surface px-4 text-sm font-semibold" onClick={() => window.print()}>

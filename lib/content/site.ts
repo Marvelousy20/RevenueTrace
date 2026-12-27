@@ -155,7 +155,7 @@ export const faqs = [
     id: "data",
     question: "What happens to data entered on this site?",
     answer:
-      "Records added in the workspace stay in this browser until the tab is closed or the workspace is reset. File contents are not uploaded. Contact enquiries are sent to the published email address. The privacy notice describes the handling in full.",
+      "Records added in the workspace stay in this browser until the workspace is reset or the browser data is cleared. CSV files can be imported on this device. Contact enquiries are sent to the published email address. The public demo uses labelled sample records only. The privacy notice describes the handling in full.",
   },
 ] as const;
 

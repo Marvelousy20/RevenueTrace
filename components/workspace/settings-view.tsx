@@ -52,7 +52,7 @@ export function SettingsView() {
 
   return (
     <div>
-      <PageHeader title="Settings" lede="These choices affect how this browser session labels and formats records. They do not create an account or a connection." />
+      <PageHeader title="Settings" lede="These choices affect how this browser workspace labels and formats records. They do not create an account or a connection." />
       <form onSubmit={save} className="grid max-w-3xl gap-4 rounded-[14px] border border-line bg-surface p-4 md:grid-cols-2">
         <Field label="Business name" required value={businessName} onChange={(event) => setBusinessName(event.target.value)} error={errors.businessName} className="md:col-span-2" />
         <Select label="Country or territory" required value={country} onChange={(event) => setCountry(event.target.value)} error={errors.country}>
@@ -109,7 +109,7 @@ export function SettingsView() {
         </div>
       </form>
       <section className="mt-6 max-w-3xl rounded-[14px] border border-line p-4">
-        <h2 className="text-base font-semibold">Reset session data</h2>
+        <h2 className="text-base font-semibold">Reset workspace data</h2>
         <p className="mt-2 text-sm leading-6 text-secondary">
           This removes the profile, records, allocations, classifications, drafts and file list from this browser.
         </p>
@@ -118,7 +118,7 @@ export function SettingsView() {
         </button>
       </section>
       <Dialog open={confirming} title="Reset workspace data" onClose={() => setConfirming(false)}>
-        <p className="text-sm leading-6 text-secondary">The current session will be cleared. This cannot be undone from the site.</p>
+        <p className="text-sm leading-6 text-secondary">The current workspace will be cleared. This cannot be undone from the site.</p>
         <div className="mt-4 flex gap-2">
           <button type="button" className="min-h-11 rounded-xl bg-danger px-4 text-sm font-semibold text-white" onClick={() => dispatch({ type: "reset" })}>
             Reset session

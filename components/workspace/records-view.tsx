@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/select";
 import { CurrencyAmount } from "@/components/ui/currency-amount";
 import { currencies, isKnownCurrency } from "@/lib/currencies";
 import { formatBytes, formatCalendarDate } from "@/lib/format";
+import { parseRecordsCsv } from "@/lib/domain/csv-import";
 import { parseMoneyToMinor } from "@/lib/domain/money";
 import { isIsoDate, newId } from "@/lib/domain/validation";
 import type { CashOrigin, FileMeta, InvoiceKind, InvoiceRecord, PaymentChannel, PaymentRecord } from "@/lib/domain/types";
@@ -63,33 +64,53 @@ export function RecordsView() {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  function onFiles(list: FileList | null) {
+  async function onFiles(list: FileList | null) {
     if (!list) return;
     const messages: string[] = [];
     const accepted: FileMeta[] = [];
     const seen = new Set(state.files.map((file) => file.name));
+    let importedInvoices = 0;
+    let importedPayments = 0;
     for (const file of list) {
       if (seen.has(file.name)) {
         messages.push(`${file.name} is already listed.`);
         continue;
       }
       const problem = fileProblem(file, state.files);
-      if (problem) messages.push(problem);
-      else {
-        seen.add(file.name);
-        accepted.push({
-          id: newId(),
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          lastModified: file.lastModified,
-          addedAt: new Date().toISOString(),
-        });
+      if (problem) {
+        messages.push(problem);
+        continue;
+      }
+      seen.add(file.name);
+      accepted.push({
+        id: newId(),
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        lastModified: file.lastModified,
+        addedAt: new Date().toISOString(),
+      });
+      if (file.name.toLowerCase().endsWith(".csv")) {
+        try {
+          const parsed = parseRecordsCsv(await file.text());
+          if (parsed.errors.length) messages.push(`${file.name}: ${parsed.errors.join(" ")}`);
+          if (parsed.invoices.length || parsed.payments.length) {
+            dispatch({ type: "import-records", invoices: parsed.invoices, payments: parsed.payments });
+            importedInvoices += parsed.invoices.length;
+            importedPayments += parsed.payments.length;
+          }
+        } catch {
+          messages.push(`${file.name} could not be read.`);
+        }
       }
     }
     if (accepted.length) dispatch({ type: "add-files", files: accepted });
     setFileError(messages.join(" "));
-    setStatus(accepted.length ? `${accepted.length} file ${accepted.length === 1 ? "name" : "names"} kept for this session. Contents were not read.` : "");
+    if (importedInvoices || importedPayments) {
+      setStatus(`Imported ${importedInvoices} invoice${importedInvoices === 1 ? "" : "s"} and ${importedPayments} payment${importedPayments === 1 ? "" : "s"} from CSV.`);
+    } else if (accepted.length) {
+      setStatus(`${accepted.length} file ${accepted.length === 1 ? "name" : "names"} kept. CSV contents are imported; other file types keep metadata only.`);
+    }
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -106,10 +127,8 @@ export function RecordsView() {
       if (form.party.trim().length < 1 || form.party.trim().length > 120) nextErrors.party = "Enter the customer or payer name.";
       if (form.sourceLabel.trim().length < 1 || form.sourceLabel.trim().length > 80) nextErrors.sourceLabel = "Enter a source label.";
       if (payment && form.origin !== "prior_receipt" && form.origin !== "new_cash") nextErrors.origin = "Select whether this is a prior receipt or new cash.";
-      const duplicate = commercial
-        ? state.invoices.some((invoice) => invoice.reference === reference)
-        : state.payments.some((item) => item.reference === reference);
-      if (reference && duplicate) nextErrors.reference = "A record with this reference already exists in this session.";
+      const duplicate = commercial ? state.invoices.some((invoice) => invoice.reference === reference) : false;
+      if (reference && duplicate) nextErrors.reference = "An invoice or sale with this reference already exists.";
       setErrors(nextErrors);
       if (Object.keys(nextErrors).length || !parsed.ok) return;
       const now = new Date().toISOString();
@@ -187,12 +206,12 @@ export function RecordsView() {
 
   return (
     <div>
-      <PageHeader title="Records" lede="Enter the rows you want to reconcile. Files stay on this device: only the name, size and type are kept for the session." />
-      <Notice>Files stay on this device. Only the name, size and type are kept, and the contents are not read.</Notice>
+      <PageHeader title="Records" lede="Enter the rows you want to reconcile, or import a CSV of invoices and payments. Files stay on this device." />
+      <Notice>CSV files are read on this device and imported into the workspace. PDF and XLSX files keep the name, size and type only.</Notice>
 
       <section className="mt-4 rounded-[14px] border border-line bg-surface p-4">
         <h2 className="text-sm font-semibold">Statement files</h2>
-        <p className="mt-1 text-sm leading-6 text-secondary">CSV, PDF or XLSX. Contents are not read. Remove a file to drop its metadata.</p>
+        <p className="mt-1 text-sm leading-6 text-secondary">CSV import expects record_type, reference, party, date, currency and amount. PDF or XLSX keep metadata only.</p>
         <input
           type="file"
           accept=".csv,.pdf,.xlsx,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

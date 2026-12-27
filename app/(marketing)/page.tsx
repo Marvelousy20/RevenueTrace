@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { pageMetadata } from "@/lib/seo";
+import { DemoPreview } from "@/components/marketing/demo-preview";
 import { EvidenceStrip } from "@/components/marketing/evidence-strip";
 import { FaqList } from "@/components/marketing/faq-list";
-import { ReconciliationFlow } from "@/components/marketing/reconciliation-flow";
+import { SampleResults } from "@/components/marketing/sample-results";
 import { industries, platformCapabilities } from "@/lib/content/site";
 import { formatMoney } from "@/lib/domain/money";
 import { pricingCurrency, pricingPlans } from "@/lib/content/pricing";
@@ -43,21 +44,23 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-secondary md:text-lg">{brand.supporting}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
-                {brand.primaryCta}
+              <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
+                {brand.demoCta}
               </Link>
-              <Link href="/how-it-works" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15px] font-semibold text-ink hover:bg-muted">
-                {brand.secondaryCta}
+              <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15px] font-semibold text-ink hover:bg-muted">
+                {brand.primaryCta}
               </Link>
             </div>
           </div>
           <div className="lg:col-span-7">
-            <ReconciliationFlow />
+            <DemoPreview />
           </div>
         </div>
       </section>
 
       <EvidenceStrip />
+
+      <SampleResults />
 
       <section className="py-12 md:py-14" aria-labelledby="ai-heading">
         <div className={container}>
@@ -179,9 +182,14 @@ export default function HomePage() {
               Start with the invoices and payments you are authorised to review. AI helps surface the relationships and discrepancies. Your team confirms each balance.
             </p>
           </div>
-          <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
-            {brand.primaryCta}
-          </Link>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
+              {brand.demoCta}
+            </Link>
+            <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-[15px] font-semibold text-white">
+              {brand.primaryCta}
+            </Link>
+          </div>
         </div>
       </section>
     </>

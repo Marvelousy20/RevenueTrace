@@ -27,19 +27,19 @@ export default function PrivacyPage() {
 
       <Section title="Financial and business records">
         <p>
-          Workspace records can include invoices, sales entries, bank transactions, payment references, settlements, receipts and delivery evidence. You are responsible for ensuring that you are authorised to enter those records. File selection in the workspace keeps the file name, size, type and last modified time. File contents are not uploaded.
+          Workspace records can include invoices, sales entries, bank transactions, payment references, settlements, receipts and delivery evidence. You are responsible for ensuring that you are authorised to enter those records. CSV files can be read on this device so the rows can be imported. PDF and spreadsheet files other than CSV keep the file name, size, type and last modified time. The public demo uses labelled sample records and does not load private customer data.
         </p>
       </Section>
 
       <Section title="Data usage and AI processing">
         <p>
-          We use information to provide the website and workspace, respond to enquiries, support reconciliation and recovery workflows, maintain the integrity of the service and meet applicable legal obligations. Reconvvia is designed to use AI to help analyse payment relationships, discrepancies and outstanding revenue. Recommendations are subject to financial verification and human approval. We do not sell personal or business information.
+          We use information to provide the website and workspace, respond to enquiries, support reconciliation and recovery workflows, maintain the integrity of the service and meet applicable legal obligations. When AI credentials are configured, analysis requests send the records and calculated metrics needed for that request to the configured model provider. If those credentials are not configured, the site uses a labelled rule-based fallback. Monetary values stay calculated from the records. Recommendations are subject to financial verification and human approval. We do not sell personal or business information.
         </p>
       </Section>
 
       <Section title="Data storage and retention">
         <p>
-          Workspace information entered on this website is stored in the current browser session. You can remove it by resetting the workspace or clearing the browser data. Contact enquiries are retained as reasonably necessary to respond to the request and meet applicable legal obligations.
+          Workspace information entered on this website is stored in this browser. You can remove it by resetting the workspace or clearing the browser data. The public demo stores its sample activity separately from the workspace. Contact enquiries are retained as reasonably necessary to respond to the request and meet applicable legal obligations.
         </p>
       </Section>
 

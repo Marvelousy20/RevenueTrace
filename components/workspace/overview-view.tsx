@@ -7,7 +7,9 @@ import { useWorkspace } from "@/components/workspace/workspace-app";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { deriveExceptions } from "@/lib/domain/exceptions";
+import { dashboardMetrics } from "@/lib/domain/metrics";
 import { orderedCurrencies, summarizeCurrency } from "@/lib/domain/reconciliation";
+import { CurrencyAmount } from "@/components/ui/currency-amount";
 import type { RecordFilter } from "@/lib/domain/types";
 import { hasFinancialRecords } from "@/lib/workspace/state";
 
@@ -33,7 +35,7 @@ export function OverviewView() {
     <div>
       <PageHeader
         title="Overview"
-        lede="Figures come from records in this session. Unknown means the inputs are not here yet. Zero means the entered records compute to zero."
+        lede="Figures come from records stored in this browser. Unknown means the inputs are not here yet. Zero means the entered records compute to zero."
         action={
           <Link href="/workspace/records" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">
             Add records
@@ -52,7 +54,7 @@ export function OverviewView() {
       />
       {!hasFinancialRecords(state) ? (
         <EmptyState
-          title="No records in this session."
+          title="No records in this workspace."
           body="Add an invoice to start matching payments. Gross sales, collections and outstanding stay unknown until then."
           action={
             <Link href="/workspace/records" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">
@@ -65,7 +67,23 @@ export function OverviewView() {
           {currencies.length === 0 ? (
             <EmptyState title="No monetary records in this filter." body="Clear the period or branch filter, or add an invoice or payment." />
           ) : (
-            summaries.map((summary) => <PositionStatement key={summary.currency} summary={summary} locale={profile.locale} />)
+            summaries.map((summary) => {
+              const metrics = dashboardMetrics(state, summary.currency);
+              return (
+                <div key={summary.currency} className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <MetricCard label="Total invoiced revenue" minor={metrics.totalInvoicedMinor} currency={summary.currency} locale={profile.locale} />
+                    <MetricCard label="Total payments received" minor={metrics.paymentsReceivedMinor} currency={summary.currency} locale={profile.locale} />
+                    <MetricCard label="Outstanding revenue" minor={metrics.outstandingMinor} currency={summary.currency} locale={profile.locale} />
+                    <MetricCard label="Unallocated payments" minor={metrics.unallocatedMinor} currency={summary.currency} locale={profile.locale} />
+                  </div>
+                  <p className="text-sm text-secondary">
+                    Reconciliation rate {metrics.reconciliationRate}%. Discrepancies requiring attention: {metrics.discrepancyCount}.
+                  </p>
+                  <PositionStatement summary={summary} locale={profile.locale} />
+                </div>
+              );
+            })
           )}
           <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="rounded-[14px] border border-line bg-surface p-4">
@@ -214,7 +232,28 @@ function nextStep(
   }
   return {
     href: "/workspace/reports",
-    title: "Export the session",
+    title: "Export the workspace",
     body: "The current position has no unclassified remainder waiting. Export the records you actually entered.",
   };
+}
+
+function MetricCard({
+  label,
+  minor,
+  currency,
+  locale,
+}: {
+  label: string;
+  minor: number;
+  currency: string;
+  locale: string;
+}) {
+  return (
+    <article className="rounded-[14px] border border-line bg-surface p-4">
+      <p className="text-sm text-secondary">{label}</p>
+      <p className="mt-2">
+        <CurrencyAmount minor={minor} currency={currency} locale={locale} />
+      </p>
+    </article>
+  );
 }

@@ -9,6 +9,10 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "The enquiry could not be read." }, { status: 400 });
   }
 
+  if (!payload || typeof payload !== "object") {
+    return Response.json({ ok: false, error: "The enquiry could not be read." }, { status: 400 });
+  }
+
   if (typeof payload.website === "string" && payload.website.trim()) {
     return Response.json({ ok: true });
   }
@@ -36,6 +40,7 @@ export async function POST(request: Request) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "User-Agent": "ReconvviaContact/1.0",
       },
       body: JSON.stringify({
         from,

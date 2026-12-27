@@ -6,16 +6,20 @@ import { useWorkspace } from "@/components/workspace/workspace-app";
 import { CurrencyAmount } from "@/components/ui/currency-amount";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Notice, PageHeader } from "@/components/ui/page-header";
+import { runReconciliation, type MatchSuggestion, type ReconciliationRun } from "@/lib/domain/matching";
 import { decisionForInvoice, decisionForPayment, invoiceRemaining, paymentRemaining } from "@/lib/domain/reconciliation";
+import { newId } from "@/lib/domain/validation";
 import Link from "next/link";
 
 export function MatchingView() {
-  const { state } = useWorkspace();
+  const { state, dispatch } = useWorkspace();
   const profile = state.profile;
   const currencies = [...new Set([...state.invoices.map((item) => item.currency), ...state.payments.map((item) => item.currency)])].sort();
   const [currency, setCurrency] = useState(profile && currencies.includes(profile.reportingCurrency) ? profile.reportingCurrency : currencies[0] ?? "");
   const [invoiceIds, setInvoiceIds] = useState<string[]>([]);
   const [paymentIds, setPaymentIds] = useState<string[]>([]);
+  const [run, setRun] = useState<ReconciliationRun | null>(null);
+  const [matchError, setMatchError] = useState("");
 
   if (!profile) return null;
 
@@ -28,10 +32,96 @@ export function MatchingView() {
     setList(list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
   }
 
+  function approveSuggestion(suggestion: MatchSuggestion) {
+    const now = new Date().toISOString();
+    const paymentId = suggestion.paymentIds[0];
+    if (!paymentId) return;
+    const allocations = suggestion.invoiceIds.flatMap((invoiceId) => {
+      const invoice = state.invoices.find((item) => item.id === invoiceId);
+      const payment = state.payments.find((item) => item.id === paymentId);
+      if (!invoice || !payment) return [];
+      const amountMinor =
+        suggestion.kind === "combined"
+          ? invoiceRemaining(invoice, state.allocations, state.adjustments).remaining
+          : Math.min(
+              suggestion.amountMinor,
+              invoiceRemaining(invoice, state.allocations, state.adjustments).remaining,
+              paymentRemaining(payment, state.allocations).remaining,
+            );
+      if (amountMinor <= 0) return [];
+      return [
+        {
+          id: newId(),
+          invoiceId,
+          paymentId,
+          amountMinor,
+          currency: suggestion.currency,
+          decision: "manual" as const,
+          decidedAt: now,
+        },
+      ];
+    });
+    if (!allocations.length) {
+      setMatchError("That suggestion can no longer be allocated against the remaining balances.");
+      return;
+    }
+    dispatch({ type: "allocate", allocations });
+    setRun(runReconciliation({ ...state, allocations: [...state.allocations, ...allocations] }));
+  }
+
   return (
     <div>
-      <PageHeader title="Matching" lede="Choose records that share a currency, enter the amount to apply, and save a manual allocation. Undo restores both remainders." />
-      <Notice>You choose the records and the amount. Reconvvia checks that the allocation fits the remaining balance and the currency, and it does not apply a match without your confirmation.</Notice>
+      <PageHeader title="Matching" lede="Run the reconciliation engine for suggested matches, then approve, reject or allocate records that share a currency. Undo restores both remainders." />
+      <Notice>Suggested matches include an explanation. An allocation is saved only after you confirm it. Unresolved discrepancies are not treated as confirmed debt.</Notice>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white"
+          onClick={() => {
+            setMatchError("");
+            setRun(runReconciliation(state));
+          }}
+        >
+          Run reconciliation
+        </button>
+      </div>
+      {matchError ? (
+        <p role="alert" className="mt-3 text-sm text-danger">
+          {matchError}
+        </p>
+      ) : null}
+      {run ? (
+        <section className="mt-4 space-y-3">
+          <h2 className="text-base font-semibold">Suggested matches</h2>
+          {run.duplicates.map((item) => (
+            <p key={item.paymentId} className="rounded-[14px] border border-line bg-surface p-4 text-sm leading-6">
+              {item.explanation}
+            </p>
+          ))}
+          {run.suggestions.length === 0 ? (
+            <EmptyState title="No suggested matches." body="Add invoices and payments, or allocate records manually below." />
+          ) : (
+            run.suggestions.map((suggestion) => (
+              <article key={suggestion.id} className="rounded-[14px] border border-line bg-surface p-4">
+                <p className="text-sm font-semibold capitalize">{suggestion.kind} match</p>
+                <p className="mt-2 text-sm leading-6">{suggestion.explanation}</p>
+                <ul className="mt-2 list-disc pl-5 text-sm text-secondary">
+                  {suggestion.reasons.map((reason) => (
+                    <li key={reason}>{reason}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="mt-3 min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white"
+                  onClick={() => approveSuggestion(suggestion)}
+                >
+                  Approve match
+                </button>
+              </article>
+            ))
+          )}
+        </section>
+      ) : null}
       {currencies.length === 0 ? (
         <div className="mt-4">
           <EmptyState

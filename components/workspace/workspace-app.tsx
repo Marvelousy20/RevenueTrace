@@ -186,7 +186,7 @@ function Onboarding({ onContinue }: { onContinue: (profile: BusinessProfile) => 
           Name the business, where it operates, and the currency you want new rows to use. Branches are optional. This opens a workspace in this browser. It does not create an account.
         </p>
         <p className="mt-3 text-sm leading-6 text-secondary">
-          Records stay in this browser until you reset them or close the tab. They are not uploaded.
+          Records stay in this browser until you reset them or clear the browser data. They are not uploaded to a customer database.
         </p>
       </div>
       <form onSubmit={submit} noValidate className="rounded-[14px] border border-line bg-surface p-5 lg:col-span-7">

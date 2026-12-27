@@ -8,6 +8,7 @@ export const brand = {
   footer:
     "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses match payments, identify discrepancies, uncover revenue leakage and manage outstanding revenue.",
   primaryCta: "Get started",
+  demoCta: "Try live demo",
   secondaryCta: "See how it works",
   title: "Reconvvia — AI-Powered Revenue Reconciliation & Recovery",
   description:
@@ -41,6 +42,7 @@ export const marketingNav = [
   { href: "/industries", label: "Industries" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/demo", label: "Demo" },
 ] as const;
 
 export const footerNav = {
@@ -48,6 +50,7 @@ export const footerNav = {
     { href: "/platform", label: "Platform" },
     { href: "/how-it-works", label: "How it works" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/demo", label: "Live demo" },
     { href: "/workspace", label: "Workspace" },
   ],
   solutions: [{ href: "/industries", label: "Industries" }],

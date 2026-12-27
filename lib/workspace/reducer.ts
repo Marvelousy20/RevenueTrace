@@ -19,6 +19,7 @@ export type WorkspaceAction =
   | { type: "set-profile"; profile: BusinessProfile }
   | { type: "add-invoice"; invoice: InvoiceRecord }
   | { type: "add-payment"; payment: PaymentRecord }
+  | { type: "import-records"; invoices: InvoiceRecord[]; payments: PaymentRecord[] }
   | { type: "add-delivery"; record: DeliveryRecord }
   | { type: "add-files"; files: FileMeta[] }
   | { type: "remove-file"; id: string }
@@ -58,8 +59,20 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
       if (state.invoices.some((invoice) => invoice.reference === action.invoice.reference)) return state;
       return touch({ ...state, invoices: [...state.invoices, action.invoice] });
     case "add-payment":
-      if (state.payments.some((payment) => payment.reference === action.payment.reference)) return state;
       return touch({ ...state, payments: [...state.payments, action.payment] });
+    case "import-records": {
+      const invoiceRefs = new Set(state.invoices.map((invoice) => invoice.reference));
+      const invoices = action.invoices.filter((invoice) => {
+        if (invoiceRefs.has(invoice.reference)) return false;
+        invoiceRefs.add(invoice.reference);
+        return true;
+      });
+      return touch({
+        ...state,
+        invoices: [...state.invoices, ...invoices],
+        payments: [...state.payments, ...action.payments],
+      });
+    }
     case "add-delivery":
       if (state.deliveryEvidence.some((record) => record.reference === action.record.reference)) return state;
       return touch({ ...state, deliveryEvidence: [...state.deliveryEvidence, action.record] });

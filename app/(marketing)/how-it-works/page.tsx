@@ -74,9 +74,14 @@ export default function HowItWorksPage() {
             <p className="mt-2 text-sm leading-6 text-secondary">
               Detailed matching, classification and reporting tools live in the workspace, where your team can review the records and confirm each decision.
             </p>
-            <Link href="/workspace" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
-              Get started
-            </Link>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <Link href="/demo" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+                Try live demo
+              </Link>
+              <Link href="/workspace" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">
+                Get started
+              </Link>
+            </div>
           </div>
         </div>
       </section>

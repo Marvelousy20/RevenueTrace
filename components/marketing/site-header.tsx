@@ -65,6 +65,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link href="/demo" className="hidden min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-muted sm:inline-flex">
+            {brand.demoCta}
+          </Link>
           <Link href="/workspace" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover">
             {brand.primaryCta}
           </Link>
@@ -94,6 +97,9 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/demo" className="min-h-11 rounded-lg px-2 py-3 text-base font-medium text-ink">
+              {brand.demoCta}
+            </Link>
             <Link href="/contact" className="min-h-11 rounded-lg px-2 py-3 text-base font-medium text-ink">
               Contact
             </Link>
