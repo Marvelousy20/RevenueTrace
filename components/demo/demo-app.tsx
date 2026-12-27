@@ -229,32 +229,12 @@ export function DemoApp() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          scope: "demo",
           task,
-          currency,
-          invoices: state.workspace.invoices.map((invoice) => ({
-            id: invoice.id,
-            reference: invoice.reference,
-            customer: invoice.customer,
-            amountMinor: invoice.amountMinor,
-            remainingMinor: invoiceRemaining(invoice, state.workspace.allocations, state.workspace.adjustments).remaining,
-            date: invoice.date,
-          })),
-          payments: state.workspace.payments.map((payment) => ({
-            id: payment.id,
-            reference: payment.reference,
-            payer: payment.payer,
-            amountMinor: payment.amountMinor,
-            remainingMinor: paymentRemaining(payment, state.workspace.allocations).remaining,
-            date: payment.date,
-          })),
-          metrics: {
-            totalInvoicedMinor: metrics.totalInvoicedMinor,
-            paymentsReceivedMinor: metrics.paymentsReceivedMinor,
-            outstandingMinor: metrics.outstandingMinor,
-            unallocatedMinor: metrics.unallocatedMinor,
-            reconciliationRate: metrics.reconciliationRate,
-            discrepancyCount: metrics.discrepancyCount,
-          },
+          allocations: state.workspace.allocations,
+          adjustments: state.workspace.adjustments,
+          invoiceDecisions: state.workspace.invoiceDecisions,
+          paymentDecisions: state.workspace.paymentDecisions,
         }),
       });
       const body = (await response.json()) as { ok?: boolean; result?: AiAssistResponse; error?: string };
@@ -330,6 +310,7 @@ export function DemoApp() {
       <section className="rounded-[14px] border border-line bg-surface p-4">
         <h2 className="text-base font-semibold">AI-assisted analysis</h2>
         <p className="mt-2 text-sm leading-6 text-secondary">{aiMode}</p>
+        <p className="mt-2 text-sm leading-6 text-secondary">Public demo analysis uses only the labelled sample records in this workspace. Amounts are calculated from those records.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {(
             [

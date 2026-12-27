@@ -1,4 +1,7 @@
+import { formatMoney } from "@/lib/domain/money";
 import type { AiAssistRequest, AiAssistResponse, AiTask } from "@/lib/ai/schema";
+
+const LOCALE = "en-GB";
 
 export function ruleBasedAssist(request: AiAssistRequest): AiAssistResponse {
   const unmatched = request.payments.filter((payment) => payment.remainingMinor > 0);
@@ -24,13 +27,14 @@ export function ruleBasedAssist(request: AiAssistRequest): AiAssistResponse {
       nameGaps.length
         ? `${nameGaps.length} payment${nameGaps.length === 1 ? "" : "s"} ${nameGaps.length === 1 ? "shares" : "share"} an amount with an open invoice but ${nameGaps.length === 1 ? "uses" : "use"} a different payer name.`
         : "No amount-matched payer-name differences were found in the supplied records.",
-      `Outstanding remainder ${request.metrics.outstandingMinor} minor units. Unallocated remainder ${request.metrics.unallocatedMinor} minor units.`,
+      `Outstanding remainder ${formatMoney(request.metrics.outstandingMinor, request.currency, LOCALE)}. Unallocated remainder ${formatMoney(request.metrics.unallocatedMinor, request.currency, LOCALE)}.`,
     ],
     recommendations: copy.recommendations,
     limitations: [
       "This is a rule-based fallback, not a live AI-generated result.",
       "Monetary values are calculated from the supplied records. The analysis does not invent balances or payments.",
       "Unresolved discrepancies are not classified as confirmed debt without human approval.",
+      request.scope === "demo" ? "This analysis used only the labelled sample demo records." : "This analysis used the records supplied with the request.",
     ],
   };
 }

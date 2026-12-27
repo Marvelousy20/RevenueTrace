@@ -30,15 +30,18 @@ The published contact address is `sayhello@reconvvia.com`.
 - `NEXT_PUBLIC_GOVERNING_LAW` — governing law, once chosen.
 - `NEXT_PUBLIC_PRIVACY_EMAIL` — privacy contact. Defaults to `sayhello@reconvvia.com`.
 - `AI_API_KEY` or `OPENAI_API_KEY` — optional server-side key for live analysis.
-- `AI_API_URL` — optional model endpoint. Defaults to the OpenAI chat completions URL.
-- `AI_MODEL` — optional model name. Defaults to `gpt-4o-mini`.
+- `AI_GATEWAY_API_KEY` — optional Vercel AI Gateway key. On Vercel, the deployment OIDC token can also authenticate the gateway.
+- `AI_API_URL` — optional model endpoint. Defaults to the OpenAI chat completions URL, or the Vercel AI Gateway URL when a gateway credential is used.
+- `AI_MODEL` — optional model name. Defaults to `gpt-4o-mini`, or `openai/gpt-4o-mini` on the gateway.
+- `AI_TIMEOUT_MS` — optional live-model timeout. Defaults to 12000.
+- `AI_MAX_TOKENS` — optional live-model output limit. Defaults to 700.
 
 ## What this website does not do
 
 - No accounts, authentication, or server-side persistence of workspace records.
 - No bank, gateway, or accounting connection, and no payment collection.
 - No subscription checkout on the website.
-- Workspace allocations are confirmed by the person using it. Live AI analysis runs only when server-side AI credentials are configured; otherwise a labelled rule-based fallback is used.
+- Workspace allocations are confirmed by the person using it. Live AI analysis runs only when server-side AI credentials are configured; otherwise a labelled rule-based fallback is used. Public demo analysis is restricted to the labelled sample records.
 - No claim that recovery is guaranteed, or that every gap is money still owed.
 
 ## How the figures work

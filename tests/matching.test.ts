@@ -3,8 +3,10 @@ import { createSampleWorkspace } from "@/lib/demo/sample";
 import { parseRecordsCsv } from "@/lib/domain/csv-import";
 import { runReconciliation } from "@/lib/domain/matching";
 import { dashboardMetrics } from "@/lib/domain/metrics";
+import { buildDemoAssistRequest } from "@/lib/ai/demo";
 import { ruleBasedAssist } from "@/lib/ai/fallback";
-import { validateAssistRequest } from "@/lib/ai/schema";
+import { validateAssistPayload } from "@/lib/ai/schema";
+import { formatMoney } from "@/lib/domain/money";
 
 describe("sample reconciliation engine", () => {
   const sample = createSampleWorkspace();
@@ -34,6 +36,35 @@ describe("sample reconciliation engine", () => {
     expect(metrics.reconciliationRate).toBe(0);
     expect(metrics.discrepancyCount).toBeGreaterThan(0);
   });
+
+  it("updates dashboard figures after the exact INV-2401 allocation", () => {
+    const allocated = {
+      ...sample,
+      allocations: [
+        {
+          id: "alloc-1",
+          invoiceId: "inv-2401",
+          paymentId: "pay-901",
+          amountMinor: 480_000,
+          currency: "USD",
+          decision: "manual" as const,
+          decidedAt: "2026-11-18T09:00:00.000Z",
+        },
+      ],
+    };
+    const metrics = dashboardMetrics(allocated, "USD");
+    expect(metrics.totalInvoicedMinor).toBe(1_450_000);
+    expect(metrics.paymentsReceivedMinor).toBe(1_985_000);
+    expect(metrics.outstandingMinor).toBe(970_000);
+    expect(metrics.unallocatedMinor).toBe(1_505_000);
+    expect(metrics.reconciliationRate).toBe(33.1);
+  });
+
+  it("formats suggested allocation amounts as currency", () => {
+    const exact = run.suggestions.find((item) => item.kind === "exact");
+    expect(exact?.explanation).toContain(formatMoney(480_000, "USD", "en-GB"));
+    expect(exact?.explanation).not.toContain("minor units");
+  });
 });
 
 describe("csv import", () => {
@@ -55,7 +86,8 @@ describe("csv import", () => {
 
 describe("ai fallback", () => {
   it("labels rule-based results and refuses to invent balances", () => {
-    const parsed = validateAssistRequest({
+    const parsed = validateAssistPayload({
+      scope: "workspace",
       task: "summary",
       currency: "USD",
       invoices: [],
@@ -70,9 +102,52 @@ describe("ai fallback", () => {
       },
     });
     expect(parsed.ok).toBe(true);
-    if (!parsed.ok) return;
+    if (!parsed.ok || !("currency" in parsed.value)) return;
     const result = ruleBasedAssist(parsed.value);
     expect(result.source).toBe("rule-based");
     expect(result.limitations.join(" ")).toContain("not a live AI-generated result");
+    expect(result.findings.join(" ")).toContain("USD 0.00");
+    expect(result.findings.join(" ")).not.toContain("minor units");
+  });
+
+  it("rebuilds public demo analysis from the labelled sample records", () => {
+    const parsed = validateAssistPayload({
+      scope: "demo",
+      task: "summary",
+      allocations: [],
+      adjustments: [],
+      invoiceDecisions: [],
+      paymentDecisions: [],
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok || "currency" in parsed.value) return;
+    const built = buildDemoAssistRequest(parsed.value);
+    expect(built.ok).toBe(true);
+    if (!built.ok) return;
+    expect(built.value.invoices).toHaveLength(7);
+    expect(built.value.metrics.totalInvoicedMinor).toBe(1_450_000);
+    expect(built.value.metrics.outstandingMinor).toBe(1_450_000);
+  });
+
+  it("rejects demo analysis that refers to records outside the sample ledger", () => {
+    const parsed = validateAssistPayload({
+      scope: "demo",
+      task: "match",
+      allocations: [
+        {
+          id: "alloc-x",
+          invoiceId: "inv-real-customer",
+          paymentId: "pay-901",
+          amountMinor: 100,
+          currency: "USD",
+          decision: "manual",
+          decidedAt: "2026-11-18T09:00:00.000Z",
+        },
+      ],
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok || "currency" in parsed.value) return;
+    const built = buildDemoAssistRequest(parsed.value);
+    expect(built.ok).toBe(false);
   });
 });

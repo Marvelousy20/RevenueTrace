@@ -1,5 +1,5 @@
 import type { InvoiceRecord, PaymentRecord, WorkspaceState } from "@/lib/domain/types";
-import { addMinor } from "@/lib/domain/money";
+import { addMinor, formatMoney } from "@/lib/domain/money";
 import {
   decisionForInvoice,
   decisionForPayment,
@@ -231,7 +231,7 @@ function explain(kind: MatchKind, invoice: InvoiceRecord, payment: PaymentRecord
         : kind === "name"
           ? `${payment.reference} may belong to ${invoice.reference}, but the names or references need review.`
           : `${payment.reference} is a suggested match for ${invoice.reference}.`;
-  return `${lead} Suggested allocation ${amountMinor} minor units of ${invoice.currency}. ${reasons.join(". ")}.`;
+  return `${lead} Suggested allocation ${formatMoney(amountMinor, invoice.currency, "en-GB")}. ${reasons.join(". ")}.`;
 }
 
 export function referenceScore(left: string, right: string): number {

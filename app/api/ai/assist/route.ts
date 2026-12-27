@@ -1,20 +1,32 @@
+import { connection } from "next/server";
+import { resolveAiConfig } from "@/lib/ai/config";
+import { buildDemoAssistRequest } from "@/lib/ai/demo";
 import { ruleBasedAssist } from "@/lib/ai/fallback";
+import { buildModelPayload, MODEL_SYSTEM_PROMPT } from "@/lib/ai/prompt";
 import { allowAiRequest } from "@/lib/ai/rate-limit";
-import { validateAssistRequest, validateAssistResponse, type AiAssistRequest } from "@/lib/ai/schema";
+import { validateAssistPayload, validateAssistResponse, type AiAssistRequest } from "@/lib/ai/schema";
 
-const TIMEOUT_MS = 12_000;
+const MAX_BODY_BYTES = 120_000;
 
 export async function GET() {
+  await connection();
+  const config = resolveAiConfig();
   return Response.json({
-    available: Boolean(apiKey()),
-    mode: apiKey() ? "live-ai" : "rule-based",
+    available: Boolean(config),
+    mode: config ? "live-ai" : "rule-based",
   });
 }
 
 export async function POST(request: Request) {
+  await connection();
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (!allowAiRequest(ip)) {
     return Response.json({ ok: false, error: "Too many analysis requests. Try again later." }, { status: 429 });
+  }
+
+  const length = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(length) && length > MAX_BODY_BYTES) {
+    return Response.json({ ok: false, error: "The analysis request is too large." }, { status: 413 });
   }
 
   let payload: unknown;
@@ -24,66 +36,67 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "The analysis request could not be read." }, { status: 400 });
   }
 
-  const parsed = validateAssistRequest(payload);
+  const parsed = validateAssistPayload(payload);
   if (!parsed.ok) return Response.json({ ok: false, error: parsed.error }, { status: 400 });
 
-  const key = apiKey();
-  if (!key) {
-    return Response.json({ ok: true, result: ruleBasedAssist(parsed.value) });
+  let assistRequest: AiAssistRequest;
+  if ("currency" in parsed.value) {
+    assistRequest = parsed.value;
+  } else {
+    const demo = buildDemoAssistRequest(parsed.value);
+    if (!demo.ok) return Response.json({ ok: false, error: demo.error }, { status: 400 });
+    assistRequest = demo.value;
+  }
+
+  const config = resolveAiConfig();
+  if (!config) {
+    return Response.json({ ok: true, result: ruleBasedAssist(assistRequest) });
   }
 
   try {
-    const live = await callLiveModel(parsed.value, key);
+    const live = await callLiveModel(assistRequest, config);
     if (!live) {
+      const fallback = ruleBasedAssist(assistRequest);
       return Response.json({
         ok: true,
         result: {
-          ...ruleBasedAssist(parsed.value),
-          limitations: [
-            "The live AI service did not return a valid structured response.",
-            ...ruleBasedAssist(parsed.value).limitations,
-          ],
+          ...fallback,
+          limitations: ["The live AI service did not return a valid structured response.", ...fallback.limitations],
         },
       });
     }
     return Response.json({ ok: true, result: live });
   } catch {
+    const fallback = ruleBasedAssist(assistRequest);
     return Response.json({
       ok: true,
       result: {
-        ...ruleBasedAssist(parsed.value),
-        limitations: ["The live AI service timed out or failed.", ...ruleBasedAssist(parsed.value).limitations],
+        ...fallback,
+        limitations: ["The live AI service timed out or failed.", ...fallback.limitations],
       },
     });
   }
 }
 
-function apiKey(): string {
-  return process.env.AI_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
-}
-
-async function callLiveModel(request: AiAssistRequest, key: string) {
+async function callLiveModel(request: AiAssistRequest, config: NonNullable<ReturnType<typeof resolveAiConfig>>) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), config.timeoutMs);
   try {
-    const response = await fetch(process.env.AI_API_URL?.trim() || "https://api.openai.com/v1/chat/completions", {
+    const response = await fetch(config.url, {
       method: "POST",
       signal: controller.signal,
       headers: {
-        Authorization: `Bearer ${key}`,
+        Authorization: `Bearer ${config.key}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.AI_MODEL?.trim() || "gpt-4o-mini",
+        model: config.model,
         temperature: 0.2,
+        max_tokens: config.maxTokens,
         response_format: { type: "json_object" },
         messages: [
-          {
-            role: "system",
-            content:
-              "You assist revenue reconciliation. Use only the supplied records and metrics. Never invent invoices, payments, balances or amounts. Do not classify unresolved discrepancies as confirmed debt. Return JSON with title, summary, findings, recommendations and limitations.",
-          },
-          { role: "user", content: JSON.stringify(request) },
+          { role: "system", content: MODEL_SYSTEM_PROMPT },
+          { role: "user", content: JSON.stringify(buildModelPayload(request)) },
         ],
       }),
     });
@@ -91,7 +104,15 @@ async function callLiveModel(request: AiAssistRequest, key: string) {
     const body = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
     const content = body.choices?.[0]?.message?.content;
     if (!content) return null;
-    return validateAssistResponse(JSON.parse(content) as unknown, request.task, "live-ai");
+    const parsed = validateAssistResponse(JSON.parse(content) as unknown, request.task, "live-ai");
+    if (!parsed) return null;
+    return {
+      ...parsed,
+      limitations: [
+        "This result was generated by a live AI model from the supplied records.",
+        ...parsed.limitations.filter((item) => !/rule-based fallback/i.test(item)),
+      ].slice(0, 6),
+    };
   } finally {
     clearTimeout(timer);
   }
