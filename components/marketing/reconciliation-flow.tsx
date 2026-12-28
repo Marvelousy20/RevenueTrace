@@ -1,6 +1,6 @@
 const sources = [
   { title: "Invoices", detail: "Open sales, fees and references.", icon: "invoice", tone: "text-primary bg-indigo-soft" },
-  { title: "Bank transactions", detail: "Deposits, transfers and combined payments.", icon: "bank", tone: "text-[#1d4ed8] bg-[#e8efff]" },
+  { title: "Bank transactions", detail: "Deposits, transfers and combined payments.", icon: "bank", tone: "text-info bg-info-soft" },
   { title: "Settlements", detail: "Payouts, fees and refunds from a channel.", icon: "card", tone: "text-teal bg-teal-soft" },
 ];
 

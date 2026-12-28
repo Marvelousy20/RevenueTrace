@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
         destination: "https://www.reconvvia.com/:path*",
         permanent: true,
       },
+      { source: "/workspace/records", destination: "/workspace/invoices", permanent: false },
+      { source: "/workspace/matching", destination: "/workspace/reconciliation", permanent: false },
+      { source: "/workspace/exceptions", destination: "/workspace/discrepancies", permanent: false },
     ];
   },
   async headers() {
@@ -37,14 +40,6 @@ const nextConfig: NextConfig = {
               "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
           },
         ],
-      },
-      {
-        source: "/workspace/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/workspace",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         source: "/api/:path*",

@@ -4,7 +4,10 @@ import { pageMetadata } from "@/lib/seo";
 import { DemoPreview } from "@/components/marketing/demo-preview";
 import { EvidenceStrip } from "@/components/marketing/evidence-strip";
 import { FaqList } from "@/components/marketing/faq-list";
+import { HashScroll } from "@/components/marketing/hash-scroll";
 import { SampleResults } from "@/components/marketing/sample-results";
+import { WaitlistForm } from "@/components/marketing/waitlist-form";
+import { WaitlistLink } from "@/components/marketing/waitlist-link";
 import { industries, platformCapabilities } from "@/lib/content/site";
 import { formatMoney } from "@/lib/domain/money";
 import { pricingCurrency, pricingPlans } from "@/lib/content/pricing";
@@ -35,6 +38,7 @@ const aiRoles = [
 export default function HomePage() {
   return (
     <>
+      <HashScroll />
       <section className="pt-8 pb-8 md:pt-12 md:pb-10">
         <div className={`${container} grid items-center gap-8 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
@@ -44,12 +48,12 @@ export default function HomePage() {
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-secondary md:text-lg">{brand.supporting}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
+              <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-on-primary hover:bg-primary-hover">
                 {brand.demoCta}
               </Link>
-              <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15px] font-semibold text-ink hover:bg-muted">
+              <WaitlistLink className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15px] font-semibold text-ink hover:bg-muted">
                 {brand.primaryCta}
-              </Link>
+              </WaitlistLink>
             </div>
           </div>
           <div className="lg:col-span-7">
@@ -140,7 +144,7 @@ export default function HomePage() {
                 Plans that follow transaction volume
               </h2>
               <p className="mt-3 text-base leading-7 text-secondary">
-                Essentials is $49 per month, Growth is $149 per month, and Enterprise is custom priced. Annual billing saves 20%. Start with an onboarding enquiry for the plan that fits.
+                Essentials is $49 per month, Growth is $149 per month, and Enterprise is custom priced. Annual billing saves 20%. Join the waitlist for full access, or send a commercial onboarding enquiry.
               </p>
             </div>
             <Link href="/pricing" className="text-sm font-semibold text-primary">
@@ -159,9 +163,14 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <Link href="/contact?topic=sales" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
-            Request onboarding
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <WaitlistLink className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+              {brand.waitlistCta}
+            </WaitlistLink>
+            <Link href="/contact?topic=sales" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-4 text-sm font-semibold">
+              Request onboarding
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -174,21 +183,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="waitlist" className="border-t border-line bg-surface py-12 md:py-14" aria-labelledby="waitlist-heading">
+        <div className={`${container} grid gap-8 lg:grid-cols-12`}>
+          <div className="lg:col-span-5">
+            <p className="text-sm font-semibold text-primary">Full product access</p>
+            <h2 id="waitlist-heading" className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+              Join the waitlist
+            </h2>
+            <p className="mt-3 text-base leading-7 text-secondary">
+              The guided demo and guest workspace use labelled sample records. Join the waitlist to request access for your own invoices, payments and team. Commercial onboarding stays on the contact form.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-secondary">
+              You can also{" "}
+              <Link href="/workspace" className="font-semibold text-primary">
+                explore the guest workspace
+              </Link>{" "}
+              or{" "}
+              <Link href="/contact?topic=sales" className="font-semibold text-primary">
+                send a sales enquiry
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <WaitlistForm />
+          </div>
+        </div>
+      </section>
+
       <section className="bg-ink-deep text-white">
         <div className={`${container} flex flex-col gap-5 py-10 md:flex-row md:items-end md:justify-between md:py-12`}>
           <div className="max-w-xl">
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">See the position from your own records.</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">See the position from labelled sample records.</h2>
             <p className="mt-3 text-base leading-7 text-white/80">
-              Start with the invoices and payments you are authorised to review. AI helps surface the relationships and discrepancies. Your team confirms each balance.
+              Walk through the guided demo, explore the guest workspace, then join the waitlist when you want to reconcile your own records.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white hover:bg-primary-hover">
+            <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-on-primary hover:bg-primary-hover">
               {brand.demoCta}
             </Link>
-            <Link href="/workspace" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-[15px] font-semibold text-white">
+            <WaitlistLink className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-[15px] font-semibold text-white">
               {brand.primaryCta}
-            </Link>
+            </WaitlistLink>
           </div>
         </div>
       </section>
@@ -199,7 +236,7 @@ export default function HomePage() {
 function capabilityTone(index: number) {
   const tones = [
     "bg-indigo-soft text-primary",
-    "bg-[#e8efff] text-[#1d4ed8]",
+    "bg-info-soft text-info",
     "bg-warning-soft text-warning",
     "bg-teal-soft text-teal",
     "bg-indigo-soft text-primary",

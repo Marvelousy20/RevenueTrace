@@ -37,7 +37,7 @@ export function DemoPreview() {
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
-            className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white"
+            className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary"
             onClick={() => setRan(true)}
           >
             Run sample matching

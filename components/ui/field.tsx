@@ -9,7 +9,7 @@ type Shared = {
 };
 
 const controlClass =
-  "w-full rounded-xl border border-line bg-surface px-3 text-[15px] text-ink outline-none transition-colors duration-200 placeholder:text-[#8b95a8] focus-visible:border-primary";
+  "w-full rounded-xl border border-line bg-surface px-3 text-[15px] text-ink outline-none transition-colors duration-200 placeholder:text-placeholder focus-visible:border-primary";
 
 export function Field({
   label,

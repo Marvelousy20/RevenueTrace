@@ -22,7 +22,7 @@ export default function IndustriesPage() {
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
             These are operating patterns Reconvvia’s AI-powered platform is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used.
           </p>
-          <Link href="/demo" className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+          <Link href="/demo" className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
             Try live demo
           </Link>
         </div>
@@ -57,7 +57,7 @@ function IndustryIcon({ id }: { id: string }) {
   if (id === "wholesale") {
     return (
       <svg {...common}>
-        <path d="M6 14h24v14H6zM8 14l4-7h12l4 7" stroke="#142039" strokeWidth="1.6" />
+        <path d="M6 14h24v14H6zM8 14l4-7h12l4 7" stroke="currentColor" strokeWidth="1.6" />
         <path d="M6 20h24" stroke="#4338CA" strokeWidth="1.6" />
       </svg>
     );
@@ -65,7 +65,7 @@ function IndustryIcon({ id }: { id: string }) {
   if (id === "retail") {
     return (
       <svg {...common}>
-        <path d="M7 15h22v13H7zM10 15V9h16v6" stroke="#142039" strokeWidth="1.6" />
+        <path d="M7 15h22v13H7zM10 15V9h16v6" stroke="currentColor" strokeWidth="1.6" />
         <path d="M14 22h8" stroke="#087F70" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     );
@@ -73,7 +73,7 @@ function IndustryIcon({ id }: { id: string }) {
   if (id === "ecommerce") {
     return (
       <svg {...common}>
-        <rect x="6" y="8" width="24" height="16" rx="2" stroke="#142039" strokeWidth="1.6" />
+        <rect x="6" y="8" width="24" height="16" rx="2" stroke="currentColor" strokeWidth="1.6" />
         <path d="M6 13h24M12 21h6" stroke="#4338CA" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     );
@@ -81,7 +81,7 @@ function IndustryIcon({ id }: { id: string }) {
   if (id === "logistics") {
     return (
       <svg {...common}>
-        <path d="M5 22h18V12H5zM23 16h5l3 4v2h-8" stroke="#142039" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M5 22h18V12H5zM23 16h5l3 4v2h-8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         <circle cx="11" cy="24.5" r="1.6" stroke="#087F70" />
         <circle cx="25" cy="24.5" r="1.6" stroke="#087F70" />
       </svg>
@@ -90,14 +90,14 @@ function IndustryIcon({ id }: { id: string }) {
   if (id === "education") {
     return (
       <svg {...common}>
-        <path d="M6 15l12-6 12 6-12 6-12-6z" stroke="#142039" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M6 15l12-6 12 6-12 6-12-6z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M12 18v5c3 2 9 2 12 0v-5" stroke="#4338CA" strokeWidth="1.6" />
       </svg>
     );
   }
   return (
     <svg {...common}>
-      <path d="M8 28V14l10-6 10 6v14" stroke="#142039" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M8 28V14l10-6 10 6v14" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M15 28v-7h6v7" stroke="#087F70" strokeWidth="1.6" />
     </svg>
   );

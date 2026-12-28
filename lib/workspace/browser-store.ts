@@ -1,10 +1,10 @@
-import { brand } from "@/lib/brand";
+import { createGuestWorkspace, loadGuestWorkspace, saveGuestWorkspace } from "@/lib/guest/session";
 import type { WorkspaceState } from "@/lib/domain/types";
 import { workspaceReducer, type WorkspaceAction } from "@/lib/workspace/reducer";
-import { initialState } from "@/lib/workspace/state";
-import { loadState } from "@/lib/workspace/storage";
 
-let state: WorkspaceState = typeof window === "undefined" ? initialState : loadState();
+let state: WorkspaceState = createGuestWorkspace();
+let hydrated = false;
+const serverState: WorkspaceState = createGuestWorkspace();
 const listeners = new Set<() => void>();
 
 export function subscribeWorkspace(listener: () => void): () => void {
@@ -13,20 +13,23 @@ export function subscribeWorkspace(listener: () => void): () => void {
 }
 
 export function getWorkspaceState(): WorkspaceState {
+  if (!hydrated && typeof window !== "undefined") {
+    state = loadGuestWorkspace();
+    hydrated = true;
+  }
   return state;
 }
 
 export function getServerWorkspaceState(): WorkspaceState {
-  return initialState;
+  return serverState;
 }
 
 export function dispatchWorkspace(action: WorkspaceAction): void {
-  state = workspaceReducer(state, action);
-  if (typeof window !== "undefined") {
-    localStorage.setItem(brand.storageKey, JSON.stringify({ version: 1, state }));
-    sessionStorage.removeItem(brand.storageKey);
-    localStorage.removeItem(brand.legacyStorageKey);
-    sessionStorage.removeItem(brand.legacyStorageKey);
+  if (!hydrated && typeof window !== "undefined") {
+    state = loadGuestWorkspace();
+    hydrated = true;
   }
+  state = action.type === "reset" ? createGuestWorkspace() : workspaceReducer(state, action);
+  if (typeof window !== "undefined") saveGuestWorkspace(state);
   for (const listener of listeners) listener();
 }

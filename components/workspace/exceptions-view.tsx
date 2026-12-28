@@ -156,10 +156,10 @@ export function ExceptionsView() {
   return (
     <div>
       <PageHeader
-        title="Exceptions"
+        title="Discrepancies"
         lede="Separate unpaid invoices, unallocated cash, duplicates, missing settlements, adjustments, unresolved differences and disputes. Do not treat an uncertain amount as confirmed debt."
         action={
-          <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white" aria-expanded={showMissing} onClick={() => { setShowMissing((value) => !value); setFormError(""); }}>
+          <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary" aria-expanded={showMissing} onClick={() => { setShowMissing((value) => !value); setFormError(""); }}>
             Record a missing settlement
           </button>
         }
@@ -184,7 +184,7 @@ export function ExceptionsView() {
             </Select>
           ) : null}
           <div className="md:col-span-2">
-            <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white">Save missing settlement</button>
+            <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">Save missing settlement</button>
           </div>
         </form>
       ) : null}
@@ -243,7 +243,7 @@ export function ExceptionsView() {
                   )}
                 </Select>
                 <Field label="Reason" required value={reason} onChange={(event) => setReason(event.target.value)} />
-                <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white">Save classification</button>
+                <button type="submit" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">Save classification</button>
                 <button
                   type="button"
                   className="ml-2 min-h-11 rounded-xl border border-line px-4 text-sm font-semibold"

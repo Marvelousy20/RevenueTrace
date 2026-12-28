@@ -23,14 +23,18 @@ export function loadState(): WorkspaceState {
       localStorage.getItem(brand.legacyStorageKey) ??
       sessionStorage.getItem(brand.legacyStorageKey);
     if (!raw) return initialState;
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object") return initialState;
-    const envelope = parsed as { version?: unknown; state?: unknown };
-    if (envelope.version !== 1 || !envelope.state || typeof envelope.state !== "object") return initialState;
-    return sanitize(envelope.state as Partial<WorkspaceState>);
+    return loadStateFromRaw(raw);
   } catch {
     return initialState;
   }
+}
+
+export function loadStateFromRaw(raw: string): WorkspaceState {
+  const parsed: unknown = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object") return initialState;
+  const envelope = parsed as { version?: unknown; state?: unknown };
+  if (envelope.version !== 1 || !envelope.state || typeof envelope.state !== "object") return initialState;
+  return sanitize(envelope.state as Partial<WorkspaceState>);
 }
 
 function sanitize(input: Partial<WorkspaceState>): WorkspaceState {

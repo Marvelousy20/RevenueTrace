@@ -30,7 +30,7 @@ export default function PlatformPage() {
           <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
             Reconvvia is an AI-powered revenue reconciliation and recovery platform. It helps businesses understand payment relationships, uncover discrepancies and manage outstanding revenue with less manual work.
           </p>
-          <Link href="/demo" className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+          <Link href="/demo" className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
             Try live demo
           </Link>
         </div>

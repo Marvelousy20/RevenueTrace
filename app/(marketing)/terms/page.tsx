@@ -17,7 +17,7 @@ export default function TermsPage() {
       <p className="text-sm font-semibold text-primary">Terms</p>
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">Terms of Service</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
-        These terms describe use of the Reconvvia website and workspace.
+        These terms describe use of the Reconvvia website, guided demo and guest workspace.
         {legalConfig.operatorName ? ` They are issued by ${legalConfig.operatorName}.` : ""}
       </p>
 

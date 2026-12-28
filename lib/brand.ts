@@ -8,7 +8,9 @@ export const brand = {
   footer:
     "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses match payments, identify discrepancies, uncover revenue leakage and manage outstanding revenue.",
   primaryCta: "Get started",
+  waitlistCta: "Join the waitlist",
   demoCta: "Try live demo",
+  workspaceCta: "Explore guest workspace",
   secondaryCta: "See how it works",
   title: "Reconvvia — AI-Powered Revenue Reconciliation & Recovery",
   description:
@@ -39,10 +41,16 @@ export const legalConfig = {
 export const marketingNav = [
   { href: "/platform", label: "Platform" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/industries", label: "Industries" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
   { href: "/demo", label: "Demo" },
+  { href: "/workspace", label: "Workspace" },
+] as const;
+
+export const marketingMenuNav = [
+  ...marketingNav,
+  { href: "/industries", label: "Industries" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = {
@@ -51,7 +59,8 @@ export const footerNav = {
     { href: "/how-it-works", label: "How it works" },
     { href: "/pricing", label: "Pricing" },
     { href: "/demo", label: "Live demo" },
-    { href: "/workspace", label: "Workspace" },
+    { href: "/workspace", label: "Guest workspace" },
+    { href: "/#waitlist", label: "Waitlist" },
   ],
   solutions: [{ href: "/industries", label: "Industries" }],
   company: [
@@ -65,11 +74,12 @@ export const footerNav = {
 } as const;
 
 export const workspaceNav = [
-  { href: "/workspace", label: "Overview", description: "Revenue position" },
-  { href: "/workspace/records", label: "Records", description: "Invoices, payments and files" },
-  { href: "/workspace/matching", label: "Matching", description: "Apply payments" },
-  { href: "/workspace/exceptions", label: "Exceptions", description: "Classify differences" },
-  { href: "/workspace/recovery", label: "Recovery", description: "Verified balances" },
-  { href: "/workspace/reports", label: "Reports", description: "Summary and export" },
-  { href: "/workspace/settings", label: "Settings", description: "Profile and reset" },
+  { href: "/workspace", label: "Overview", description: "Revenue position", icon: "overview" },
+  { href: "/workspace/invoices", label: "Invoices", description: "Sales records", icon: "invoices" },
+  { href: "/workspace/payments", label: "Payments and transactions", description: "Bank and settlements", icon: "payments" },
+  { href: "/workspace/reconciliation", label: "Reconciliation", description: "Match payments", icon: "reconciliation" },
+  { href: "/workspace/discrepancies", label: "Discrepancies", description: "Review differences", icon: "discrepancies" },
+  { href: "/workspace/insights", label: "AI insights", description: "Recommendations", icon: "insights" },
+  { href: "/workspace/reports", label: "Reports", description: "Summary and export", icon: "reports" },
+  { href: "/workspace/settings", label: "Settings", description: "Guest session", icon: "settings" },
 ] as const;

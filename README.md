@@ -2,21 +2,22 @@
 
 Reconvvia is an AI-powered revenue reconciliation and recovery platform. Finance teams bring invoices, bank transactions and payment records together, investigate discrepancies, and prepare recovery only for balances a person has confirmed.
 
-This repository is the website and the browser workspace. The public site is hosted at `https://www.reconvvia.com`.
+This repository is the website, the guided demo and the public guest workspace. The public site is hosted at `https://www.reconvvia.com`.
 
 ## What is implemented
 
-- Public pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, a public `/demo`, and a not-found page.
-- Plans in `lib/content/pricing.ts`: Essentials at USD 49 per month, Growth at USD 149 per month, Enterprise on request, and a 20% annual discount. Calls to action open an onboarding enquiry.
-- A browser workspace: overview, records, matching, exceptions, recovery, reports, and settings.
-- Workspace records stay in this browser in `localStorage` until Settings is reset or the browser data is cleared. The public demo uses a separate session store and labelled sample records.
-- Manual records for invoices, sales, bank transactions, gateway settlements, receipts, and delivery evidence. CSV files are imported on this device. PDF and XLSX files keep name, size, type, and last modified time.
+- Public pages: home, platform, how it works, industries, pricing, about, contact, privacy, terms, a guided `/demo`, a guest `/workspace`, and a not-found page.
+- Plans in `lib/content/pricing.ts`: Essentials at USD 49 per month, Growth at USD 149 per month, Enterprise on request, and a 20% annual discount. Get started and waitlist calls to action open `/#waitlist`. Commercial onboarding stays on the contact form.
+- A guided demo of Northline Trading, a fictional business with labelled sample invoices, bank transactions and settlements.
+- A public guest workspace with overview, invoices, payments and transactions, reconciliation, discrepancies, AI insights, reports and settings. No account is required.
+- Guest and demo activity stays in this browser session in `sessionStorage`. Reset restores the labelled sample ledger. Real file import, integrations, permanent storage and team management need a full account.
 - A reconciliation engine suggests exact, amount, partial, combined and name matches, detects duplicate receipts, and explains each suggestion. Allocations still require human approval.
 - Manual allocations in integer minor units: one-to-one, one-to-many, and many-to-one. Over-allocation, duplicate pairs, cross-currency pairs, and a many-to-many split in one step are rejected. Undo restores both remainders.
 - Exception classification that keeps confirmed outstanding, unallocated cash, approved adjustments, unresolved differences, disputes, and review separate.
 - Recovery drafts only for confirmed outstanding balances with a remaining amount. Copy stays on the device.
-- A CSV export of the current session. Cells are quoted, and spreadsheet formula prefixes are escaped.
-- Contact enquiries post to `/api/contact` and are marked sent only after the delivery service accepts the message.
+- A CSV export of the current guest session. Cells are quoted, and spreadsheet formula prefixes are escaped.
+- Light, dark and system theme support. The preference is stored on this device.
+- Contact and waitlist enquiries post to `/api/contact` and are marked sent only after the delivery service accepts the message.
 
 ## Contact and legal configuration
 
@@ -41,7 +42,7 @@ The published contact address is `sayhello@reconvvia.com`.
 - No accounts, authentication, or server-side persistence of workspace records.
 - No bank, gateway, or accounting connection, and no payment collection.
 - No subscription checkout on the website.
-- Workspace allocations are confirmed by the person using it. Live AI analysis runs only when server-side AI credentials are configured; otherwise a labelled rule-based fallback is used. Public demo analysis is restricted to the labelled sample records.
+- Guest allocations are confirmed by the person using the sample workspace. Live AI analysis runs only when server-side AI credentials are configured; otherwise a labelled rule-based fallback is used. Public analysis is restricted to the labelled sample records.
 - No claim that recovery is guaranteed, or that every gap is money still owed.
 
 ## How the figures work

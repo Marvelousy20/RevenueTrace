@@ -41,7 +41,10 @@ export async function POST(request: Request) {
 
   let assistRequest: AiAssistRequest;
   if ("currency" in parsed.value) {
-    assistRequest = parsed.value;
+    return Response.json(
+      { ok: false, error: "Public analysis accepts only the labelled sample records from the guest workspace or demo." },
+      { status: 400 },
+    );
   } else {
     const demo = buildDemoAssistRequest(parsed.value);
     if (!demo.ok) return Response.json({ ok: false, error: demo.error }, { status: 400 });

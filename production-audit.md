@@ -1,77 +1,99 @@
 # Reconvvia production audit
 
-Date: 27 December 2026  
+Date: 28 December 2026  
 Canonical site: `https://www.reconvvia.com`  
 Local verification target: `http://localhost:3000` after `npm run build` and `npm start`
 
-This audit records the live AI and public-accessibility work, what was executed, and what still depends on Vercel environment configuration or a production deploy.
+This audit records the customer journey, guided demo, guest workspace and theme work. It also records what still depends on a production deploy and external configuration.
 
 ## Summary of implemented improvements
 
-- Reused the existing server-side OpenAI-compatible analysis route and added Vercel AI Gateway as a second credential path.
-- Public demo analysis now sends only demo actions. The server rebuilds the request from the labelled Northline Trading sample records and recalculates remaining balances and dashboard metrics.
-- Live AI responses remain labelled `live-ai`. Fallback responses remain labelled `rule-based` and state that no live model was called.
-- Analysis findings, match explanations and homepage sample results now show readable currency amounts such as `USD 4,800.00`.
-- Rate limiting, input validation, request-size limits, token limits, timeouts and structured-response validation are in place.
-- `robots.ts` allows `/` and disallows only `/workspace` and `/api/`. `/demo` and marketing pages stay crawlable.
-- Sitemap, canonical URLs and production host redirects continue to use `https://www.reconvvia.com`.
-- `/api/ai/status` is request-time rendered so credential changes are not frozen into a static response.
+- Get started and Join the waitlist calls to action go to `/#waitlist`. On the homepage they scroll smoothly and focus the first form field.
+- Try live demo stays on `/demo`. Commercial plan and onboarding actions stay on the contact form.
+- `/demo` is a seven-step walkthrough of Northline Trading. Visitors can skip it and open the guest workspace.
+- `/workspace` opens a populated guest workspace. No account, login or business setup form is required.
+- The demo and guest workspace share the sample ledger, reconciliation engine, dashboard views and analysis route.
+- Light, dark and system themes use semantic colour tokens, persist on the device, and apply before hydration.
+- `/demo` and `/workspace` are public and included in the sitemap. `robots.txt` disallows only `/api/`. API responses remain `noindex`.
 
-## Files created
+## Product experience
 
-- `lib/ai/config.ts`
-- `lib/ai/demo.ts`
-- `lib/ai/prompt.ts`
+The public path is:
 
-## Files modified
+1. Discover Reconvvia on the marketing site.
+2. Learn the product through the guided demo.
+3. Explore the same product independently in the guest workspace.
+4. Join the waitlist to request full product access.
 
-- `.env.example`
-- `README.md`
-- `app/api/ai/assist/route.ts`
-- `app/api/ai/status/route.ts`
-- `app/robots.ts`
-- `components/demo/demo-app.tsx`
-- `lib/ai/fallback.ts`
-- `lib/ai/schema.ts`
-- `lib/domain/matching.ts`
-- `tests/matching.test.ts`
-- `production-audit.md`
+The sample business is Northline Trading. Every guest surface labels the records as sample data, not customer financial data.
 
-## Product functionality implemented
+Guest navigation:
 
-Public demo:
+- Overview
+- Invoices
+- Payments and transactions
+- Reconciliation
+- Discrepancies
+- AI insights
+- Reports
+- Settings
 
-- Sample records remain labelled and isolated from the workspace.
-- Visitors can still run reconciliation, approve or reject matches, allocate partial payments, export CSV and reset the demo.
-- Approving the exact INV-2401 match updated outstanding revenue from USD 14,500.00 to USD 9,700.00, unallocated payments from USD 19,850.00 to USD 15,050.00, and the reconciliation rate from 0% to 33.1%.
-- A later report summary used those same calculated figures: outstanding USD 9,700.00 and unallocated USD 15,050.00.
-- Demo analysis rejected an allocation that referenced a record outside the sample ledger.
+Recovery remains available at `/workspace/recovery` for confirmed outstanding balances. Nothing is sent from the guest workspace.
 
-AI:
+Restricted guest actions open an early-access dialog and link to `/#waitlist`:
 
-- `/api/ai/assist` accepts a demo payload of allocations, adjustments and decisions, then rebuilds invoices, payments and metrics from the sample workspace.
-- Workspace-shaped requests remain schema-validated, with a maximum of 200 invoices and 200 payments.
-- If a live credential is present, the server calls the configured chat-completions endpoint with a 12 second timeout and a 700 token output limit by default.
-- If the live call fails or returns invalid JSON, the route returns the labelled rule-based fallback.
+- Importing real financial files
+- Adding a customer record
+- Removing the sample ledger
+- Editing a permanent business profile
+- Connecting banks, gateways or accounting systems
+- Managing a team
+
+Guest sessions are stored in `sessionStorage` under `reconvvia.guest.v1`. Reset restores the original sample ledger. There is no fake login or signup.
+
+## Calculated results verified
+
+Before any allocation, the sample dashboard is:
+
+- Total invoiced revenue: USD 14,500.00
+- Total payments received: USD 19,850.00
+- Outstanding revenue: USD 14,500.00
+- Unallocated payments: USD 19,850.00
+- Reconciliation rate: 0%
+
+After approving the exact INV-2401 match:
+
+- Outstanding revenue: USD 9,700.00
+- Unallocated payments: USD 15,050.00
+- Reconciliation rate: 33.1%
+- Prior-receipt allocations: USD 4,800.00
+
+Reset returned outstanding revenue to USD 14,500.00 and unallocated payments to USD 19,850.00.
+
+The reconciliation engine also surfaced partial, combined, amount and duplicate suggestions. A discrepancy classification was saved in the guest session, and the sample CSV export reported a download.
+
+## Theme
+
+- Preference values: light, dark and system.
+- Storage key: `reconvvia.theme`.
+- First visit follows the system preference.
+- A blocking script sets `data-theme` before paint. The document uses `suppressHydrationWarning`.
+- Theme controls are in the marketing header, the mobile menu and the guest workspace.
 
 ## AI integration status
 
-Supported providers:
+Local `/api/ai/status` reported:
 
-- OpenAI chat completions, default model `gpt-4o-mini`
-- Any OpenAI-compatible endpoint set through `AI_API_URL`
-- Vercel AI Gateway, default model `openai/gpt-4o-mini`
+- `available: true`
+- `mode: live-ai`
+- `provider: vercel-ai-gateway`
+- `model: openai/gpt-4o-mini`
 
-Live credentials were not present locally or on the current production deployment:
+A public guest analysis request did not return a valid structured live-model response. The interface showed the labelled rule-based fallback and stated that no live model was called. Calculated sample figures in that fallback were outstanding USD 14,500.00 and unallocated USD 19,850.00 before allocation.
 
-- Local `.env.local` has no `AI_API_KEY`, `OPENAI_API_KEY` or `AI_GATEWAY_API_KEY`
-- Production `GET https://www.reconvvia.com/api/ai/status` returned `available: false` and `mode: rule-based`
-- Local `GET /api/ai/status` returned the same fallback status
-- The demo UI displayed: “Rule-based fallback is active because no AI credentials are configured.”
+Public analysis accepts only demo or guest scopes. A workspace-shaped payload returned HTTP 400. Public requests are limited to 20 per IP address in 10 minutes. The server rebuilds the sample ledger before calling a model, so a visitor cannot submit arbitrary customer records through the public route.
 
-No live model request was executed. Live AI integration is therefore not claimed as working.
-
-The fallback remains available and is labelled as rule-based. Monetary values stay calculated from the supplied records.
+Live AI is therefore configured locally, but it is not verified as a successful model response.
 
 ## Required environment variables
 
@@ -93,7 +115,7 @@ Live AI, choose one credential path:
    - optional `AI_MODEL`, default `gpt-4o-mini`
 2. Vercel AI Gateway
    - `AI_GATEWAY_API_KEY`
-   - or rely on the Vercel deployment OIDC token if AI Gateway and OIDC are enabled on the project
+   - or the Vercel deployment OIDC token when AI Gateway and OIDC are enabled
    - optional `AI_MODEL`, default `openai/gpt-4o-mini`
 
 Optional AI limits:
@@ -106,149 +128,99 @@ Legal copy, still unset unless the operator supplies them:
 - `NEXT_PUBLIC_LEGAL_OPERATOR`
 - `NEXT_PUBLIC_GOVERNING_LAW`
 
-Vercel configuration steps:
+## Local checks
 
-1. Open the Reconvvia project in Vercel.
-2. Go to Settings → Environment Variables.
-3. Add the contact variables if they are not already present.
-4. Add one live AI credential path from the list above.
-5. Redeploy the project so the new variables and this codebase are both live.
-6. Confirm `https://www.reconvvia.com/api/ai/status` reports `mode: "live-ai"`.
-7. Run a demo analysis and confirm the result is labelled “Live AI result”. Until that request succeeds, live AI is not verified.
+Executed successfully on 28 December 2026:
 
-## Local build and automated checks
-
-Executed successfully:
-
-- `npm test` — 22 tests passed
+- `npm test` — 23 tests passed
 - `npm run typecheck`
 - `npm run lint`
 - `npm run build`
 
-## Public route accessibility test results
-
-Local production server, unauthenticated, no cookies:
+Local production HTTP checks, unauthenticated:
 
 | Route | Status | Notes |
 | --- | --- | --- |
-| `/` | 200 | Canonical `https://www.reconvvia.com`; sample results use currency amounts |
-| `/demo` | 200 | Sample totals and Northline Trading present |
-| `/platform` | 200 | |
-| `/how-it-works` | 200 | |
-| `/industries` | 200 | |
-| `/pricing` | 200 | |
-| `/about` | 200 | |
-| `/contact` | 200 | |
-| `/privacy` | 200 | |
-| `/terms` | 200 | |
-| `/robots.txt` | 200 | `text/plain` |
-| `/sitemap.xml` | 200 | XML |
-| `/workspace` | 200 | `X-Robots-Tag: noindex, nofollow` |
-| `/api/ai/status` | 200 | `X-Robots-Tag: noindex, nofollow`; rule-based |
-| `POST /api/ai/assist` demo payload | 200 | Rule-based fallback; currency amounts |
-| `POST /api/ai/assist` foreign demo allocation | 400 | Sample-record restriction |
+| `/` | 200 | Waitlist section present |
+| `/demo` | 200 | Guided Northline Trading walkthrough |
+| `/workspace` | 200 | Crawlable; no `X-Robots-Tag: noindex` |
+| `/workspace/invoices` | 200 | |
+| `/workspace/payments` | 200 | |
+| `/workspace/reconciliation` | 200 | |
+| `/workspace/discrepancies` | 200 | |
+| `/workspace/insights` | 200 | |
+| `/workspace/reports` | 200 | |
+| `/workspace/settings` | 200 | |
+| `/workspace/recovery` | 200 | |
+| Marketing pages | 200 | Platform, how it works, industries, pricing, about, contact, privacy, terms |
+| `/robots.txt` | 200 | Allows `/`; disallows only `/api/` |
+| `/sitemap.xml` | 200 | Includes `/demo` and guest workspace routes; excludes `/api/` |
+| `/api/ai/status` | 200 | `noindex`; local mode `live-ai` |
+| `POST /api/ai/assist` guest | 200 | Labelled rule-based fallback |
+| `POST /api/ai/assist` workspace-shaped | 400 | Public sample-only restriction |
+| `POST /api/contact` empty | 400 | Validation rejection |
 
-Browser checks on local `/demo`:
+Browser checks on the local production server:
 
-- Run reconciliation, inspect formatted match explanations, approve the exact INV-2401 match, confirm dashboard metrics, run labelled fallback analysis.
+- Homepage Get started moved to `/#waitlist` and focused the name field.
+- Mobile navigation includes the waitlist, demo, workspace and theme control.
+- Desktop navigation shows the theme control.
+- Guided demo steps explain the business, records, reconciliation, match types, approval, before-and-after figures and AI insights.
+- Approving INV-2401 updated the calculated position. Reset restored the sample starting position.
+- Import, team management and integrations opened the early-access dialog.
+- Light and dark themes rendered the guest workspace.
+- Pricing plan buttons remain commercial contact links. Get started remains the waitlist.
 
-No middleware or proxy file is present. Public marketing pages and `/demo` do not require authentication, cookies or CAPTCHA.
+## Robots and sitemap
 
-## Production HTTP status codes
-
-Executed against `https://www.reconvvia.com` on 27 December 2026:
-
-| Route | Status | Notes |
-| --- | --- | --- |
-| `/` | 200 | Canonical and Open Graph URL use `https://www.reconvvia.com` |
-| `/demo` | 200 | No `noindex`; sample content present |
-| `/platform` | 200 | |
-| `/how-it-works` | 200 | |
-| `/industries` | 200 | |
-| `/pricing` | 200 | |
-| `/about` | 200 | |
-| `/contact` | 200 | |
-| `/privacy` | 200 | |
-| `/terms` | 200 | |
-| `/workspace` | 200 | `X-Robots-Tag: noindex, nofollow` |
-| `/robots.txt` | 200 | Allows `/` and `/demo`; sitemap uses the canonical host |
-| `/sitemap.xml` | 200 | Includes `/demo` |
-| `/api/ai/status` | 200 | Rule-based; no live credentials configured |
-| `https://reconvvia.com/demo` | 308 | Redirects to `https://www.reconvvia.com/demo` |
-
-Googlebot received HTTP 200 for `/demo`. No production 401, 403, 429 or 500 responses were observed on the public routes checked.
-
-The current production deployment does not yet include the AI request-rebuild, currency-formatting or robots simplification from this change set.
-
-## Robots.txt verification
-
-Local `/robots.txt` returned:
+Local `/robots.txt`:
 
 ```
 User-Agent: *
 Allow: /
-Disallow: /workspace
-Disallow: /workspace/
 Disallow: /api/
 
 Host: https://www.reconvvia.com
 Sitemap: https://www.reconvvia.com/sitemap.xml
 ```
 
-Production `/robots.txt` currently returns the earlier allow-list, which still permits `/` and `/demo` and disallows `/workspace` and `/api/`. JavaScript, CSS and `/_next/` assets are not blocked. robots.txt is not used as authentication.
+The sitemap includes the homepage, `/demo`, the guest workspace routes, marketing pages, privacy and terms. It does not include API routes. Old workspace paths redirect to the new names:
 
-## Sitemap verification
+- `/workspace/records` to `/workspace/invoices`
+- `/workspace/matching` to `/workspace/reconciliation`
+- `/workspace/exceptions` to `/workspace/discrepancies`
 
-Local and production `/sitemap.xml` include:
+## Remaining limitations
 
-- `https://www.reconvvia.com`
-- `https://www.reconvvia.com/demo`
-- `/platform`, `/how-it-works`, `/industries`, `/pricing`, `/about`, `/contact`, `/privacy`, `/terms`
-
-Workspace and API routes are excluded. Every listed public URL resolved with HTTP 200.
-
-## Canonical domain verification
-
-Executed:
-
-- `https://www.reconvvia.com/` returned 200
-- Homepage canonical: `https://www.reconvvia.com`
-- Demo canonical: `https://www.reconvvia.com/demo`
-- `https://reconvvia.com/demo` returned 308 to `https://www.reconvvia.com/demo`
-
-## Remaining issues
-
-- Live AI is not verified. No real model request has succeeded because no AI credential is configured locally or on the current Vercel deployment.
-- This change set still needs a production deploy.
-- Vercel AI Gateway will work only if the project has gateway access, billing or credits, and either `AI_GATEWAY_API_KEY` or a usable deployment OIDC token.
-- No user accounts, authentication, or database-backed persistence exist. Workspace records stay in the visitor’s browser.
-- Legal operator name and governing law remain unset until the operator supplies them.
+- Live AI is not verified. The local gateway credential is present, but the model did not return a valid structured response, so the labelled fallback was used.
+- This change set is local. The current production deployment does not yet include the guided demo, guest workspace or theme work.
+- Guest data stays in the browser session. There is no account, authentication or database.
+- Real imports, integrations, permanent ledgers and team management are intentionally unavailable.
+- Legal operator name and governing law remain unset.
+- Vercel AI Gateway still needs a project that can complete billed or credited model calls.
 
 ## External configuration requiring manual action
 
-These cannot be completed from the repository alone:
-
-- Add the AI credential in the Vercel project and redeploy.
-- If using Vercel AI Gateway, enable the gateway and confirm the project can make billed model calls.
-- Confirm Vercel domain settings keep `www.reconvvia.com` as the canonical host.
+- Deploy this codebase to the existing Vercel project.
+- Confirm the contact variables are present.
+- Confirm one live AI credential path, then run one analysis and check that the result is labelled “Live AI result”.
+- Keep `www.reconvvia.com` as the canonical host.
 - Confirm Namecheap DNS continues to point the domain at Vercel.
-- Confirm Resend domain verification and the Zoho mailbox for `sayhello@reconvvia.com`.
-- Review Vercel firewall, bot protection and deployment protection in the Vercel dashboard. Those settings are not fully represented in this repository.
+- Confirm Resend domain verification and the mailbox for `sayhello@reconvvia.com`.
+- Review Vercel firewall, bot protection and deployment protection in the Vercel dashboard.
 - Supply a verified legal operator and governing law if those should appear on the terms page.
 
-## Deployment instructions
+## Deployment checks
 
-1. Set the environment variables listed above in the Vercel project.
-2. Deploy the current repository to the existing Vercel project.
-3. After deploy, verify:
-   - `https://www.reconvvia.com/demo` returns 200
-   - `https://www.reconvvia.com/robots.txt` allows `/` and `/demo`
-   - `https://www.reconvvia.com/sitemap.xml` includes `/demo`
-   - public marketing pages still return 200 without authentication
-   - `/workspace` remains `noindex`
-   - `https://www.reconvvia.com/api/ai/status` reports `live-ai` only after a credential is configured
-4. Execute one real demo analysis and confirm the result is labelled as a live AI result. Do not treat live AI as working before that request succeeds.
-5. If no credential is configured, confirm the demo continues to show the labelled rule-based fallback.
+After deploy, verify:
+
+- `https://www.reconvvia.com/demo` returns 200
+- `https://www.reconvvia.com/workspace` returns 200 and is not `noindex`
+- `https://www.reconvvia.com/robots.txt` allows `/` and disallows only `/api/`
+- `https://www.reconvvia.com/sitemap.xml` includes `/demo` and `/workspace`
+- Public marketing pages still return 200 without authentication
+- `https://www.reconvvia.com/api/ai/status` reports `live-ai` only when a credential is configured
+- One real analysis is labelled as a live AI result before live AI is treated as working
 
 Local production preview:
 

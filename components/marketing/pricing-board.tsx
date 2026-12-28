@@ -69,7 +69,7 @@ export function PricingBoard() {
                   </li>
                 ))}
               </ul>
-              <Link href={href} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+              <Link href={href} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
                 {cta}
               </Link>
             </article>

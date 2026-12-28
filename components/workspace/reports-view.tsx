@@ -39,13 +39,13 @@ export function ReportsView() {
     <div>
       <PageHeader
         title="Reports"
-        lede="A summary of records in this workspace. The CSV contains the rows, allocations and decisions you entered."
+        lede="A summary of the labelled sample records in this guest session. The CSV contains the sample rows, allocations and decisions from this session."
         action={
           <div className="flex gap-2">
             <button type="button" className="min-h-11 rounded-xl border border-line bg-surface px-4 text-sm font-semibold" onClick={() => window.print()}>
               Print summary
             </button>
-            <button type="button" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white" onClick={exportCsv}>
+            <button type="button" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary" onClick={exportCsv}>
               Download CSV
             </button>
           </div>
@@ -75,7 +75,7 @@ export function ReportsView() {
         <p className="text-sm">Local session summary · {profile.reportingCurrency} · {profile.country}</p>
       </div>
       {!hasFinancialRecords(state) ? (
-        <EmptyState title="No records to summarise." body="The CSV will still download a session line. Add invoices and payments for a reconciliation summary." />
+        <EmptyState title="No records to summarise." body="The CSV will still download a session line. Reset the guest session to restore the labelled sample records." />
       ) : currencies.length === 0 ? (
         <EmptyState title="No monetary records in this filter." />
       ) : (

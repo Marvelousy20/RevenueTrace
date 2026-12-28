@@ -17,7 +17,7 @@ export const AI_TASKS = [
   "summary",
 ] as const;
 
-export const AI_SCOPES = ["demo", "workspace"] as const;
+export const AI_SCOPES = ["demo", "guest", "workspace"] as const;
 
 export type AiTask = (typeof AI_TASKS)[number];
 export type AiScope = (typeof AI_SCOPES)[number];
@@ -39,7 +39,7 @@ export interface AiAssistRequest {
 }
 
 export interface DemoAssistInput {
-  scope: "demo";
+  scope: "demo" | "guest";
   task: AiTask;
   allocations: AllocationRecord[];
   adjustments: AdjustmentRecord[];
@@ -84,7 +84,7 @@ export function validateAssistPayload(
   const scope = body.scope === undefined ? "workspace" : body.scope;
   if (!isAiScope(scope)) return { ok: false, error: "Choose a supported analysis scope." };
 
-  if (scope === "demo") return validateDemoInput(body);
+  if (scope === "demo" || scope === "guest") return validateDemoInput(body, scope);
   return validateWorkspaceRequest(body);
 }
 
@@ -104,7 +104,10 @@ export function validateAssistResponse(input: unknown, task: AiTask, source: AiA
   };
 }
 
-function validateDemoInput(body: Record<string, unknown>): { ok: true; value: DemoAssistInput } | { ok: false; error: string } {
+function validateDemoInput(
+  body: Record<string, unknown>,
+  scope: "demo" | "guest",
+): { ok: true; value: DemoAssistInput } | { ok: false; error: string } {
   const allocations = readArray(body.allocations, 40);
   const adjustments = readArray(body.adjustments, 20);
   const invoiceDecisions = readArray(body.invoiceDecisions, 20);
@@ -144,7 +147,7 @@ function validateDemoInput(body: Record<string, unknown>): { ok: true; value: De
   return {
     ok: true,
     value: {
-      scope: "demo",
+      scope,
       task: body.task as AiTask,
       allocations: parsedAllocations,
       adjustments: parsedAdjustments,

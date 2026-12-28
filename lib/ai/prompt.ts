@@ -8,7 +8,7 @@ export function buildModelPayload(request: AiAssistRequest) {
     scope: request.scope,
     task: request.task,
     currency: request.currency,
-    sampleRecordsOnly: request.scope === "demo",
+    sampleRecordsOnly: request.scope === "demo" || request.scope === "guest",
     invoices: request.invoices.map((invoice) => ({
       ...invoice,
       amount: formatMoney(invoice.amountMinor, request.currency, LOCALE),
@@ -30,4 +30,4 @@ export function buildModelPayload(request: AiAssistRequest) {
 }
 
 export const MODEL_SYSTEM_PROMPT =
-  "You assist revenue reconciliation. Use only the supplied records and metrics. Never invent invoices, payments, balances or amounts. Quote every monetary value as a readable currency amount such as USD 1,450.00. Do not mention minor units. Do not classify unresolved discrepancies as confirmed debt. If the request is a public demo, treat every record as labelled sample data. Return JSON with title, summary, findings, recommendations and limitations.";
+  "You assist revenue reconciliation. Use only the supplied records and metrics. Never invent invoices, payments, balances or amounts. Quote every monetary value as a readable currency amount such as USD 1,450.00. Do not mention minor units. Do not classify unresolved discrepancies as confirmed debt. If the request is a public demo or guest workspace, treat every record as labelled sample data. Return JSON with title, summary, findings, recommendations and limitations.";

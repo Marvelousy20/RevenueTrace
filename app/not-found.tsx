@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">This page is not on the site.</h1>
       <p className="mt-3 text-base leading-7 text-secondary">The address does not match a published page or a workspace view.</p>
       <div className="mt-6 flex gap-3">
-        <Link href="/" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">
           Go to the homepage
         </Link>
         <Link href="/demo" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">

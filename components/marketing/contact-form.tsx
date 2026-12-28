@@ -112,7 +112,7 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
         <button
           type="submit"
           disabled={sending}
-          className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+          className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
         >
           {sending ? "Sending…" : "Submit enquiry"}
         </button>

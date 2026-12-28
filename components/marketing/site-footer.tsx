@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/brand/mark";
+import { WaitlistLink } from "@/components/marketing/waitlist-link";
 import { brand, footerNav, legalConfig } from "@/lib/brand";
 
 const groups = [
@@ -31,9 +32,13 @@ export function SiteFooter() {
             <ul className="mt-3 space-y-2">
               {items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-secondary hover:text-ink">
-                    {item.label}
-                  </Link>
+                  {item.href === "/#waitlist" ? (
+                    <WaitlistLink className="text-sm text-secondary hover:text-ink">{item.label}</WaitlistLink>
+                  ) : (
+                    <Link href={item.href} className="text-sm text-secondary hover:text-ink">
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -16,18 +16,18 @@ export default function PrivacyPage() {
     <article className="mx-auto w-full max-w-[48rem] px-5 py-10 md:px-8 md:py-14">
       <h1 className="font-display text-4xl font-semibold tracking-[-0.02em]">Privacy Policy</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
-        This Privacy Policy explains how Reconvvia, an AI-powered revenue reconciliation and recovery platform, handles information when you use the website, contact us or work with records in the workspace.
+        This Privacy Policy explains how Reconvvia, an AI-powered revenue reconciliation and recovery platform, handles information when you use the website, join the waitlist, contact us, try the guided demo or explore the guest workspace.
       </p>
 
       <Section title="Information collection">
         <p>
-          We collect information you choose to provide, including your name, business email, company details and the content of an enquiry. If you use the workspace, you may also enter business profile details such as the business name, country or territory, reporting currency and branches.
+          We collect information you choose to provide, including your name, business email, company details and the content of a waitlist request or enquiry. The guest workspace and guided demo load labelled sample records for a fictional business. They do not ask you to create an account or enter a live customer ledger.
         </p>
       </Section>
 
       <Section title="Financial and business records">
         <p>
-          Workspace records can include invoices, sales entries, bank transactions, payment references, settlements, receipts and delivery evidence. You are responsible for ensuring that you are authorised to enter those records. CSV files can be read on this device so the rows can be imported. PDF and spreadsheet files other than CSV keep the file name, size, type and last modified time. The public demo uses labelled sample records and does not load private customer data.
+          The guest workspace and guided demo use labelled sample invoices, bank transactions and payment settlements. Importing real financial files, connecting external systems and storing a permanent customer ledger need a full account. Those actions are not available in the public guest environment.
         </p>
       </Section>
 
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
       <Section title="Data storage and retention">
         <p>
-          Workspace information entered on this website is stored in this browser. You can remove it by resetting the workspace or clearing the browser data. The public demo stores its sample activity separately from the workspace. Contact enquiries are retained as reasonably necessary to respond to the request and meet applicable legal obligations.
+          Guest workspace and demo activity is stored in this browser session. You can restore the sample records by resetting the guest session or clearing the browser data. Waitlist requests and contact enquiries are retained as reasonably necessary to respond to the request and meet applicable legal obligations. Theme preference is stored on this device.
         </p>
       </Section>
 

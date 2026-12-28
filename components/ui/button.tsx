@@ -3,10 +3,10 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "bg-primary text-white hover:bg-primary-hover",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover",
   secondary: "border border-line bg-surface text-ink hover:bg-muted",
   ghost: "text-ink hover:bg-muted",
-  danger: "border border-[#E7B8B4] bg-danger-soft text-danger hover:bg-[#fbe4e1]",
+  danger: "border border-danger-border bg-danger-soft text-danger hover:bg-danger-soft",
 };
 
 const sizes = {

@@ -78,11 +78,11 @@ export default function AboutPage() {
           <div className="max-w-xl">
             <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Start with the records you already have.</h2>
             <p className="mt-3 text-base leading-7 text-white/80">
-              Open the workspace, or tell us how your team currently matches payments to invoices.
+              Try the guided demo, explore the guest workspace, or join the waitlist for full access.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+            <Link href="/demo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
               Try live demo
             </Link>
             <Link href="/contact?topic=general" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white">

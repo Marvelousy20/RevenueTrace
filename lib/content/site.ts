@@ -4,6 +4,7 @@ export const enquiryTopics = [
   { id: "enterprise", label: "Enterprise integrations" },
   { id: "support", label: "Technical support" },
   { id: "privacy", label: "Privacy" },
+  { id: "waitlist", label: "Waitlist" },
 ] as const;
 
 export type EnquiryTopicId = (typeof enquiryTopics)[number]["id"];
@@ -149,13 +150,19 @@ export const faqs = [
     id: "pricing",
     question: "How do the plans work?",
     answer:
-      "Essentials is $49 per month, Growth is $149 per month, and Enterprise is custom priced. Annual billing saves 20%. To start a plan, send an onboarding enquiry and the team will confirm the commercial terms with you.",
+      "Essentials is $49 per month, Growth is $149 per month, and Enterprise is custom priced. Annual billing saves 20%. Join the waitlist to request full product access. Commercial onboarding is confirmed through a sales enquiry. This website does not take card payments.",
+  },
+  {
+    id: "access",
+    question: "How do I try Reconvvia before joining?",
+    answer:
+      "Open the guided demo to walk through Northline Trading, a fictional business with labelled sample invoices, bank transactions and settlements. Or open the guest workspace to explore the same product independently. Full access for your own records is requested through the waitlist.",
   },
   {
     id: "data",
     question: "What happens to data entered on this site?",
     answer:
-      "Records added in the workspace stay in this browser until the workspace is reset or the browser data is cleared. CSV files can be imported on this device. Contact enquiries are sent to the published email address. The public demo uses labelled sample records only. The privacy notice describes the handling in full.",
+      "The guest workspace and guided demo use labelled sample records stored in this browser session. They do not import your financial files or keep a permanent customer account. Waitlist and contact enquiries are sent to the published email address. The privacy notice describes the handling in full.",
   },
 ] as const;
 

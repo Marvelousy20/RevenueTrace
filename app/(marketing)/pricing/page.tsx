@@ -26,7 +26,7 @@ export default function PricingPage() {
       <section className={`${container} py-10 md:py-14`}>
         <PricingBoard />
         <p className="mt-8 max-w-3xl text-sm leading-6 text-secondary">
-          Start with an onboarding enquiry for Essentials, Growth or Enterprise. Commercial terms are confirmed with you before a subscription begins. This website does not take card payments.
+          Join the waitlist for full product access, or send an onboarding enquiry for Essentials, Growth or Enterprise. Commercial terms are confirmed with you before a subscription begins. This website does not take card payments.
         </p>
       </section>
     </>

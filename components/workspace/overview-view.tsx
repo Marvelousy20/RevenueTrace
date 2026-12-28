@@ -35,10 +35,10 @@ export function OverviewView() {
     <div>
       <PageHeader
         title="Overview"
-        lede="Figures come from records stored in this browser. Unknown means the inputs are not here yet. Zero means the entered records compute to zero."
+        lede="Figures are calculated from the labelled Northline Trading sample records in this guest session. Unknown means the inputs are not here yet. Zero means the records compute to zero."
         action={
-          <Link href="/workspace/records" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">
-            Add records
+          <Link href="/workspace/invoices" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">
+            Review invoices
           </Link>
         }
       />
@@ -57,8 +57,8 @@ export function OverviewView() {
           title="No records in this workspace."
           body="Add an invoice to start matching payments. Gross sales, collections and outstanding stay unknown until then."
           action={
-            <Link href="/workspace/records" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">
-              Go to records
+            <Link href="/workspace/invoices" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold">
+              Go to invoices
             </Link>
           }
         />
@@ -197,28 +197,28 @@ function nextStep(
 ): { href: string; title: string; body: string } {
   if (state.invoices.length === 0) {
     return {
-      href: "/workspace/records",
-      title: "Add an invoice",
-      body: "Gross recorded sales stays unknown until a commercial record is entered.",
+      href: "/workspace/invoices",
+      title: "Review invoices",
+      body: "Gross recorded sales stays unknown until a commercial record is present.",
     };
   }
   if (state.payments.length === 0) {
     return {
-      href: "/workspace/records",
-      title: "Add a payment",
-      body: "Collections and unallocated receipts stay unknown until a payment is entered.",
+      href: "/workspace/payments",
+      title: "Review payments",
+      body: "Collections and unallocated receipts stay unknown until a payment is present.",
     };
   }
   if (summaries.some((summary) => summary.unclassifiedUnpaidMinor > 0 || summary.inReviewMinor > 0)) {
     return {
-      href: "/workspace/exceptions",
+      href: "/workspace/discrepancies",
       title: "Classify open invoices",
       body: "An unclassified remainder is not confirmed debt. Review it before anyone treats it as recoverable.",
     };
   }
   if (summaries.some((summary) => (summary.unallocatedMinor ?? 0) > 0)) {
     return {
-      href: "/workspace/matching",
+      href: "/workspace/reconciliation",
       title: "Allocate unapplied cash",
       body: "Receipts are waiting to be applied. Allocating a prior receipt recognises collection and does not count as new recovery.",
     };

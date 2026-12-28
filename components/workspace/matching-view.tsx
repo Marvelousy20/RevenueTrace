@@ -19,6 +19,7 @@ export function MatchingView() {
   const [invoiceIds, setInvoiceIds] = useState<string[]>([]);
   const [paymentIds, setPaymentIds] = useState<string[]>([]);
   const [run, setRun] = useState<ReconciliationRun | null>(null);
+  const [rejected, setRejected] = useState<string[]>([]);
   const [matchError, setMatchError] = useState("");
 
   if (!profile) return null;
@@ -71,12 +72,12 @@ export function MatchingView() {
 
   return (
     <div>
-      <PageHeader title="Matching" lede="Run the reconciliation engine for suggested matches, then approve, reject or allocate records that share a currency. Undo restores both remainders." />
+      <PageHeader title="Reconciliation" lede="Run the reconciliation engine for suggested matches, then approve, reject or allocate records that share a currency. Undo restores both remainders." />
       <Notice>Suggested matches include an explanation. An allocation is saved only after you confirm it. Unresolved discrepancies are not treated as confirmed debt.</Notice>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
-          className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white"
+          className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary"
           onClick={() => {
             setMatchError("");
             setRun(runReconciliation(state));
@@ -99,9 +100,11 @@ export function MatchingView() {
             </p>
           ))}
           {run.suggestions.length === 0 ? (
-            <EmptyState title="No suggested matches." body="Add invoices and payments, or allocate records manually below." />
+            <EmptyState title="No suggested matches." body="Inspect the sample invoices and payments, or allocate records manually below." />
           ) : (
-            run.suggestions.map((suggestion) => (
+            run.suggestions
+              .filter((suggestion) => !rejected.includes(suggestion.id))
+              .map((suggestion) => (
               <article key={suggestion.id} className="rounded-[14px] border border-line bg-surface p-4">
                 <p className="text-sm font-semibold capitalize">{suggestion.kind} match</p>
                 <p className="mt-2 text-sm leading-6">{suggestion.explanation}</p>
@@ -110,13 +113,22 @@ export function MatchingView() {
                     <li key={reason}>{reason}</li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className="mt-3 min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white"
-                  onClick={() => approveSuggestion(suggestion)}
-                >
-                  Approve match
-                </button>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary"
+                    onClick={() => approveSuggestion(suggestion)}
+                  >
+                    Approve match
+                  </button>
+                  <button
+                    type="button"
+                    className="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold"
+                    onClick={() => setRejected((current) => [...current, suggestion.id])}
+                  >
+                    Reject match
+                  </button>
+                </div>
               </article>
             ))
           )}
@@ -126,10 +138,10 @@ export function MatchingView() {
         <div className="mt-4">
           <EmptyState
             title="No invoices or payments to match."
-            body="Add both sides in Records. A sales record is included with invoices."
+            body="Open invoices and payments to inspect the sample ledger."
             action={
-              <Link href="/workspace/records" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">
-                Go to records
+              <Link href="/workspace/invoices" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">
+                Go to invoices
               </Link>
             }
           />

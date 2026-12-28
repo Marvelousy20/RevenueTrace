@@ -69,8 +69,8 @@ function StripIcon({ name }: { name: (typeof items)[number]["icon"] }) {
   }
   return (
     <svg {...common}>
-      <path d="M4 9h10M9 4v10" stroke="#142039" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="9" cy="9" r="6.25" stroke="#142039" strokeWidth="1.5" />
+      <path d="M4 9h10M9 4v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="9" cy="9" r="6.25" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
 }

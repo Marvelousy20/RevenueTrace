@@ -5,11 +5,11 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: {
-    default: "Workspace",
+    default: "Guest workspace",
     template: `%s — ${brand.name}`,
   },
-  description: "Reconvvia workspace for reviewing AI-assisted payment matches, discrepancies and recovery for verified balances.",
-  robots: { index: false, follow: false },
+  description: "Explore the Reconvvia guest workspace with labelled Northline Trading sample invoices, payments, reconciliation and AI insights. No account is required.",
+  robots: { index: true, follow: true },
 };
 
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {

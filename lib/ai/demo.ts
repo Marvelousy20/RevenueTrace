@@ -62,7 +62,7 @@ export function buildDemoAssistRequest(input: DemoAssistInput): { ok: true; valu
   return {
     ok: true,
     value: {
-      scope: "demo",
+      scope: input.scope,
       task: input.task,
       currency,
       invoices: workspace.invoices.map((invoice) => ({

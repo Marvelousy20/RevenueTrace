@@ -42,7 +42,7 @@ export function Dialog({
 
   return (
     <div className={`fixed inset-0 z-50 flex ${align === "end" ? "justify-end" : "items-end justify-center sm:items-center"}`}>
-      <button type="button" className="absolute inset-0 bg-[#142039]/40" aria-label="Close dialog" onClick={onClose} />
+      <button type="button" className="absolute inset-0 bg-overlay" aria-label="Close dialog" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"

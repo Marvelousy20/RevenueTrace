@@ -34,7 +34,9 @@ export function ruleBasedAssist(request: AiAssistRequest): AiAssistResponse {
       "This is a rule-based fallback, not a live AI-generated result.",
       "Monetary values are calculated from the supplied records. The analysis does not invent balances or payments.",
       "Unresolved discrepancies are not classified as confirmed debt without human approval.",
-      request.scope === "demo" ? "This analysis used only the labelled sample demo records." : "This analysis used the records supplied with the request.",
+      request.scope === "demo" || request.scope === "guest"
+        ? "This analysis used only the labelled Northline Trading sample records."
+        : "This analysis used the records supplied with the request.",
     ],
   };
 }

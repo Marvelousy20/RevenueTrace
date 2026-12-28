@@ -129,6 +129,27 @@ describe("ai fallback", () => {
     expect(built.value.metrics.outstandingMinor).toBe(1_450_000);
   });
 
+  it("rebuilds guest workspace analysis from the same labelled sample records", () => {
+    const parsed = validateAssistPayload({
+      scope: "guest",
+      task: "summary",
+      allocations: [],
+      adjustments: [],
+      invoiceDecisions: [],
+      paymentDecisions: [],
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok || "currency" in parsed.value) return;
+    expect(parsed.value.scope).toBe("guest");
+    const built = buildDemoAssistRequest(parsed.value);
+    expect(built.ok).toBe(true);
+    if (!built.ok) return;
+    expect(built.value.scope).toBe("guest");
+    expect(built.value.invoices).toHaveLength(7);
+    const result = ruleBasedAssist(built.value);
+    expect(result.limitations.join(" ")).toContain("labelled Northline Trading sample records");
+  });
+
   it("rejects demo analysis that refers to records outside the sample ledger", () => {
     const parsed = validateAssistPayload({
       scope: "demo",

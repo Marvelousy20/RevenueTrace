@@ -87,7 +87,7 @@ export function RecoveryView() {
             title="No confirmed outstanding balance is eligible."
             body="Classify an unpaid remainder as confirmed outstanding before drafting a follow-up."
             action={
-              <Link href="/workspace/exceptions" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">
+              <Link href="/workspace/discrepancies" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">
                 Review exceptions
               </Link>
             }
@@ -119,7 +119,7 @@ export function RecoveryView() {
                   <textarea id="recovery-draft" value={text} onChange={(event) => setText(event.target.value)} rows={14} className="mt-1.5 w-full rounded-xl border border-line px-3 py-2 text-sm leading-6" />
                 </label>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white" onClick={() => { dispatch({ type: "save-draft", invoiceId: selected.id, text }); setStatus("Draft kept in this session. It was not sent."); }}>
+                  <button type="button" className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary" onClick={() => { dispatch({ type: "save-draft", invoiceId: selected.id, text }); setStatus("Draft kept in this session. It was not sent."); }}>
                     Keep draft in this session
                   </button>
                   <button type="button" className="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold" onClick={copyDraft}>

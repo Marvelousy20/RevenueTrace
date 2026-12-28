@@ -89,7 +89,7 @@ export const pricingFaqs = [
     id: "subscribe",
     question: "How do I start a plan?",
     answer:
-      "Choose Essentials, Growth or Enterprise and send an onboarding enquiry. The team will confirm the plan, billing period and commercial terms with you. This website does not take card payments.",
+      "Join the waitlist to request full product access, or send an onboarding enquiry for Essentials, Growth or Enterprise. The team will confirm the plan, billing period and commercial terms with you. This website does not take card payments.",
   },
 ] as const;
 

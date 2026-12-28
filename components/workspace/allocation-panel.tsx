@@ -142,7 +142,7 @@ export function AllocationPanel({
               />
             </label>
           ))}
-          <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white" onClick={confirm}>
+          <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary" onClick={confirm}>
             Save allocation
           </button>
         </div>

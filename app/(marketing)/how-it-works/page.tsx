@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WaitlistLink } from "@/components/marketing/waitlist-link";
 import { pageMetadata } from "@/lib/seo";
 import { workflowStages } from "@/lib/content/site";
 
@@ -12,7 +13,7 @@ const container = "mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12";
 
 const tones = [
   "bg-indigo-soft text-primary",
-  "bg-[#e8efff] text-[#1d4ed8]",
+  "bg-info-soft text-info",
   "bg-warning-soft text-warning",
   "bg-teal-soft text-teal",
   "bg-indigo-soft text-primary",
@@ -70,17 +71,17 @@ export default function HowItWorksPage() {
             </p>
           </div>
           <div className="rounded-[14px] border border-line bg-canvas p-5">
-            <p className="text-sm font-semibold">Continue in the workspace</p>
+            <p className="text-sm font-semibold">Continue in the guest workspace</p>
             <p className="mt-2 text-sm leading-6 text-secondary">
-              Detailed matching, classification and reporting tools live in the workspace, where your team can review the records and confirm each decision.
+              The guided demo explains the product. The guest workspace lets you explore the same sample records independently. Join the waitlist when you want full access.
             </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <Link href="/demo" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover">
+              <Link href="/demo" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
                 Try live demo
               </Link>
-              <Link href="/workspace" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">
+              <WaitlistLink className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold">
                 Get started
-              </Link>
+              </WaitlistLink>
             </div>
           </div>
         </div>
