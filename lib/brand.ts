@@ -1,10 +1,10 @@
 export const brand = {
   name: "Reconvvia",
   url: "https://www.reconvvia.com",
-  eyebrow: "AI-Powered Revenue Intelligence",
-  headline: "Account for every payment. Recover what you're owed.",
+  eyebrow: "AI-powered revenue reconciliation",
+  headline: "Match payments. Know what's owed.",
   supporting:
-    "Bring your invoices, bank transactions and payment records together. Identify revenue discrepancies, reconcile payments and uncover outstanding revenue with AI.",
+    "Bring invoices, bank transactions and payment records together. Reconvvia uses AI to suggest matches, identify discrepancies and help you recover verified outstanding revenue.",
   footer:
     "Reconvvia is an AI-powered revenue reconciliation and recovery platform designed to help businesses match payments, identify discrepancies, uncover revenue leakage and manage outstanding revenue.",
   primaryCta: "Get started",

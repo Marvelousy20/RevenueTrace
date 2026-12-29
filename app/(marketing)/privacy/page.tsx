@@ -13,8 +13,8 @@ const privacyContact = legalConfig.privacyEmail || legalConfig.contactEmail;
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto w-full max-w-[48rem] px-5 py-10 md:px-8 md:py-14">
-      <h1 className="font-display text-4xl font-semibold tracking-[-0.02em]">Privacy Policy</h1>
+    <article className="mx-auto w-full max-w-[48rem] px-5 py-14 md:px-8 md:py-20">
+      <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-medium tracking-[-0.04em]">Privacy Policy</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
         This Privacy Policy explains how Reconvvia, an AI-powered revenue reconciliation and recovery platform, handles information when you use the website, join the waitlist, contact us, try the guided demo or explore the guest workspace.
       </p>

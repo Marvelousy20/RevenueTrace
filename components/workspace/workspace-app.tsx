@@ -6,6 +6,7 @@ import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Mark } from "@/components/brand/mark";
 import { GuestAccessProvider } from "@/components/guest/guest-access";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { PageHeadingContext } from "@/components/ui/page-header";
 import {
   CloseIcon,
   DiscrepancyIcon,
@@ -64,9 +65,11 @@ export function WorkspaceApp({
 
   return (
     <GuestAccessProvider>
-      <Shell profile={profile} updatedAt={state.updatedAt} embedded={embedded}>
-        {children}
-      </Shell>
+      <PageHeadingContext.Provider value={embedded ? "h2" : "h1"}>
+        <Shell profile={profile} updatedAt={state.updatedAt} embedded={embedded}>
+          {children}
+        </Shell>
+      </PageHeadingContext.Provider>
     </GuestAccessProvider>
   );
 }
@@ -91,14 +94,14 @@ function Shell({
     : "Guest session on this device";
 
   return (
-    <div className={embedded ? "bg-canvas" : "min-h-screen bg-canvas md:grid md:grid-cols-[260px_minmax(0,1fr)]"}>
+    <div className={embedded ? "bg-elevated" : "min-h-screen bg-canvas md:grid md:grid-cols-[260px_minmax(0,1fr)]"}>
       {embedded ? null : (
         <aside className="no-print hidden border-r border-line bg-surface md:flex md:min-h-screen md:flex-col">
           <Sidebar status={status} />
         </aside>
       )}
       <div className="min-w-0">
-        <header className="no-print sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas px-4 md:px-6">
+        <header className="no-print sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas/95 px-4 backdrop-blur-md md:px-6">
           <div className="flex min-w-0 items-center gap-2">
             {embedded ? null : (
               <button

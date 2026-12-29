@@ -56,8 +56,8 @@ export function PricingBoard() {
           const href = plan.id === "enterprise" ? "/contact?topic=enterprise" : "/contact?topic=sales";
           const cta = plan.id === "enterprise" ? "Talk to us" : plan.id === "growth" ? "Request Growth" : "Request Essentials";
           return (
-            <article key={plan.id} className={`flex flex-col rounded-[14px] border bg-surface p-5 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
-              <h2 className="font-display text-2xl font-semibold">{plan.name}</h2>
+            <article key={plan.id} className={`flex flex-col rounded-[18px] border bg-elevated p-6 ${plan.id === "growth" ? "border-primary" : "border-line"}`}>
+              <h2 className="font-display text-2xl font-medium tracking-[-0.03em]">{plan.name}</h2>
               <p className="mt-3 font-mono text-3xl tracking-[-0.03em] text-ink">{price}</p>
               <p className="mt-1 text-sm text-secondary">{cadence}</p>
               {annualNote ? <p className="mt-1 text-xs text-secondary">{annualNote}</p> : null}
@@ -69,7 +69,7 @@ export function PricingBoard() {
                   </li>
                 ))}
               </ul>
-              <Link href={href} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+              <Link href={href} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover">
                 {cta}
               </Link>
             </article>

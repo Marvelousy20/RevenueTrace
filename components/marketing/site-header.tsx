@@ -9,14 +9,25 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { brand, marketingMenuNav, marketingNav } from "@/lib/brand";
 import { cn } from "@/lib/cn";
+import { container } from "@/lib/layout";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const open = openPath === pathname;
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -46,21 +57,26 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas">
-      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-4 px-5 md:px-8 lg:px-12">
+    <header
+      className={cn(
+        "sticky top-0 z-30 transition-[background-color,border-color,box-shadow] duration-200",
+        scrolled || open ? "border-b border-line bg-canvas/95 shadow-[0_8px_24px_rgb(16_27_43_/_0.04)] backdrop-blur-md" : "border-b border-transparent bg-canvas",
+      )}
+    >
+      <div className={`${container} flex h-[4.25rem] items-center gap-4`}>
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${brand.name} home`}>
-          <Mark className="h-7 w-7 shrink-0" />
-          <span className="font-display text-[15px] font-semibold tracking-[-0.01em]">{brand.name}</span>
+          <Mark className="h-8 w-8 shrink-0" />
+          <span className="font-display text-[16px] font-semibold tracking-[-0.02em]">{brand.name}</span>
         </Link>
-        <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
           {marketingNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-secondary transition-colors duration-200 hover:bg-muted hover:text-ink",
-                pathname === item.href && "bg-muted text-ink",
+                "whitespace-nowrap rounded-lg px-2.5 py-2 text-[14px] font-medium text-secondary transition-colors duration-200 hover:text-ink",
+                pathname === item.href && "text-ink",
               )}
             >
               {item.label}
@@ -71,13 +87,19 @@ export function SiteHeader() {
           <div className="hidden lg:block">
             <ThemeToggle compact />
           </div>
-          <WaitlistLink className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary transition-colors duration-200 hover:bg-primary-hover">
+          <Link
+            href="/demo"
+            className="hidden min-h-11 items-center px-2 text-sm font-semibold text-ink hover:text-primary lg:inline-flex"
+          >
+            {brand.demoCta}
+          </Link>
+          <WaitlistLink className="inline-flex min-h-11 items-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-on-primary transition-colors duration-200 hover:bg-primary-hover">
             {brand.primaryCta}
           </WaitlistLink>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[12px] border border-line bg-elevated lg:hidden"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpenPath(open ? null : pathname)}
@@ -88,23 +110,23 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <div id={panelId} ref={panelRef} className="border-t border-line bg-surface lg:hidden">
-          <nav aria-label="Mobile" className="mx-auto flex max-w-[1240px] flex-col px-5 py-3 md:px-8">
+        <div id={panelId} ref={panelRef} className="border-t border-line bg-elevated lg:hidden">
+          <nav aria-label="Mobile" className={`${container} flex flex-col py-3`}>
             {marketingMenuNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="min-h-11 rounded-lg px-2 py-3 text-base font-medium text-ink"
+                className="min-h-11 rounded-lg px-1 py-3 text-base font-medium text-ink"
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/demo" className="min-h-11 rounded-lg px-2 py-3 text-base font-medium text-ink">
+            <Link href="/demo" className="min-h-11 rounded-lg px-1 py-3 text-base font-medium text-ink">
               {brand.demoCta}
             </Link>
-            <WaitlistLink className="min-h-11 rounded-lg px-2 py-3 text-base font-medium text-ink">{brand.waitlistCta}</WaitlistLink>
-            <div className="px-2 py-3">
+            <WaitlistLink className="min-h-11 rounded-lg px-1 py-3 text-base font-medium text-ink">{brand.waitlistCta}</WaitlistLink>
+            <div className="px-1 py-3">
               <ThemeToggle />
             </div>
           </nav>

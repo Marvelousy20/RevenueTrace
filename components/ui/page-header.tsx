@@ -1,4 +1,8 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { createContext, useContext, type ReactNode } from "react";
+
+export const PageHeadingContext = createContext<"h1" | "h2">("h1");
 
 export function PageHeader({
   title,
@@ -9,10 +13,12 @@ export function PageHeader({
   lede: string;
   action?: ReactNode;
 }) {
+  const heading = useContext(PageHeadingContext);
+  const titleClass = "font-display text-2xl font-medium tracking-[-0.03em] text-ink";
   return (
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{title}</h1>
+        {heading === "h2" ? <h2 className={titleClass}>{title}</h2> : <h1 className={titleClass}>{title}</h1>}
         <p className="mt-1 max-w-2xl text-[15px] leading-6 text-secondary">{lede}</p>
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

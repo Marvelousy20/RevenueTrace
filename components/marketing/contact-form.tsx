@@ -61,10 +61,10 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-10 md:px-8 md:py-14 lg:grid-cols-12 lg:px-12">
+    <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:px-10">
       <div className="lg:col-span-5">
         <p className="text-sm font-semibold text-primary">Contact</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em] md:text-5xl">Talk with Reconvvia</h1>
+        <h1 className="mt-3 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.04em]">Talk with Reconvvia</h1>
         <p className="mt-4 text-lg leading-8 text-secondary">
           Ask about the AI-powered platform, a plan, an enterprise integration, technical support or privacy. We use the details only to respond to the enquiry.
         </p>
@@ -84,7 +84,7 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
         </p>
         <p className="mt-4 text-sm leading-6 text-secondary">Do not include bank credentials, card numbers, account numbers or transaction files.</p>
       </div>
-      <form onSubmit={onSubmit} noValidate className="rounded-[14px] border border-line bg-surface p-5 lg:col-span-7">
+      <form onSubmit={onSubmit} noValidate className="rounded-[18px] border border-line bg-elevated p-5 md:p-6 lg:col-span-7">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Full name" name="name" required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} error={errors.name} />
           <Field label="Business email" name="email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} error={errors.email} />
@@ -112,7 +112,7 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
         <button
           type="submit"
           disabled={sending}
-          className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+          className="mt-5 inline-flex min-h-12 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
         >
           {sending ? "Sending…" : "Submit enquiry"}
         </button>
@@ -129,5 +129,6 @@ function topicHint(id: EnquiryTopicId) {
   if (id === "enterprise") return "Several entities, custom allowances and agreed integrations.";
   if (id === "support") return "Help using the workspace or a page on this site.";
   if (id === "privacy") return "Questions about how information is handled.";
+  if (id === "waitlist") return "Request full product access for your own records.";
   return "Anything else about Reconvvia.";
 }

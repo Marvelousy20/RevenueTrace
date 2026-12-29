@@ -13,9 +13,9 @@ const contact = legalConfig.contactEmail;
 
 export default function TermsPage() {
   return (
-    <article className="mx-auto w-full max-w-[42rem] px-5 py-10 md:px-8 md:py-14">
+    <article className="mx-auto w-full max-w-[42rem] px-5 py-14 md:px-8 md:py-20">
       <p className="text-sm font-semibold text-primary">Terms</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.02em]">Terms of Service</h1>
+      <h1 className="mt-3 font-display text-[clamp(2.25rem,4vw,3.5rem)] font-medium tracking-[-0.04em]">Terms of Service</h1>
       <p className="mt-4 text-base leading-7 text-secondary">
         These terms describe use of the Reconvvia website, guided demo and guest workspace.
         {legalConfig.operatorName ? ` They are issued by ${legalConfig.operatorName}.` : ""}

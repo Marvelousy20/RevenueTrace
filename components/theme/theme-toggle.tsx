@@ -17,7 +17,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     <div
       role="group"
       aria-label="Colour theme"
-      className={`inline-flex rounded-xl border border-line bg-surface p-1 ${compact ? "" : ""}`}
+      className={`inline-flex rounded-[12px] border border-line bg-elevated ${compact ? "p-0.5" : "p-1"}`}
     >
       {options.map((option) => {
         const Icon = option.icon;
@@ -30,8 +30,8 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
             title={option.label}
             aria-pressed={selected}
             onClick={() => setPreference(option.id)}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
-              selected ? "bg-indigo-soft text-ink" : "text-secondary hover:text-ink"
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] transition-colors duration-200 ${
+              selected ? "bg-primary-soft text-ink" : "text-secondary hover:text-ink"
             }`}
           >
             <Icon />

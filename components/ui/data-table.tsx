@@ -67,7 +67,7 @@ export function DataTable<T>({
     <div className="min-w-0">
       {toolbar}
       <p className="mb-2 text-sm text-secondary md:hidden">Swipe sideways to see every column.</p>
-      <div className="max-w-full overflow-x-auto rounded-[14px] border border-line bg-surface" tabIndex={0} role="region" aria-label={caption}>
+      <div className="max-w-full overflow-x-auto rounded-[16px] border border-line bg-elevated" tabIndex={0} role="region" aria-label={caption}>
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead className="sticky top-0 bg-muted text-ink">

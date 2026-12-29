@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+reconvvia-implementation.md
+revenue_reconciliation_product_prompt.md
+revenue_reconciliation_design_master_prompt.md
+design-guide.md

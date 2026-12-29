@@ -60,7 +60,7 @@ export function WaitlistForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-[14px] border border-line bg-surface p-5">
+    <form onSubmit={onSubmit} noValidate className="rounded-[18px] border border-line bg-elevated p-5 md:p-6">
       <div className="grid gap-4">
         <Field label="Full name" required value={name} onChange={(event) => setName(event.target.value)} error={errors.name} autoComplete="name" />
         <Field label="Business email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} error={errors.email} autoComplete="email" />
@@ -81,7 +81,7 @@ export function WaitlistForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+        className="mt-5 inline-flex min-h-12 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
       >
         {sending ? "Sending…" : "Join the waitlist"}
       </button>
