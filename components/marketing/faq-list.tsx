@@ -7,7 +7,7 @@ export function FaqList() {
         <details key={item.id} className="group">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-ink">
             {item.question}
-            <span className="text-lg text-secondary transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+            <span className="text-lg text-secondary group-open:rotate-45" aria-hidden="true">
               +
             </span>
           </summary>

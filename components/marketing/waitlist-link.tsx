@@ -22,8 +22,7 @@ export function WaitlistLink({
         const target = document.getElementById("waitlist");
         if (!target) return;
         event.preventDefault();
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        target.scrollIntoView({ behavior: "auto", block: "start" });
         history.replaceState(null, "", "/#waitlist");
         target.querySelector<HTMLElement>("input, textarea, select")?.focus();
       }}

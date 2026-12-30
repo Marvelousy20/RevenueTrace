@@ -58,10 +58,10 @@ export function CapabilityExplorer() {
     <section className="py-16 md:py-24" aria-labelledby="capabilities-heading">
       <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-10">
         <h2 id="capabilities-heading" className={displayTitle}>
-          One place to make sense of every payment.
+          The work of matching, reviewing and recovering.
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-secondary">
-          Reconvvia brings the records together, suggests relationships and leaves the confirming decision with your team.
+          AI suggests relationships across invoices, receipts and bank records. Your team confirms what changes the position.
         </p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -124,15 +124,15 @@ function visualFor(id: (typeof capabilities)[number]["id"]) {
   if (id === "discrepancies") {
     return (
       <div className="space-y-3">
-        <VisualRow label="Duplicate receipt" value="INV-2401 appears twice" note="Review before allocating either line" />
+        <VisualRow label="Duplicate receipt" value="Held for review" note="A repeated line is flagged before either amount is allocated twice" />
         <VisualRow
           label="Partial payment"
           value={partial ? formatMoney(partial.amountMinor, partial.currency, "en-GB") : "Partial allocation"}
-          note="INV-2402 keeps the unpaid remainder visible"
+          note="The unpaid remainder stays visible on the invoice"
         />
         <VisualRow
           label="Unallocated receipt"
-          value={unmatched ? `${unmatched.reference} · ${formatMoney(unmatched.amountMinor, unmatched.currency, "en-GB")}` : "Unmatched cash"}
+          value={unmatched ? formatMoney(unmatched.amountMinor, unmatched.currency, "en-GB") : "Unmatched cash"}
           note="Received, not yet applied to a sales record"
         />
       </div>
@@ -183,7 +183,7 @@ function visualFor(id: (typeof capabilities)[number]["id"]) {
       <VisualRow
         label="Suggested allocation"
         value={exactInvoice ? formatMoney(exactInvoice.amountMinor, exactInvoice.currency, "en-GB") : "—"}
-        note="INV-2401 against the matching bank receipt"
+        note="Invoice against the matching bank receipt"
       />
       <VisualRow label="Status" value="Review required" note="Approval is a separate human action" />
     </div>

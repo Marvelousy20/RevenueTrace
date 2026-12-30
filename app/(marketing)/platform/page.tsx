@@ -22,9 +22,9 @@ export default function PlatformPage() {
   return (
     <>
       <PageHero
-        eyebrow="AI-powered platform"
+        eyebrow="Platform"
         title="Revenue intelligence for what was earned, received and owed"
-        lede="Reconvvia is an AI-powered revenue reconciliation and recovery platform. It helps businesses understand payment relationships, uncover discrepancies and manage outstanding revenue with less manual work."
+        lede="Reconvvia helps businesses understand payment relationships, uncover discrepancies and manage outstanding revenue with less manual work."
         actions={
           <Link href="/demo" className="inline-flex min-h-12 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover">
             Try live demo
@@ -124,7 +124,7 @@ export default function PlatformPage() {
             <div>
               <h3 className="font-semibold">What the platform does</h3>
               <p className="mt-2 text-sm leading-6 text-secondary">
-                AI-powered reconciliation, discrepancy detection, outstanding revenue management, recovery recommendations and financial reporting. Bank, gateway and accounting connections are agreed with you before they are used.
+                Reconciliation, discrepancy detection, outstanding revenue management, recovery recommendations and financial reporting. Bank, gateway and accounting connections are agreed with you before they are used.
               </p>
             </div>
             <div>

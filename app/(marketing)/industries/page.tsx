@@ -16,7 +16,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Built for volume, branches and awkward references"
-        lede="These are operating patterns Reconvvia’s AI-powered platform is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used."
+        lede="These are operating patterns Reconvvia is designed to handle, across countries, branches and currencies. Bank, gateway and accounting connections are agreed with you before they are used."
         actions={
           <Link href="/demo" className="inline-flex min-h-12 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover">
             Try live demo

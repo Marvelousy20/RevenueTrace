@@ -14,7 +14,7 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title="Clear plans for AI-powered reconciliation volume"
+        title="Clear plans for reconciliation volume"
         lede="Choose a monthly allowance, or save 20% with annual billing. A transaction is one invoice, sales record, bank line, settlement or receipt brought into reconciliation. Matching does not add another transaction."
       />
       <section className={`${container} py-16 md:py-20`}>

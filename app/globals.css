@@ -97,7 +97,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -144,53 +144,38 @@ body {
     radial-gradient(ellipse 40% 40% at 12% 80%, var(--rv-teal-soft), transparent 70%);
 }
 
-.flow-line {
-  stroke-dasharray: 5 8;
-  animation: trace 5.5s linear infinite;
+.hero-stage {
+  perspective: 1600px;
 }
 
-@keyframes trace {
-  to {
-    stroke-dashoffset: -130;
-  }
+.hero-board {
+  transform: rotateY(-11deg) rotateX(6deg) rotateZ(-1.2deg);
+  transform-origin: center right;
+  transform-style: preserve-3d;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-float {
+  transform: translateZ(28px);
 }
 
-.rise {
-  animation: rise 280ms ease-out both;
+@media (max-width: 1023px) {
+  .hero-stage {
+    perspective: none;
+  }
+
+  .hero-board,
+  .hero-float {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .flow-line {
-    stroke-dasharray: none;
-    animation: none;
-  }
-
-  .rise {
-    animation: none;
   }
 }
 

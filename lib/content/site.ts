@@ -120,7 +120,7 @@ export const faqs = [
     id: "ai",
     question: "How does AI help with reconciliation?",
     answer:
-      "Reconvvia is an AI-powered revenue reconciliation and recovery platform. AI is designed to examine payment references, amounts, dates and customer relationships, then surface likely matches, unallocated payments and discrepancies. Your team still verifies the figures before a balance is treated as outstanding.",
+      "AI is designed to examine payment references, amounts, dates and customer relationships, then surface likely matches, unallocated payments and discrepancies. Your team still verifies the figures before a balance is treated as outstanding.",
   },
   {
     id: "partial",
@@ -132,7 +132,7 @@ export const faqs = [
     id: "accounting",
     question: "Does this replace our accounting system?",
     answer:
-      "No. Reconvvia is an AI-powered reconciliation and recovery platform. It is not a general ledger, a bank, a payment processor or a debt collection agency. Your accounting system can remain the book of record while Reconvvia helps explain what was earned, received and genuinely still owed.",
+      "No. Reconvvia is a reconciliation and recovery platform. It is not a general ledger, a bank, a payment processor or a debt collection agency. Your accounting system can remain the book of record while Reconvvia helps explain what was earned, received and genuinely still owed.",
   },
   {
     id: "unallocated",

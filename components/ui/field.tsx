@@ -1,4 +1,5 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { useId, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
 import { cn } from "@/lib/cn";
 
 type Shared = {
@@ -21,13 +22,36 @@ export function Field({
 }: Shared & InputHTMLAttributes<HTMLInputElement>) {
   const generated = useId();
   const fieldId = id ?? generated;
+  if (props.type === "date") {
+    return (
+      <FieldFrame id={fieldId} label={label} hint={hint} error={error} required={props.required} className={className}>
+        <DatePicker
+          id={fieldId}
+          name={props.name}
+          value={typeof props.value === "string" ? props.value : ""}
+          required={props.required}
+          disabled={props.disabled}
+          min={typeof props.min === "string" ? props.min : undefined}
+          max={typeof props.max === "string" ? props.max : undefined}
+          aria-describedby={describedBy(fieldId, hint, error)}
+          onChange={(next) => {
+            props.onChange?.({
+              target: { value: next },
+              currentTarget: { value: next },
+            } as ChangeEvent<HTMLInputElement>);
+          }}
+        />
+      </FieldFrame>
+    );
+  }
+
   return (
     <FieldFrame id={fieldId} label={label} hint={hint} error={error} required={props.required} className={className}>
       <input
         id={fieldId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(fieldId, hint, error)}
-        className={cn(controlClass, "h-11", props.type === "date" && "min-w-0")}
+        className={cn(controlClass, "h-11")}
         {...props}
       />
     </FieldFrame>

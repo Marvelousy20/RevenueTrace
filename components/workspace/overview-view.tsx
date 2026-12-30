@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PositionStatement } from "@/components/workspace/position-statement";
 import { useWorkspace } from "@/components/workspace/workspace-app";
+import { DatePicker } from "@/components/ui/date-picker";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { deriveExceptions } from "@/lib/domain/exceptions";
@@ -136,14 +137,8 @@ function FilterBar({
 }) {
   return (
     <div className="mb-4 grid gap-3 rounded-[14px] border border-line bg-surface p-3 sm:grid-cols-3">
-      <label className="text-sm font-medium">
-        From
-        <input type="date" value={from} onChange={(event) => onFrom(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" />
-      </label>
-      <label className="text-sm font-medium">
-        To
-        <input type="date" value={to} onChange={(event) => onTo(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line px-3 text-sm" />
-      </label>
+      <DatePicker label="From" value={from} onChange={onFrom} />
+      <DatePicker label="To" value={to} onChange={onTo} />
       <label className="text-sm font-medium">
         Branch
         <select value={branch} onChange={(event) => onBranch(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm">

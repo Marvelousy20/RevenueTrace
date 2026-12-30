@@ -73,20 +73,9 @@ export function WorkspaceShowcase() {
           </div>
         </div>
 
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          <li className="text-sm leading-6 text-secondary">
-            <span className="block font-semibold text-ink">Review suggested matches with supporting evidence.</span>
-            References, amounts, dates and payer names stay visible beside each suggestion.
-          </li>
-          <li className="text-sm leading-6 text-secondary">
-            <span className="block font-semibold text-ink">Understand received and outstanding amounts.</span>
-            Unallocated receipts stay separate from unpaid invoice remainders.
-          </li>
-          <li className="text-sm leading-6 text-secondary">
-            <span className="block font-semibold text-ink">Export and act on reviewed results.</span>
-            The guest workspace can export the current sample position after review.
-          </li>
-        </ul>
+        <p className="mt-6 max-w-2xl text-sm leading-6 text-secondary">
+          This preview uses the labelled Northline Trading sample ledger. Open the guest workspace to review matches, inspect remainders and export the current position.
+        </p>
 
         <Link
           href="/workspace"

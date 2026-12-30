@@ -2,11 +2,9 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { pageMetadata } from "@/lib/seo";
 import { CapabilityExplorer } from "@/components/marketing/capability-explorer";
-import { EvidenceStrip } from "@/components/marketing/evidence-strip";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HashScroll } from "@/components/marketing/hash-scroll";
-import { MatchHero } from "@/components/marketing/match-hero";
-import { SampleResults } from "@/components/marketing/sample-results";
+import { HeroIllustration } from "@/components/marketing/hero-illustration";
 import { WaitlistForm } from "@/components/marketing/waitlist-form";
 import { WaitlistLink } from "@/components/marketing/waitlist-link";
 import { WorkflowNarrative } from "@/components/marketing/workflow-narrative";
@@ -18,12 +16,50 @@ import { container, displayTitle } from "@/lib/layout";
 
 export const metadata = pageMetadata(brand.title, brand.description, "/");
 
+const problems = [
+  {
+    title: "References that do not match",
+    body: "Bank narratives, payer names and invoice numbers often describe the same payment in different ways.",
+  },
+  {
+    title: "Partial and combined transfers",
+    body: "One receipt can cover several invoices, and one invoice can be settled across instalments.",
+  },
+  {
+    title: "Cash that has arrived but is unexplained",
+    body: "A received amount is not the same as an unpaid invoice. Unallocated receipts need their own place.",
+  },
+  {
+    title: "Follow-up that starts too early",
+    body: "A remaining balance is not automatically debt. Recovery should wait until a person has verified what is still owed.",
+  },
+] as const;
+
+const benefits = [
+  {
+    title: "One working revenue position",
+    body: "See what was invoiced, what arrived and what still needs a decision without assembling the picture by hand.",
+  },
+  {
+    title: "Matches with the evidence beside them",
+    body: "Suggested relationships keep references, amounts, dates and payer names visible before anyone approves an allocation.",
+  },
+  {
+    title: "Clearer outstanding balances",
+    body: "Unallocated receipts, adjustments and unresolved differences stay distinct from confirmed debt.",
+  },
+  {
+    title: "Recovery that starts from verified figures",
+    body: "Follow-up is prepared only for balances a person has confirmed. Your accounting system can remain the book of record.",
+  },
+] as const;
+
 export default function HomePage() {
   return (
     <>
       <HashScroll />
-      <section className="hero-wash pt-10 pb-16 md:pt-16 md:pb-24">
-        <div className={`${container} grid items-center gap-12 lg:grid-cols-12`}>
+      <section className="hero-wash pt-10 pb-20 md:pt-16 md:pb-28">
+        <div className={`${container} grid items-center gap-12 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-6">
             <p className="text-sm font-semibold text-primary">{brand.eyebrow}</p>
             <h1 className="mt-4 max-w-xl font-display text-[clamp(2.75rem,5.2vw,5.25rem)] font-medium leading-[1.05] tracking-[-0.04em] text-ink">
@@ -43,15 +79,57 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <MatchHero />
+            <HeroIllustration />
           </div>
         </div>
       </section>
 
-      <EvidenceStrip />
+      <section className="border-y border-line bg-surface py-16 md:py-24" aria-labelledby="problems-heading">
+        <div className={container}>
+          <div className="max-w-2xl">
+            <h2 id="problems-heading" className={displayTitle}>
+              The records rarely arrive in one clean picture.
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-secondary">
+              Finance teams spend time reconstructing what a payment was for, which remainder is real, and which difference still needs evidence.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {problems.map((item) => (
+              <article key={item.title} className="border-t border-line pt-5">
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CapabilityExplorer />
-      <WorkspaceShowcase />
       <WorkflowNarrative />
+
+      <section className="border-y border-line bg-surface py-16 md:py-24" aria-labelledby="benefits-heading">
+        <div className={container}>
+          <div className="max-w-2xl">
+            <h2 id="benefits-heading" className={displayTitle}>
+              Give finance a position they can act on.
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-secondary">
+              Reconvvia is built for the daily work of matching payments, reviewing differences and recovering only what is genuinely outstanding.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {benefits.map((item) => (
+              <article key={item.title}>
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-secondary">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <WorkspaceShowcase />
 
       <section className="border-y border-line bg-surface py-16 md:py-24" aria-labelledby="industries-heading">
         <div className={container}>
@@ -73,8 +151,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <SampleResults />
 
       <section className="py-16 md:py-24" aria-labelledby="pricing-heading">
         <div className={container}>

@@ -16,7 +16,7 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         eyebrow="How it works"
-        title="From financial records to AI-powered revenue clarity"
+        title="From financial records to a reconciled position"
         lede="Provide the records. AI helps analyse transactions, uncover discrepancies and support recovery. Your team verifies the balances that matter."
       />
 

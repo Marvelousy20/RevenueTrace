@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { PositionStatement } from "@/components/workspace/position-statement";
 import { useWorkspace } from "@/components/workspace/workspace-app";
+import { DatePicker } from "@/components/ui/date-picker";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { buildWorkspaceCsv, downloadText } from "@/lib/domain/csv";
@@ -55,8 +56,8 @@ export function ReportsView() {
         Text fields that begin with =, +, - or @ are prefixed in the CSV so a spreadsheet does not treat them as formulas. The download starts immediately.
       </p>
       <div className="no-print mb-4 grid gap-3 rounded-[14px] border border-line bg-surface p-3 sm:grid-cols-3">
-        <label className="text-sm font-medium">From<input type="date" value={from} onChange={(event) => setFrom(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line px-3" /></label>
-        <label className="text-sm font-medium">To<input type="date" value={to} onChange={(event) => setTo(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line px-3" /></label>
+        <DatePicker label="From" value={from} onChange={setFrom} />
+        <DatePicker label="To" value={to} onChange={setTo} />
         <label className="text-sm font-medium">
           Branch
           <select value={branch} onChange={(event) => setBranch(event.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-surface px-3">

@@ -66,7 +66,7 @@ export function ContactForm({ initialTopic }: { initialTopic: string }) {
         <p className="text-sm font-semibold text-primary">Contact</p>
         <h1 className="mt-3 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.04em]">Talk with Reconvvia</h1>
         <p className="mt-4 text-lg leading-8 text-secondary">
-          Ask about the AI-powered platform, a plan, an enterprise integration, technical support or privacy. We use the details only to respond to the enquiry.
+          Ask about the platform, a plan, an enterprise integration, technical support or privacy. We use the details only to respond to the enquiry.
         </p>
         <ul className="mt-6 space-y-3 text-sm leading-6 text-secondary">
           {enquiryTopics.map((item) => (

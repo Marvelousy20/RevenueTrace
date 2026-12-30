@@ -15,8 +15,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About Reconvvia"
-        title="AI-powered revenue operations for businesses worldwide"
-        lede="Reconvvia is an AI-powered financial technology platform. It helps companies understand fragmented payment records, identify discrepancies and recover genuinely outstanding revenue."
+        title="Revenue operations for businesses worldwide"
+        lede="Reconvvia helps companies understand fragmented payment records, identify discrepancies and recover genuinely outstanding revenue."
       />
 
       <section className={`${container} grid gap-8 py-16 md:grid-cols-12 md:py-24`}>
@@ -28,7 +28,7 @@ export default function AboutPage() {
             Businesses receive payments across bank accounts, payment gateways, branches and sales channels. Records become fragmented, references are inconsistent, transactions go unidentified and revenue leakage is easy to miss.
           </p>
           <p>
-            Reconvvia’s AI-powered approach is designed to simplify those challenges. AI helps examine payment relationships, surface discrepancies and support recovery decisions, while finance teams retain approval over every confirmed balance.
+            Reconvvia is designed to simplify those challenges. AI helps examine payment relationships, surface discrepancies and support recovery decisions, while finance teams retain approval over every confirmed balance.
           </p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className={`${container} py-16 md:py-24`}>
           <h2 className={displayTitle}>Our vision</h2>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-ink">
-            To make accurate, transparent and AI-powered revenue operations accessible to businesses worldwide.
+            To make accurate, transparent revenue operations accessible to businesses worldwide.
           </p>
           <p className="mt-6 max-w-3xl text-base leading-7 text-secondary">
             To help businesses gain complete visibility into their revenue through intelligent payment reconciliation, financial analysis and revenue recovery.

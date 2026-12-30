@@ -30,7 +30,7 @@ export function WorkflowNarrative() {
               From scattered records to a reconciled position.
             </h2>
             <p className="mt-4 text-lg leading-8 text-secondary">
-              AI is designed to propose relationships. Deterministic checks keep allocations inside remaining balances. A person confirms the result.
+              Records come in, relationships are suggested, a person reviews the result, and only verified balances move forward.
             </p>
           </div>
           <Link href="/how-it-works" className="text-sm font-semibold text-primary hover:text-primary-hover">
